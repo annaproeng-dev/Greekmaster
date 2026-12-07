@@ -29,4 +29,5 @@ for core,title in [(True,'Основные для подготовки к A2'),(
  sets.extend([f'{title}: {len(entries)}',''])
  sets.extend(f'{i}. {gr} — {ru}.' for i,(gr,ru) in enumerate(entries,1))
  sets.append('')
+sets.append('В интерфейсе A2 дополнительный набор также включает общую запись ανησυχώ из проверенного урока: всего 75 дополнительных.')
 (ROOT/'docs/learning/a2-verb-learning-sets-2026-11-24.txt').write_text('\n'.join(sets)+'\n')

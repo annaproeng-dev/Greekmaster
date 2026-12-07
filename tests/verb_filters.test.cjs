@@ -7,9 +7,9 @@ function context(search,stored=null){
 }
 for(const [query,stored,count] of [
  ['?section=verbs&level=b1',null,118],['?section=flashcards&level=b1',null,118],
- ['?section=verbs&level=a2&verbSet=b1',null,118],['?section=flashcards&level=a2&verbSet=all',null,314],
- ['?section=verbs&level=a2&verbSet=a2','b1',196],['?section=flashcards&level=a2','b1',196],
- ['?section=flashcards&level=a2',null,196]
+ ['?section=verbs&level=a2&verbSet=b1',null,118],['?section=flashcards&level=a2&verbSet=all',null,315],
+ ['?section=verbs&level=a2&verbSet=a2','b1',197],['?section=flashcards&level=a2','b1',197],
+ ['?section=flashcards&level=a2',null,197]
 ]){
  const s=context(query,stored);assert.equal(vm.runInContext('dictionaryVerbs().length',s),count,query);
  assert.equal(vm.runInContext('new Set(dictionaryVerbs().map(v=>v.id)).size',s),count);
@@ -22,9 +22,9 @@ assert.equal(vm.runInContext('learningVerbs().length',b1),0,'dictionary entries 
 console.log('Verb filters: A2, B1, combined pool, saved selection and lesson isolation OK');
 for(const [query,count] of [
  ['?section=verbs&level=a2&verbLevel=b1&verbSubset=all',135],
- ['?section=flashcards&verbLevel=a2&verbSubset=core',112],
- ['?section=verbs&verbLevel=a2&verbSubset=additional',85],
- ['?section=verbs&verbLevel=all&verbSubset=all',314],
+ ['?section=flashcards&verbLevel=a2&verbSubset=core',123],
+ ['?section=verbs&verbLevel=a2&verbSubset=additional',75],
+ ['?section=verbs&verbLevel=all&verbSubset=all',315],
  ['?section=verbs&verbLevel=a2&verbSubset=all&verbLesson=a2:1',2],
  ['?section=verbs&verbLevel=b1&verbLesson=a2:1',0]
 ]) assert.equal(vm.runInContext('dictionaryVerbs().length',context(query)),count,query);

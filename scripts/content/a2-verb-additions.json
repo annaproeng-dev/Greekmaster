@@ -5941,5 +5941,51 @@
     "contextPerson": 2,
     "contextTense": "pres",
     "audio": null
+  },
+  {
+    "greek": "χαμογελάω / χαμογελώ",
+    "past": "χαμογέλασα",
+    "future": "θα χαμογελάσω",
+    "russian": "улыбаться",
+    "english": "to smile",
+    "conj_pres": [
+      "χαμογελάω",
+      "χαμογελάς",
+      "χαμογελάει",
+      "χαμογελάμε",
+      "χαμογελάτε",
+      "χαμογελάνε"
+    ],
+    "conj_past": [
+      "χαμογέλασα",
+      "χαμογέλασες",
+      "χαμογέλασε",
+      "χαμογελάσαμε",
+      "χαμογελάσατε",
+      "χαμογέλασαν"
+    ],
+    "conj_fut": [
+      "θα χαμογελάσω",
+      "θα χαμογελάσεις",
+      "θα χαμογελάσει",
+      "θα χαμογελάσουμε",
+      "θα χαμογελάσετε",
+      "θα χαμογελάσουν"
+    ],
+    "group": "b1",
+    "topics": [
+      "social",
+      "holiday"
+    ],
+    "level": "A2",
+    "irregular": false,
+    "aoristSupported": true,
+    "contextTemplate": "{v} στη φίλη μου.",
+    "ex_ru": "Я улыбаюсь своей подруге.",
+    "ex_en": "I smile at my friend.",
+    "contextPerson": 0,
+    "contextTense": "pres",
+    "audio": null,
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=χαμογελώ"
   }
 ]

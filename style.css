@@ -1727,3 +1727,7 @@ body:has(#sec-phrases.active) #practiceAllowance{display:none!important}#phraseW
 
 #sec-flashcards .fc-tense-chip[hidden]{display:none}
 #sec-flashcards .chip-imperfect{white-space:normal}
+
+.verb-view-switch{flex-wrap:wrap}
+.verb-view-switch a{text-decoration:none}
+.verb-view-switch [aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}

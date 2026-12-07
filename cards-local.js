@@ -32,15 +32,15 @@
  document.addEventListener('DOMContentLoaded',()=>{
   const section=document.getElementById('sec-flashcards');if(!section)return;
   section.classList.add('local-cards-clean');
-  for(const [id,current] of [['sec-flashcards','flashcards'],['sec-verbs','verbs']]){
+  for(const [id,current] of [['sec-flashcards','flashcards'],['sec-verbs','verbs'],['sec-practice','practice']]){
     const host=document.getElementById(id);if(!host)continue;
     const views=document.createElement('div');views.className='verb-view-switch';
     views.style.cssText='display:flex;gap:12px;margin:12px 0 24px';
-    for(const [target,label] of [['flashcards','Карточки'],['verbs','Список']]){
+    for(const [target,label] of [['flashcards','Карточки'],['verbs','Список'],['practice','Тренировка']]){
       const link=document.createElement('a');link.className='tool-btn';link.textContent=label;
-      const url=new URL(location.href);url.searchParams.set('section',target);url.searchParams.delete('view');link.href=url.pathname+url.search;
+      const url=new URL(location.href);url.searchParams.set('section',target);url.searchParams.delete('view');if(target!=='practice')url.searchParams.delete('exercise');link.href=url.pathname+url.search;
       if(target===current)link.setAttribute('aria-current','page');
-      link.onclick=()=>{const next=new URL(location.href);next.searchParams.set('section',target);next.searchParams.delete('view');link.href=next.pathname+next.search;};
+      link.onclick=()=>{const next=new URL(location.href);next.searchParams.set('section',target);next.searchParams.delete('view');if(target!=='practice')next.searchParams.delete('exercise');link.href=next.pathname+next.search;};
       views.append(link);
     }
     host.prepend(views);

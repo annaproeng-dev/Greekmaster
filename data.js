@@ -7914,6 +7914,52 @@ const A2_VERB_ADDITIONS = [
     "contextPerson": 2,
     "contextTense": "pres",
     "audio": null
+  },
+  {
+    "greek": "χαμογελάω / χαμογελώ",
+    "past": "χαμογέλασα",
+    "future": "θα χαμογελάσω",
+    "russian": "улыбаться",
+    "english": "to smile",
+    "conj_pres": [
+      "χαμογελάω",
+      "χαμογελάς",
+      "χαμογελάει",
+      "χαμογελάμε",
+      "χαμογελάτε",
+      "χαμογελάνε"
+    ],
+    "conj_past": [
+      "χαμογέλασα",
+      "χαμογέλασες",
+      "χαμογέλασε",
+      "χαμογελάσαμε",
+      "χαμογελάσατε",
+      "χαμογέλασαν"
+    ],
+    "conj_fut": [
+      "θα χαμογελάσω",
+      "θα χαμογελάσεις",
+      "θα χαμογελάσει",
+      "θα χαμογελάσουμε",
+      "θα χαμογελάσετε",
+      "θα χαμογελάσουν"
+    ],
+    "group": "b1",
+    "topics": [
+      "social",
+      "holiday"
+    ],
+    "level": "A2",
+    "irregular": false,
+    "aoristSupported": true,
+    "contextTemplate": "{v} στη φίλη μου.",
+    "ex_ru": "Я улыбаюсь своей подруге.",
+    "ex_en": "I smile at my friend.",
+    "contextPerson": 0,
+    "contextTense": "pres",
+    "audio": null,
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=χαμογελώ"
   }
 ];
 const A2_EXISTING_CONTEXTS = {
@@ -9441,6 +9487,7 @@ const A2_CONTEXT_RECORDINGS = {
 Object.assign(SITUATION_RECORDINGS,A2_CONTEXT_RECORDINGS);
 // Practical exam preparation priorities; these are editorial sets, not an official word quota.
 const A2_CORE_ADDITIONS=new Set([
+ 'αγαπάω / αγαπώ','ακυρώνω','νοικιάζω','καλώ','προσκαλώ','ξεκινάω / ξεκινώ','νιώθω','κουράζομαι','γελάω / γελώ','κερδίζω','χαμογελάω / χαμογελώ',
  'αρέσω','κρατάω / κρατώ','ακούω','κοιτάζω','δείχνω','αφήνω','πιάνω','χάνω','βρίσκομαι','γυρίζω','επιστρέφω',
  'αρχίζω','τελειώνω','σταματάω / σταματώ','χρησιμοποιώ','διορθώνω','κοιμάμαι','ξυπνάω / ξυπνώ','ντύνομαι',
  'ξεκουράζομαι','πεινάω / πεινώ','μαγειρεύω','ετοιμάζω','καθαρίζω','ρωτάω / ρωτώ','απαντάω / απαντώ','εξηγώ',
