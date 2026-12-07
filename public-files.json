@@ -62,7 +62,9 @@
     "telegram-miniapp.js",
     "terms.en.html",
     "terms.html",
+    "textbook-lessons.js",
     "theme.js",
+    "verb-filters.js",
     "verb-page.js",
     "verb.html"
   ],

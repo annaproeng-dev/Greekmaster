@@ -59,9 +59,19 @@ function renderVerbPage(){
     if (destination.origin === location.origin && ['/', '/index.html'].includes(destination.pathname)) back.href = destination.href;
   }
   const id=new URLSearchParams(location.search).get('id');
-  const v=ALL_VERBS.find(item=>item.id===id);
+  const v=[...ALL_VERBS,...B1_VERB_LIST].find(item=>item.id===id);
   if(!v){document.getElementById('verbDetail').innerHTML=`<h1>${pageT('empty_practice')}</h1>`;return;}
   document.title=`${v.greek} — ${pageT('page_title')}`;
+  if(!v.conj_pres){
+    const detail=document.getElementById('verbDetail');
+    const title=document.createElement('h1');title.textContent=v.greek;
+    const meaning=document.createElement('p');meaning.textContent=pageLang==='ru'?v.russian:v.english;
+    const forms=document.createElement('dl');
+    const labels=pageLang==='ru'?['Настоящее','Прошедшее','Простое будущее','Длительное прошедшее']:['Present','Past','Simple future','Imperfect'];
+    [v.greek,v.past,v.future,v.imperfect].forEach((value,i)=>{const label=document.createElement('dt');label.textContent=labels[i];const form=document.createElement('dd');form.textContent=value;form.lang='el';forms.append(label,form);});
+    detail.replaceChildren(title,meaning,forms);return;
+  }
+
   const translation=pageLang==='en'?v.english:v.russian;
   const group=pageT('group_'+v.group);
   const pastLabel=pageT(v.aoristSupported?'past_t':'past_imperfect');

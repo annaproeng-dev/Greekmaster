@@ -15,10 +15,10 @@
   for(const [id,value,label] of [['fcAllBtn','all',ru?'Все':'All'],['fcKnownList','known',ru?'Знаю':'Known'],['difficultBtn','learning',ru?'Повторить':'Review']]){const b=document.getElementById(id);b.textContent=label;b.classList.toggle('active',mode===value);b.setAttribute('aria-pressed',String(mode===value));}
   document.getElementById('markDifficultBtn').textContent=ru?'↻ Повторить':'↻ Review';
   document.getElementById('local-picture-toggle').checked=fcPicturesEnabled;
-  document.getElementById('local-train-verb').disabled=!fcDeck[fcIdx];
+  document.getElementById('local-train-verb').disabled=!fcDeck[fcIdx]?.conj_pres;
  };
  renderFC=function(...args){const result=originalRender.apply(this,args);if(!ready)return result;
-  const known=learningVerbs().filter(v=>mark(v)==='known').length,review=learningVerbs().filter(v=>mark(v)==='learning').length;
+  const known=dictionaryVerbs().filter(v=>mark(v)==='known').length,review=dictionaryVerbs().filter(v=>mark(v)==='learning').length;
   const el=document.getElementById('fcCombinedProgress'),head=el.querySelector('.fc-progress-head');
   if(head){head.lastElementChild.replaceChildren();for(const [value,text] of [['known','Знаю: '+known],['learning','Повторить: '+review]]){const b=document.createElement('button');b.type='button';b.className='local-progress-link';b.textContent=text;b.onclick=()=>setFCMode(value);head.lastElementChild.append(b);}}
   const empty=document.getElementById('local-empty-cards');empty.hidden=fcDeck.length>0;empty.textContent=mode==='known'?'Пока нет карточек с отметкой «Знаю».':mode==='learning'?'Пока нет карточек для повторения.':'В этом наборе пока нет карточек.';
@@ -32,6 +32,20 @@
  document.addEventListener('DOMContentLoaded',()=>{
   const section=document.getElementById('sec-flashcards');if(!section)return;
   section.classList.add('local-cards-clean');
+  for(const [id,current] of [['sec-flashcards','flashcards'],['sec-verbs','verbs']]){
+    const host=document.getElementById(id);if(!host)continue;
+    const views=document.createElement('div');views.className='verb-view-switch';
+    views.style.cssText='display:flex;gap:12px;margin:12px 0 24px';
+    for(const [target,label] of [['flashcards','Карточки'],['verbs','Список']]){
+      const link=document.createElement('a');link.className='tool-btn';link.textContent=label;
+      const url=new URL(location.href);url.searchParams.set('section',target);url.searchParams.delete('view');link.href=url.pathname+url.search;
+      if(target===current)link.setAttribute('aria-current','page');
+      link.onclick=()=>{const next=new URL(location.href);next.searchParams.set('section',target);next.searchParams.delete('view');link.href=next.pathname+next.search;};
+      views.append(link);
+    }
+    host.prepend(views);
+  }
+
   const errorReview=document.createElement('a');errorReview.id='local-error-review';errorReview.className='tool-btn local-error-review';errorReview.href='/#/review';errorReview.textContent='↻ Повторить ошибки';errorReview.addEventListener('click',e=>{e.preventDefault();navigateLearningPage(errorReview.href);});document.querySelector('.wrap').prepend(errorReview);
 
   document.querySelectorAll('#sec-flashcards .context-back').forEach(e=>e.remove());

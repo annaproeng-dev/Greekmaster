@@ -1,0 +1,1393 @@
+[
+  {
+    "greek": "διαφωνώ",
+    "russian": "не соглашаться",
+    "english": "to disagree",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-080",
+    "past": "διαφώνησα",
+    "future": "θα διαφωνήσω",
+    "imperfect": "διαφωνούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Διαφωνώ μαζί σου, αλλά σε ακούω.",
+    "ex_ru": "Я с тобой не согласен, но слушаю тебя.",
+    "ex_en": "I disagree with you, but I am listening to you.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      25
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "διαφωνώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%B9%CE%B1%CF%86%CF%89%CE%BD%CF%8E"
+  },
+  {
+    "greek": "συμβολίζω",
+    "russian": "символизировать",
+    "english": "to symbolise",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-081",
+    "past": "συμβόλισα",
+    "future": "θα συμβολίσω",
+    "imperfect": "συμβόλιζα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Το λευκό χρώμα συμβολίζει την ειρήνη.",
+    "ex_ru": "Белый цвет символизирует мир.",
+    "ex_en": "The colour white symbolises peace.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      25
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "συμβολίζω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%BC%CE%B2%CE%BF%CE%BB%CE%AF%CE%B6%CF%89"
+  },
+  {
+    "greek": "φαντάζομαι",
+    "russian": "представлять себе",
+    "english": "to imagine",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-082",
+    "past": "φαντάστηκα",
+    "future": "θα φανταστώ",
+    "imperfect": "φανταζόμουν",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "omai",
+    "irregular": false,
+    "ex_gr": "Φαντάζομαι το καινούριο μου σπίτι κοντά στη θάλασσα.",
+    "ex_ru": "Я представляю свой новый дом у моря.",
+    "ex_en": "I imagine my new home near the sea.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      25
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "φαντάζομαι",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%86%CE%B1%CE%BD%CF%84%CE%AC%CE%B6%CE%BF%CE%BC%CE%B1%CE%B9"
+  },
+  {
+    "greek": "ωριμάζω",
+    "russian": "взрослеть, становиться зрелым",
+    "english": "to mature",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-083",
+    "past": "ωρίμασα",
+    "future": "θα ωριμάσω",
+    "imperfect": "ωρίμαζα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Ο χαρακτήρας μας αλλάζει καθώς ωριμάζουμε.",
+    "ex_ru": "Наш характер меняется по мере взросления.",
+    "ex_en": "Our character changes as we mature.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      25
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "ωριμάζω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%89%CF%81%CE%B9%CE%BC%CE%AC%CE%B6%CF%89"
+  },
+  {
+    "greek": "ελευθερώνω",
+    "russian": "освобождать",
+    "english": "to free",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-084",
+    "past": "ελευθέρωσα",
+    "future": "θα ελευθερώσω",
+    "imperfect": "ελευθέρωνα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Αύριο θα ελευθερώσω το πουλί.",
+    "ex_ru": "Завтра я выпущу птицу на свободу.",
+    "ex_en": "Tomorrow I will set the bird free.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      40
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "ελευθερώνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%BB%CE%B5%CF%85%CE%B8%CE%B5%CF%81%CF%8E%CE%BD%CF%89"
+  },
+  {
+    "greek": "ερωτεύομαι",
+    "russian": "влюбляться",
+    "english": "to fall in love",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-085",
+    "past": "ερωτεύτηκα",
+    "future": "θα ερωτευτώ",
+    "imperfect": "ερωτευόμουν",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "omai",
+    "irregular": false,
+    "ex_gr": "Στην ταινία, η Μαρία ερωτεύεται έναν μουσικό.",
+    "ex_ru": "В фильме Мария влюбляется в музыканта.",
+    "ex_en": "In the film, Maria falls in love with a musician.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      40
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "ερωτεύομαι",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CF%81%CF%89%CF%84%CE%B5%CF%8D%CE%BF%CE%BC%CE%B1%CE%B9"
+  },
+  {
+    "greek": "αποχαιρετώ",
+    "russian": "прощаться",
+    "english": "to say goodbye",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-086",
+    "past": "αποχαιρέτησα",
+    "future": "θα αποχαιρετήσω",
+    "imperfect": "αποχαιρετούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "b1",
+    "irregular": false,
+    "ex_gr": "Αποχαιρετώ τους φίλους μου πριν φύγω.",
+    "ex_ru": "Я прощаюсь с друзьями перед отъездом.",
+    "ex_en": "I say goodbye to my friends before leaving.",
+    "lessonIds": [
+      "b1-1"
+    ],
+    "sourcePages": [
+      40
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αποχαιρετώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%80%CE%BF%CF%87%CE%B1%CE%B9%CF%81%CE%B5%CF%84%CF%8E"
+  },
+  {
+    "greek": "χτίζω",
+    "russian": "строить",
+    "english": "to build",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-087",
+    "past": "έχτισα",
+    "future": "θα χτίσω",
+    "imperfect": "έχτιζα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Χτίζουμε ένα μικρό σπίτι στο χωριό.",
+    "ex_ru": "Мы строим маленький дом в деревне.",
+    "ex_en": "We are building a small house in the village.",
+    "lessonIds": [
+      "b1-2"
+    ],
+    "sourcePages": [
+      60
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "χτίζω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CF%84%CE%AF%CE%B6%CF%89"
+  },
+  {
+    "greek": "γκρεμίζω",
+    "russian": "сносить",
+    "english": "to demolish",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-088",
+    "past": "γκρέμισα",
+    "future": "θα γκρεμίσω",
+    "imperfect": "γκρέμιζα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Θα γκρεμίσουν τον παλιό τοίχο.",
+    "ex_ru": "Они снесут старую стену.",
+    "ex_en": "They will demolish the old wall.",
+    "lessonIds": [
+      "b1-2"
+    ],
+    "sourcePages": [
+      60
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "γκρεμίζω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%BA%CF%81%CE%B5%CE%BC%CE%AF%CE%B6%CF%89"
+  },
+  {
+    "greek": "στεγνώνω",
+    "russian": "сушить; высыхать",
+    "english": "to dry",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-089",
+    "past": "στέγνωσα",
+    "future": "θα στεγνώσω",
+    "imperfect": "στέγνωνα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Στεγνώνω τα ρούχα στον ήλιο.",
+    "ex_ru": "Я сушу одежду на солнце.",
+    "ex_en": "I dry the clothes in the sun.",
+    "lessonIds": [
+      "b1-2"
+    ],
+    "sourcePages": [
+      60
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "στεγνώνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%84%CE%B5%CE%B3%CE%BD%CF%8E%CE%BD%CF%89"
+  },
+  {
+    "greek": "βρέχω",
+    "russian": "мочить",
+    "english": "to wet",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-090",
+    "past": "έβρεξα",
+    "future": "θα βρέξω",
+    "imperfect": "έβρεχα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Βρέχω το πανί με λίγο νερό.",
+    "ex_ru": "Я смачиваю тряпку небольшим количеством воды.",
+    "ex_en": "I wet the cloth with a little water.",
+    "lessonIds": [
+      "b1-2"
+    ],
+    "sourcePages": [
+      60
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "βρέχω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B2%CF%81%CE%AD%CF%87%CF%89",
+    "formNotes": {
+      "ru": "βρέχω — мочить что-либо. «Идёт дождь» — βρέχει.",
+      "en": "βρέχω means to wet something. For “it is raining”, use βρέχει."
+    }
+  },
+  {
+    "greek": "συνδυάζω",
+    "russian": "сочетать",
+    "english": "to combine",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-091",
+    "past": "συνδύασα",
+    "future": "θα συνδυάσω",
+    "imperfect": "συνδύαζα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "home"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Συνδυάζω τη δουλειά με τις σπουδές.",
+    "ex_ru": "Я совмещаю работу с учёбой.",
+    "ex_en": "I combine work with studying.",
+    "lessonIds": [
+      "b1-2"
+    ],
+    "sourcePages": [
+      77
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "συνδυάζω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%BD%CE%B4%CF%85%CE%AC%CE%B6%CF%89"
+  },
+  {
+    "greek": "ψυχαγωγώ",
+    "russian": "развлекать",
+    "english": "to entertain",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-092",
+    "past": "ψυχαγώγησα",
+    "future": "θα ψυχαγωγήσω",
+    "imperfect": "ψυχαγωγούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "holiday"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Η μουσική ψυχαγωγεί μικρούς και μεγάλους.",
+    "ex_ru": "Музыка развлекает детей и взрослых.",
+    "ex_en": "Music entertains children and adults.",
+    "lessonIds": [
+      "b1-3"
+    ],
+    "sourcePages": [
+      101
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "ψυχαγωγώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%88%CF%85%CF%87%CE%B1%CE%B3%CF%89%CE%B3%CF%8E"
+  },
+  {
+    "greek": "αθλούμαι",
+    "russian": "заниматься спортом",
+    "english": "to do sport",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-093",
+    "past": "αθλήθηκα",
+    "future": "θα αθληθώ",
+    "imperfect": "αθλούμουν",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "holiday"
+    ],
+    "aoristSupported": true,
+    "group": "omai",
+    "irregular": false,
+    "ex_gr": "Αθλούμαι τρεις φορές την εβδομάδα.",
+    "ex_ru": "Я занимаюсь спортом три раза в неделю.",
+    "ex_en": "I do sport three times a week.",
+    "lessonIds": [
+      "b1-3"
+    ],
+    "sourcePages": [
+      101
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αθλούμαι",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%B8%CE%BB%CE%BF%CF%8D%CE%BC%CE%B1%CE%B9"
+  },
+  {
+    "greek": "απειλώ",
+    "russian": "угрожать",
+    "english": "to threaten",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-094",
+    "past": "απείλησα",
+    "future": "θα απειλήσω",
+    "imperfect": "απειλούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "holiday",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Η ρύπανση απειλεί την υγεία μας.",
+    "ex_ru": "Загрязнение угрожает нашему здоровью.",
+    "ex_en": "Pollution threatens our health.",
+    "lessonIds": [
+      "b1-3",
+      "b1-4"
+    ],
+    "sourcePages": [
+      101,
+      157
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "απειλώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%80%CE%B5%CE%B9%CE%BB%CF%8E"
+  },
+  {
+    "greek": "μετανιώνω",
+    "russian": "сожалеть, раскаиваться",
+    "english": "to regret",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-095",
+    "past": "μετάνιωσα",
+    "future": "θα μετανιώσω",
+    "imperfect": "μετάνιωνα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "shopping",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Μετανιώνω για τα λόγια μου και ζητώ συγγνώμη.",
+    "ex_ru": "Я сожалею о своих словах и прошу прощения.",
+    "ex_en": "I regret my words and apologise.",
+    "lessonIds": [
+      "b1-4",
+      "b1-6"
+    ],
+    "sourcePages": [
+      142,
+      220
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "μετανιώνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BC%CE%B5%CF%84%CE%B1%CE%BD%CE%B9%CF%8E%CE%BD%CF%89"
+  },
+  {
+    "greek": "συγχωρώ",
+    "russian": "прощать",
+    "english": "to forgive",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-096",
+    "past": "συγχώρεσα",
+    "future": "θα συγχωρέσω",
+    "imperfect": "συγχωρούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "b1",
+    "irregular": false,
+    "ex_gr": "Συγχωρώ τον φίλο μου για το λάθος του.",
+    "ex_ru": "Я прощаю другу его ошибку.",
+    "ex_en": "I forgive my friend for his mistake.",
+    "lessonIds": [
+      "b1-4"
+    ],
+    "sourcePages": [
+      142
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "συγχωρώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%B3%CF%87%CF%89%CF%81%CF%8E"
+  },
+  {
+    "greek": "αντιγράφω",
+    "russian": "списывать, копировать",
+    "english": "to copy",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-097",
+    "past": "αντέγραψα",
+    "future": "θα αντιγράψω",
+    "imperfect": "αντέγραφα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Αντιγράφω τη διεύθυνση στο σημειωματάριό μου.",
+    "ex_ru": "Я переписываю адрес в свой блокнот.",
+    "ex_en": "I copy the address into my notebook.",
+    "lessonIds": [
+      "b1-4"
+    ],
+    "sourcePages": [
+      142
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αντιγράφω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%BD%CF%84%CE%B9%CE%B3%CF%81%CE%AC%CF%86%CF%89"
+  },
+  {
+    "greek": "γκρινιάζω",
+    "russian": "ворчать",
+    "english": "to complain",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-098",
+    "past": "γκρίνιαξα",
+    "future": "θα γκρινιάξω",
+    "imperfect": "γκρίνιαζα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Το παιδί γκρινιάζει επειδή είναι κουρασμένο.",
+    "ex_ru": "Ребёнок капризничает, потому что устал.",
+    "ex_en": "The child is whining because they are tired.",
+    "lessonIds": [
+      "b1-4"
+    ],
+    "sourcePages": [
+      142
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "γκρινιάζω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B3%CE%BA%CF%81%CE%B9%CE%BD%CE%B9%CE%AC%CE%B6%CF%89"
+  },
+  {
+    "greek": "φέρομαι",
+    "russian": "вести себя, обращаться с кем-либо",
+    "english": "to behave, treat",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-099",
+    "past": "φέρθηκα",
+    "future": "θα φερθώ",
+    "imperfect": "φερόμουν",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "omai",
+    "irregular": true,
+    "ex_gr": "Προσπαθώ να φέρομαι ευγενικά σε όλους.",
+    "ex_ru": "Я стараюсь вежливо обращаться со всеми.",
+    "ex_en": "I try to treat everyone politely.",
+    "lessonIds": [
+      "b1-4"
+    ],
+    "sourcePages": [
+      157
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "φέρομαι",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9"
+  },
+  {
+    "greek": "κοροϊδεύω",
+    "russian": "насмехаться, дразнить",
+    "english": "to make fun of",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-100",
+    "past": "κορόιδεψα",
+    "future": "θα κοροϊδέψω",
+    "imperfect": "κορόιδευα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "health",
+      "social"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Δεν κοροϊδεύω κάποιον όταν κάνει λάθος.",
+    "ex_ru": "Я не высмеиваю человека, когда он ошибается.",
+    "ex_en": "I do not make fun of someone when they make a mistake.",
+    "lessonIds": [
+      "b1-4"
+    ],
+    "sourcePages": [
+      157
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "κοροϊδεύω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%BA%CE%BF%CF%81%CE%BF%CF%8A%CE%B4%CE%B5%CF%8D%CF%89"
+  },
+  {
+    "greek": "αυξάνω",
+    "russian": "увеличивать",
+    "english": "to increase",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-101",
+    "past": "αύξησα",
+    "future": "θα αυξήσω",
+    "imperfect": "αύξανα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "food",
+      "health",
+      "holiday",
+      "travel"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Αυξάνουμε τον χρόνο που αφιερώνουμε στην άσκηση.",
+    "ex_ru": "Мы увеличиваем время, которое уделяем физическим упражнениям.",
+    "ex_en": "We increase the time we spend exercising.",
+    "lessonIds": [
+      "b1-5",
+      "b1-7"
+    ],
+    "sourcePages": [
+      178,
+      263
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αυξάνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%85%CE%BE%CE%AC%CE%BD%CF%89"
+  },
+  {
+    "greek": "διακοσμώ",
+    "russian": "украшать",
+    "english": "to decorate",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-102",
+    "past": "διακόσμησα",
+    "future": "θα διακοσμήσω",
+    "imperfect": "διακοσμούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "holiday",
+      "travel"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Διακοσμώ το δωμάτιο με λουλούδια.",
+    "ex_ru": "Я украшаю комнату цветами.",
+    "ex_en": "I decorate the room with flowers.",
+    "lessonIds": [
+      "b1-5"
+    ],
+    "sourcePages": [
+      178
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "διακοσμώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%B9%CE%B1%CE%BA%CE%BF%CF%83%CE%BC%CF%8E"
+  },
+  {
+    "greek": "αναχωρώ",
+    "russian": "отправляться",
+    "english": "to depart",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-103",
+    "past": "αναχώρησα",
+    "future": "θα αναχωρήσω",
+    "imperfect": "αναχωρούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "holiday",
+      "travel"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Αναχωρώ για την Αθήνα αύριο το πρωί.",
+    "ex_ru": "Я отправляюсь в Афины завтра утром.",
+    "ex_en": "I leave for Athens tomorrow morning.",
+    "lessonIds": [
+      "b1-5"
+    ],
+    "sourcePages": [
+      199
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αναχωρώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%BD%CE%B1%CF%87%CF%89%CF%81%CF%8E"
+  },
+  {
+    "greek": "σπαταλώ",
+    "russian": "тратить впустую",
+    "english": "to waste",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-104",
+    "past": "σπατάλησα",
+    "future": "θα σπαταλήσω",
+    "imperfect": "σπαταλούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "shopping"
+    ],
+    "aoristSupported": true,
+    "group": "b1",
+    "irregular": false,
+    "ex_gr": "Δεν θέλω να σπαταλώ χρήματα σε άχρηστα πράγματα.",
+    "ex_ru": "Я не хочу тратить деньги на ненужные вещи.",
+    "ex_en": "I do not want to waste money on useless things.",
+    "lessonIds": [
+      "b1-6"
+    ],
+    "sourcePages": [
+      237
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "σπαταλώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%80%CE%B1%CF%84%CE%B1%CE%BB%CF%8E"
+  },
+  {
+    "greek": "χαμηλώνω",
+    "russian": "снижать, опускать",
+    "english": "to lower",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-105",
+    "past": "χαμήλωσα",
+    "future": "θα χαμηλώσω",
+    "imperfect": "χαμήλωνα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "shopping"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Χαμηλώνω τη μουσική για να μιλήσουμε.",
+    "ex_ru": "Я делаю музыку тише, чтобы мы могли поговорить.",
+    "ex_en": "I turn down the music so we can talk.",
+    "lessonIds": [
+      "b1-6"
+    ],
+    "sourcePages": [
+      237
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "χαμηλώνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%87%CE%B1%CE%BC%CE%B7%CE%BB%CF%8E%CE%BD%CF%89"
+  },
+  {
+    "greek": "διαφέρω",
+    "russian": "отличаться",
+    "english": "to differ",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-106",
+    "past": "διέφερα",
+    "future": "θα διαφέρω",
+    "imperfect": "διέφερα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "food",
+      "health"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Οι δύο προτάσεις διαφέρουν στο κόστος.",
+    "ex_ru": "Эти два предложения отличаются по стоимости.",
+    "ex_en": "The two proposals differ in cost.",
+    "lessonIds": [
+      "b1-7"
+    ],
+    "sourcePages": [
+      262
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "διαφέρω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CF%89",
+    "pastAspect": "shared",
+    "formNotes": {
+      "ru": "Форма διέφερα используется и в аористе, и в παρατατικός; значение зависит от контекста.",
+      "en": "The form διέφερα is used for both aorist and imperfect; the meaning depends on context."
+    }
+  },
+  {
+    "greek": "αφαιρώ",
+    "russian": "убирать, вычитать",
+    "english": "to remove, subtract",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-107",
+    "past": "αφαίρεσα",
+    "future": "θα αφαιρέσω",
+    "imperfect": "αφαιρούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "food",
+      "health"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Αφαιρώ τη ζάχαρη από τη συνταγή.",
+    "ex_ru": "Я убираю сахар из рецепта.",
+    "ex_en": "I remove the sugar from the recipe.",
+    "lessonIds": [
+      "b1-7"
+    ],
+    "sourcePages": [
+      263
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αφαιρώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%86%CE%B1%CE%B9%CF%81%CF%8E"
+  },
+  {
+    "greek": "ζαλίζομαι",
+    "russian": "испытывать головокружение",
+    "english": "to feel dizzy",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-108",
+    "past": "ζαλίστηκα",
+    "future": "θα ζαλιστώ",
+    "imperfect": "ζαλιζόμουν",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "food",
+      "health"
+    ],
+    "aoristSupported": true,
+    "group": "omai",
+    "irregular": false,
+    "ex_gr": "Ζαλίζομαι όταν ταξιδεύω με πλοίο.",
+    "ex_ru": "У меня кружится голова, когда я путешествую на корабле.",
+    "ex_en": "I feel dizzy when I travel by ship.",
+    "lessonIds": [
+      "b1-7"
+    ],
+    "sourcePages": [
+      282
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "ζαλίζομαι",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B6%CE%B1%CE%BB%CE%AF%CE%B6%CE%BF%CE%BC%CE%B1%CE%B9"
+  },
+  {
+    "greek": "πετυχαίνω",
+    "russian": "добиваться успеха",
+    "english": "to succeed",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-109",
+    "past": "πέτυχα",
+    "future": "θα πετύχω",
+    "imperfect": "πετύχαινα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Προσπαθώ κάθε μέρα για να πετύχω τον στόχο μου.",
+    "ex_ru": "Я стараюсь каждый день, чтобы достичь своей цели.",
+    "ex_en": "I try every day to achieve my goal.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      304
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "πετυχαίνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%80%CE%B5%CF%84%CF%85%CF%87%CE%B1%CE%AF%CE%BD%CF%89"
+  },
+  {
+    "greek": "αποτυχαίνω",
+    "russian": "терпеть неудачу",
+    "english": "to fail",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-110",
+    "past": "απέτυχα",
+    "future": "θα αποτύχω",
+    "imperfect": "αποτύχαινα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Αν αποτύχω στις εξετάσεις, θα προσπαθήσω ξανά.",
+    "ex_ru": "Если я не сдам экзамен, я попробую снова.",
+    "ex_en": "If I fail the exam, I will try again.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      304
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αποτυχαίνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%80%CE%BF%CF%84%CF%85%CF%87%CE%B1%CE%AF%CE%BD%CF%89"
+  },
+  {
+    "greek": "συμμετέχω",
+    "russian": "участвовать",
+    "english": "to participate",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-111",
+    "past": "συμμετείχα",
+    "future": "θα συμμετάσχω",
+    "imperfect": "συμμετείχα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Αύριο θα συμμετάσχω σε μια συνάντηση της ομάδας.",
+    "ex_ru": "Завтра я приму участие во встрече группы.",
+    "ex_en": "Tomorrow I will take part in a group meeting.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      304
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "συμμετέχω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%83%CF%85%CE%BC%CE%BC%CE%B5%CF%84%CE%AD%CF%87%CF%89",
+    "pastAspect": "shared",
+    "formNotes": {
+      "ru": "Форма συμμετείχα используется и в аористе, и в παρατατικός; значение зависит от контекста.",
+      "en": "The form συμμετείχα is used for both aorist and imperfect; the meaning depends on context."
+    }
+  },
+  {
+    "greek": "εγκαταλείπω",
+    "russian": "бросать, оставлять",
+    "english": "to abandon",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-112",
+    "past": "εγκατέλειψα",
+    "future": "θα εγκαταλείψω",
+    "imperfect": "εγκατέλειπα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": true,
+    "ex_gr": "Δεν εγκαταλείπω την προσπάθεια όταν δυσκολεύομαι.",
+    "ex_ru": "Я не бросаю попытки, когда мне трудно.",
+    "ex_en": "I do not give up trying when things get difficult.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      304
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "εγκαταλείπω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%B3%CE%BA%CE%B1%CF%84%CE%B1%CE%BB%CE%B5%CE%AF%CF%80%CF%89"
+  },
+  {
+    "greek": "αξιολογώ",
+    "russian": "оценивать",
+    "english": "to assess",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-113",
+    "past": "αξιολόγησα",
+    "future": "θα αξιολογήσω",
+    "imperfect": "αξιολογούσα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "b2",
+    "irregular": false,
+    "ex_gr": "Αξιολογώ τις επιλογές μου πριν αποφασίσω.",
+    "ex_ru": "Я оцениваю свои варианты, прежде чем принять решение.",
+    "ex_en": "I assess my options before deciding.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      305
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αξιολογώ",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CE%BE%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CF%8E"
+  },
+  {
+    "greek": "ενθαρρύνω",
+    "russian": "ободрять",
+    "english": "to encourage",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-114",
+    "past": "ενθάρρυνα",
+    "future": "θα ενθαρρύνω",
+    "imperfect": "ενθάρρυνα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Ενθαρρύνω την αδελφή μου να συνεχίσει τις σπουδές της.",
+    "ex_ru": "Я поддерживаю сестру в её желании продолжить учёбу.",
+    "ex_en": "I encourage my sister to continue her studies.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      319
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "ενθαρρύνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%BD%CE%B8%CE%B1%CF%81%CF%81%CF%8D%CE%BD%CF%89",
+    "pastAspect": "shared",
+    "formNotes": {
+      "ru": "Форма ενθάρρυνα используется и в аористе, и в παρατατικός; значение зависит от контекста.",
+      "en": "The form ενθάρρυνα is used for both aorist and imperfect; the meaning depends on context."
+    }
+  },
+  {
+    "greek": "αποθαρρύνω",
+    "russian": "лишать уверенности",
+    "english": "to discourage",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-115",
+    "past": "αποθάρρυνα",
+    "future": "θα αποθαρρύνω",
+    "imperfect": "αποθάρρυνα",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "work"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Οι δυσκολίες δεν πρέπει να μας αποθαρρύνουν.",
+    "ex_ru": "Трудности не должны лишать нас уверенности.",
+    "ex_en": "Difficulties should not discourage us.",
+    "lessonIds": [
+      "b1-8"
+    ],
+    "sourcePages": [
+      319
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "αποθαρρύνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B1%CF%80%CE%BF%CE%B8%CE%B1%CF%81%CF%81%CF%8D%CE%BD%CF%89",
+    "pastAspect": "shared",
+    "formNotes": {
+      "ru": "Форма αποθάρρυνα используется и в аористе, и в παρατατικός; значение зависит от контекста.",
+      "en": "The form αποθάρρυνα is used for both aorist and imperfect; the meaning depends on context."
+    }
+  },
+  {
+    "greek": "ψυχραίνει",
+    "russian": "холодает",
+    "english": "it gets colder",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-116",
+    "past": "ψύχρανε",
+    "future": "θα ψυχράνει",
+    "imperfect": "ψύχραινε",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "daily",
+      "picnic"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Το βράδυ ψυχραίνει ο καιρός.",
+    "ex_ru": "Вечером становится прохладнее.",
+    "ex_en": "The weather gets cooler in the evening.",
+    "lessonIds": [
+      "b1-9"
+    ],
+    "sourcePages": [
+      340
+    ],
+    "formsPerson": 2,
+    "dictionaryLemma": "ψυχραίνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CF%88%CF%85%CF%87%CF%81%CE%B1%CE%AF%CE%BD%CF%89",
+    "formNotes": {
+      "ru": "О погоде: все четыре формы даны в третьем лице единственного числа (ο καιρός).",
+      "en": "Weather use: all four forms are in the third-person singular (ο καιρός)."
+    }
+  },
+  {
+    "greek": "ζεσταίνει",
+    "russian": "теплеет",
+    "english": "it gets warmer",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-117",
+    "past": "ζέστανε",
+    "future": "θα ζεστάνει",
+    "imperfect": "ζέσταινε",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "daily",
+      "picnic"
+    ],
+    "aoristSupported": true,
+    "group": "a",
+    "irregular": false,
+    "ex_gr": "Την άνοιξη ζεσταίνει ο καιρός.",
+    "ex_ru": "Весной становится теплее.",
+    "ex_en": "The weather gets warmer in spring.",
+    "lessonIds": [
+      "b1-9"
+    ],
+    "sourcePages": [
+      340
+    ],
+    "formsPerson": 2,
+    "dictionaryLemma": "ζεσταίνω",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B6%CE%B5%CF%83%CF%84%CE%B1%CE%AF%CE%BD%CF%89",
+    "formNotes": {
+      "ru": "О погоде: все четыре формы даны в третьем лице единственного числа (ο καιρός).",
+      "en": "Weather use: all four forms are in the third-person singular (ο καιρός)."
+    }
+  },
+  {
+    "greek": "εξαρτώμαι",
+    "russian": "зависеть",
+    "english": "to depend",
+    "level": "B1",
+    "status": "dictionary-only",
+    "source": "klik-b1-vocabulary",
+    "id": "b1-118",
+    "past": "εξαρτήθηκα",
+    "future": "θα εξαρτηθώ",
+    "imperfect": "εξαρτιόμουν",
+    "levels": [
+      "B1"
+    ],
+    "learningSet": "b1",
+    "topics": [
+      "daily",
+      "picnic"
+    ],
+    "aoristSupported": true,
+    "group": "omai",
+    "irregular": false,
+    "ex_gr": "Δεν θέλω να εξαρτώμαι οικονομικά από τους γονείς μου.",
+    "ex_ru": "Я не хочу финансово зависеть от родителей.",
+    "ex_en": "I do not want to depend on my parents financially.",
+    "lessonIds": [
+      "b1-9"
+    ],
+    "sourcePages": [
+      355
+    ],
+    "formsPerson": 0,
+    "dictionaryLemma": "εξαρτώμαι",
+    "lexiconUrl": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/triantafyllides/search.html?lq=%CE%B5%CE%BE%CE%B1%CF%81%CF%84%CF%8E%CE%BC%CE%B1%CE%B9"
+  }
+]

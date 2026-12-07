@@ -1,0 +1,25 @@
+Shared textbook lesson catalog, 7 December 2026 (local only)
+
+Canonical data: scripts/content/textbook-lessons.json
+Browser runtime: textbook-lessons.js
+Build: python3 scripts/build_textbook_lessons.py
+
+A2 / Ελληνικά Α
+- All 20 unit numbers, Greek titles and printed start pages checked against contents (PDF 4–5).
+- Existing Russian names are topic labels rather than literal translations of every Greek title.
+- Verb membership preserves the existing OCR candidate selections, including page evidence.
+- IMPORTANT: this does not complete a manual audit of all A2 verbs. Instructions may still be included; shared boundary spreads and ambiguous OCR require review. The catalog explicitly retains membership-review-pending status. Do not mark this content audit complete.
+- Removed unrelated demo lesson 2 “Кафе” and lesson 3 “Повседневные дела” from the textbook lesson listing. Textbook units 2 and 3 now use the canonical names and verb membership.
+- A2 lexical cards currently contain these verb selections; a full noun/adjective/phrase lexicon is outside this verb-alignment change.
+
+B1 / Κλικ B1
+- Supplied B1_Book.pdf identified visually as ΚΛΙΚ στα ελληνικά, επίπεδο B1.
+- Contents at PDF 19 checked: 9 units. Reused the previously reviewed vocabulary selection in scripts/content/klik-b1-lessons.json (467 words, verbs and phrases).
+- These are selections from both vocabulary blocks in each unit, not an exhaustive transcription of the textbook.
+- 73 per-unit verb memberships; reused original A2 verb ids where possible.
+- Imported 39 previously prepared dictionary records missing from the local catalog. No conjugation paradigms or images invented.
+- B1 filter also includes A2 entries explicitly used by these B1 lessons; it is not limited to records whose id begins with b1-.
+
+List, cards and practice resolve the same lesson ids. Practice uses only records with existing full paradigms and explains the available count. Full B1 paradigms remain separate work.
+
+Validation: tests/textbook_lessons.test.cjs and tests/verb_filters.test.cjs; browser checks for shared B1 list/card counts, A2/B1 lesson lists and mobile width.
