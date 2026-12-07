@@ -1,0 +1,887 @@
+{
+  "sourceRows": 68,
+  "sourceExpanded": 70,
+  "currentCore": 112,
+  "alreadyCore": [
+    {
+      "greek": "είμαι",
+      "page": 1,
+      "canonical": "είμαι",
+      "id": "ειμαι",
+      "set": "core",
+      "russian": "быть"
+    },
+    {
+      "greek": "έχω",
+      "page": 1,
+      "canonical": "έχω",
+      "id": "εχω",
+      "set": "core",
+      "russian": "иметь"
+    },
+    {
+      "greek": "πηγαίνω",
+      "page": 1,
+      "canonical": "πηγαίνω",
+      "id": "πηγαινω",
+      "set": "core",
+      "russian": "идти"
+    },
+    {
+      "greek": "έρχομαι",
+      "page": 1,
+      "canonical": "έρχομαι",
+      "id": "ερχομαι",
+      "set": "core",
+      "russian": "приходить"
+    },
+    {
+      "greek": "μένω",
+      "page": 1,
+      "canonical": "μένω",
+      "id": "μενω",
+      "set": "core",
+      "russian": "жить, оставаться"
+    },
+    {
+      "greek": "βλέπω",
+      "page": 1,
+      "canonical": "βλέπω",
+      "id": "βλεπω",
+      "set": "core",
+      "russian": "видеть"
+    },
+    {
+      "greek": "μαθαίνω",
+      "page": 1,
+      "canonical": "μαθαίνω",
+      "id": "μαθαινω",
+      "set": "core",
+      "russian": "учить, узнавать"
+    },
+    {
+      "greek": "τρώω",
+      "page": 1,
+      "canonical": "τρώω",
+      "id": "τρωω",
+      "set": "core",
+      "russian": "есть"
+    },
+    {
+      "greek": "πίνω",
+      "page": 1,
+      "canonical": "πίνω",
+      "id": "πινω",
+      "set": "core",
+      "russian": "пить"
+    },
+    {
+      "greek": "λέω",
+      "page": 1,
+      "canonical": "λέω",
+      "id": "λεω",
+      "set": "core",
+      "russian": "говорить"
+    },
+    {
+      "greek": "βάζω",
+      "page": 1,
+      "canonical": "βάζω",
+      "id": "βαζω",
+      "set": "core",
+      "russian": "класть, ставить"
+    },
+    {
+      "greek": "βγάζω",
+      "page": 1,
+      "canonical": "βγάζω",
+      "id": "βγαζω",
+      "set": "core",
+      "russian": "вынимать, снимать"
+    },
+    {
+      "greek": "παίρνω",
+      "page": 1,
+      "canonical": "παίρνω",
+      "id": "παιρνω",
+      "set": "core",
+      "russian": "брать"
+    },
+    {
+      "greek": "δίνω",
+      "page": 1,
+      "canonical": "δίνω",
+      "id": "δινω",
+      "set": "core",
+      "russian": "давать"
+    },
+    {
+      "greek": "ακούω",
+      "page": 1,
+      "canonical": "ακούω",
+      "id": "ακουω",
+      "set": "core",
+      "russian": "слушать, слышать"
+    },
+    {
+      "greek": "βγαίνω",
+      "page": 1,
+      "canonical": "βγαίνω",
+      "id": "βγαινω",
+      "set": "core",
+      "russian": "выходить"
+    },
+    {
+      "greek": "μπαίνω",
+      "page": 1,
+      "canonical": "μπαίνω",
+      "id": "μπαινω",
+      "set": "core",
+      "russian": "входить"
+    },
+    {
+      "greek": "στέλνω",
+      "page": 1,
+      "canonical": "στέλνω",
+      "id": "στελνω",
+      "set": "core",
+      "russian": "отправлять"
+    },
+    {
+      "greek": "βρίσκω",
+      "page": 1,
+      "canonical": "βρίσκω",
+      "id": "βρισκω",
+      "set": "core",
+      "russian": "находить"
+    },
+    {
+      "greek": "ψάχνω",
+      "page": 1,
+      "canonical": "ψάχνω",
+      "id": "ψαχνω",
+      "set": "core",
+      "russian": "искать"
+    },
+    {
+      "greek": "φεύγω",
+      "page": 1,
+      "canonical": "φεύγω",
+      "id": "φευγω",
+      "set": "core",
+      "russian": "уходить, уезжать"
+    },
+    {
+      "greek": "φτάνω",
+      "page": 1,
+      "canonical": "φτάνω",
+      "id": "φτανω",
+      "set": "core",
+      "russian": "прибывать"
+    },
+    {
+      "greek": "ανεβαίνω",
+      "page": 1,
+      "canonical": "ανεβαίνω",
+      "id": "ανεβαινω",
+      "set": "core",
+      "russian": "подниматься"
+    },
+    {
+      "greek": "κατεβαίνω",
+      "page": 1,
+      "canonical": "κατεβαίνω",
+      "id": "κατεβαινω",
+      "set": "core",
+      "russian": "спускаться"
+    },
+    {
+      "greek": "παραγγέλνω",
+      "page": 1,
+      "canonical": "παραγγέλνω",
+      "id": "παραγγελνω",
+      "set": "core",
+      "russian": "заказывать"
+    },
+    {
+      "greek": "γίνομαι",
+      "page": 1,
+      "canonical": "γίνομαι",
+      "id": "γινομαι",
+      "set": "core",
+      "russian": "становиться"
+    },
+    {
+      "greek": "μιλάω",
+      "page": 2,
+      "canonical": "μιλάω / μιλώ",
+      "id": "μιλαω-μιλω",
+      "set": "core",
+      "russian": "разговаривать"
+    },
+    {
+      "greek": "αγοράζω",
+      "page": 2,
+      "canonical": "αγοράζω",
+      "id": "αγοραζω",
+      "set": "core",
+      "russian": "покупать"
+    },
+    {
+      "greek": "ψωνίζω",
+      "page": 2,
+      "canonical": "ψωνίζω",
+      "id": "ψωνιζω",
+      "set": "core",
+      "russian": "делать покупки"
+    },
+    {
+      "greek": "πληρώνω",
+      "page": 2,
+      "canonical": "πληρώνω",
+      "id": "πληρωνω",
+      "set": "core",
+      "russian": "платить"
+    },
+    {
+      "greek": "ξυπνάω",
+      "page": 2,
+      "canonical": "ξυπνάω / ξυπνώ",
+      "id": "ξυπναω-ξυπνω",
+      "set": "core",
+      "russian": "просыпаться, будить"
+    },
+    {
+      "greek": "ρωτάω",
+      "page": 2,
+      "canonical": "ρωτάω / ρωτώ",
+      "id": "ρωταω-ρωτω",
+      "set": "core",
+      "russian": "спрашивать"
+    },
+    {
+      "greek": "απαντάω",
+      "page": 2,
+      "canonical": "απαντάω / απαντώ",
+      "id": "απανταω-απαντω",
+      "set": "core",
+      "russian": "отвечать"
+    },
+    {
+      "greek": "ζητάω",
+      "page": 2,
+      "canonical": "ζητάω / ζητώ",
+      "id": "ζηταω-ζητω",
+      "set": "core",
+      "russian": "просить"
+    },
+    {
+      "greek": "χάνω",
+      "page": 2,
+      "canonical": "χάνω",
+      "id": "χανω",
+      "set": "core",
+      "russian": "терять, проигрывать"
+    },
+    {
+      "greek": "πέφτω",
+      "page": 2,
+      "canonical": "πέφτω",
+      "id": "πεφτω",
+      "set": "core",
+      "russian": "падать"
+    },
+    {
+      "greek": "φέρνω",
+      "page": 2,
+      "canonical": "φέρνω",
+      "id": "φερνω",
+      "set": "core",
+      "russian": "приносить"
+    },
+    {
+      "greek": "μαγειρεύω",
+      "page": 2,
+      "canonical": "μαγειρεύω",
+      "id": "μαγειρευω",
+      "set": "core",
+      "russian": "готовить еду"
+    },
+    {
+      "greek": "γνωρίζω",
+      "page": 2,
+      "canonical": "γνωρίζω",
+      "id": "γνωριζω",
+      "set": "core",
+      "russian": "знать, знакомиться"
+    },
+    {
+      "greek": "συναντάω",
+      "page": 2,
+      "canonical": "συναντάω / συναντώ",
+      "id": "συνανταω-συναντω",
+      "set": "core",
+      "russian": "встречать"
+    },
+    {
+      "greek": "περνάω",
+      "page": 2,
+      "canonical": "περνάω / περνώ",
+      "id": "περναω-περνω",
+      "set": "core",
+      "russian": "проходить, проводить время"
+    },
+    {
+      "greek": "προτιμώ",
+      "page": 2,
+      "canonical": "προτιμάω / προτιμώ",
+      "id": "προτιμαω-προτιμω",
+      "set": "core",
+      "russian": "предпочитать"
+    },
+    {
+      "greek": "βοηθάω",
+      "page": 2,
+      "canonical": "βοηθάω / βοηθώ",
+      "id": "βοηθαω-βοηθω",
+      "set": "core",
+      "russian": "помогать"
+    },
+    {
+      "greek": "αρχίζω",
+      "page": 2,
+      "canonical": "αρχίζω",
+      "id": "αρχιζω",
+      "set": "core",
+      "russian": "начинать"
+    },
+    {
+      "greek": "τελειώνω",
+      "page": 2,
+      "canonical": "τελειώνω",
+      "id": "τελειωνω",
+      "set": "core",
+      "russian": "заканчивать"
+    },
+    {
+      "greek": "ξεκουράζομαι",
+      "page": 3,
+      "canonical": "ξεκουράζομαι",
+      "id": "ξεκουραζομαι",
+      "set": "core",
+      "russian": "отдыхать"
+    },
+    {
+      "greek": "πονάω",
+      "page": 3,
+      "canonical": "πονάω / πονώ",
+      "id": "ποναω-πονω",
+      "set": "core",
+      "russian": "болеть (о части тела)"
+    },
+    {
+      "greek": "συνεχίζω",
+      "page": 3,
+      "canonical": "συνεχίζω",
+      "id": "συνεχιζω",
+      "set": "core",
+      "russian": "продолжать"
+    },
+    {
+      "greek": "ταξιδεύω",
+      "page": 3,
+      "canonical": "ταξιδεύω",
+      "id": "ταξιδευω",
+      "set": "core",
+      "russian": "путешествовать"
+    },
+    {
+      "greek": "γράφω",
+      "page": 3,
+      "canonical": "γράφω",
+      "id": "γραφω",
+      "set": "core",
+      "russian": "писать"
+    },
+    {
+      "greek": "περιμένω",
+      "page": 3,
+      "canonical": "περιμένω",
+      "id": "περιμενω",
+      "set": "core",
+      "russian": "ждать"
+    },
+    {
+      "greek": "κάθομαι",
+      "page": 3,
+      "canonical": "κάθομαι",
+      "id": "καθομαι",
+      "set": "core",
+      "russian": "сидеть, садиться"
+    },
+    {
+      "greek": "μπορώ",
+      "page": 3,
+      "canonical": "μπορώ",
+      "id": "μπορω",
+      "set": "core",
+      "russian": "мочь"
+    },
+    {
+      "greek": "αργώ",
+      "page": 3,
+      "canonical": "αργώ",
+      "id": "αργω",
+      "set": "core",
+      "russian": "опаздывать"
+    },
+    {
+      "greek": "ανοίγω",
+      "page": 3,
+      "canonical": "ανοίγω",
+      "id": "ανοιγω",
+      "set": "core",
+      "russian": "открывать"
+    },
+    {
+      "greek": "κλείνω",
+      "page": 3,
+      "canonical": "κλείνω",
+      "id": "κλεινω",
+      "set": "core",
+      "russian": "закрывать, бронировать"
+    },
+    {
+      "greek": "παίζω",
+      "page": 3,
+      "canonical": "παίζω",
+      "id": "παιζω",
+      "set": "core",
+      "russian": "играть"
+    },
+    {
+      "greek": "φοράω",
+      "page": 3,
+      "canonical": "φοράω / φορώ",
+      "id": "φοραω-φορω",
+      "set": "core",
+      "russian": "носить одежду"
+    },
+    {
+      "greek": "γυρίζω",
+      "page": 3,
+      "canonical": "γυρίζω",
+      "id": "γυριζω",
+      "set": "core",
+      "russian": "возвращаться, поворачивать"
+    }
+  ],
+  "inAdditional": [
+    {
+      "greek": "αγαπάω",
+      "page": 2,
+      "canonical": "αγαπάω / αγαπώ",
+      "id": "αγαπαω-αγαπω",
+      "set": "additional",
+      "russian": "любить"
+    },
+    {
+      "greek": "ακυρώνω",
+      "page": 2,
+      "canonical": "ακυρώνω",
+      "id": "ακυρωνω",
+      "set": "additional",
+      "russian": "отменять"
+    },
+    {
+      "greek": "ενοικιάζω",
+      "page": 2,
+      "canonical": "νοικιάζω",
+      "id": "νοικιαζω",
+      "set": "additional",
+      "russian": "арендовать, сдавать в аренду"
+    },
+    {
+      "greek": "καλώ",
+      "page": 2,
+      "canonical": "καλώ",
+      "id": "καλω",
+      "set": "additional",
+      "russian": "звать, приглашать"
+    },
+    {
+      "greek": "προσκαλώ",
+      "page": 2,
+      "parenthetical": true,
+      "canonical": "προσκαλώ",
+      "id": "προσκαλω",
+      "set": "additional",
+      "russian": "приглашать"
+    },
+    {
+      "greek": "ξεκινάω",
+      "page": 2,
+      "canonical": "ξεκινάω / ξεκινώ",
+      "id": "ξεκιναω-ξεκινω",
+      "set": "additional",
+      "russian": "начинать, отправляться"
+    },
+    {
+      "greek": "νιώθω",
+      "page": 2,
+      "canonical": "νιώθω",
+      "id": "νιωθω",
+      "set": "additional",
+      "russian": "чувствовать"
+    },
+    {
+      "greek": "κουράζομαι",
+      "page": 2,
+      "canonical": "κουράζομαι",
+      "id": "κουραζομαι",
+      "set": "additional",
+      "russian": "уставать"
+    },
+    {
+      "greek": "γελάω",
+      "page": 3,
+      "canonical": "γελάω / γελώ",
+      "id": "γελαω-γελω",
+      "set": "additional",
+      "russian": "смеяться"
+    },
+    {
+      "greek": "κερδίζω",
+      "page": 3,
+      "canonical": "κερδίζω",
+      "id": "κερδιζω",
+      "set": "additional",
+      "russian": "выигрывать, зарабатывать"
+    }
+  ],
+  "missing": [
+    {
+      "greek": "χαμογελάω",
+      "page": 3,
+      "parenthetical": true
+    }
+  ],
+  "currentCoreOutsidePdf": [
+    {
+      "greek": "θέλω",
+      "russian": "хотеть",
+      "id": "θελω"
+    },
+    {
+      "greek": "κάνω",
+      "russian": "делать",
+      "id": "κανω"
+    },
+    {
+      "greek": "ξέρω",
+      "russian": "знать",
+      "id": "ξερω"
+    },
+    {
+      "greek": "αλλάζω",
+      "russian": "менять",
+      "id": "αλλαζω"
+    },
+    {
+      "greek": "διαβάζω",
+      "russian": "читать",
+      "id": "διαβαζω"
+    },
+    {
+      "greek": "διψώ",
+      "russian": "хотеть пить",
+      "id": "διψω"
+    },
+    {
+      "greek": "δουλεύω",
+      "russian": "работать",
+      "id": "δουλευω"
+    },
+    {
+      "greek": "καταλαβαίνω",
+      "russian": "понимать",
+      "id": "καταλαβαινω"
+    },
+    {
+      "greek": "κολυμπάω / κολυμπώ",
+      "russian": "плавать",
+      "id": "κολυμπαω-κολυμπω"
+    },
+    {
+      "greek": "λείπω",
+      "russian": "отсутствовать",
+      "id": "λειπω"
+    },
+    {
+      "greek": "ξεχνάω / ξεχνώ",
+      "russian": "забывать",
+      "id": "ξεχναω-ξεχνω"
+    },
+    {
+      "greek": "πλένω",
+      "russian": "мыть, стирать",
+      "id": "πλενω"
+    },
+    {
+      "greek": "προσέχω",
+      "russian": "быть внимательным",
+      "id": "προσεχω"
+    },
+    {
+      "greek": "σηκώνομαι",
+      "russian": "вставать",
+      "id": "σηκωνομαι"
+    },
+    {
+      "greek": "σκέφτομαι",
+      "russian": "думать",
+      "id": "σκεφτομαι"
+    },
+    {
+      "greek": "τηλεφωνώ",
+      "russian": "звонить",
+      "id": "τηλεφωνω"
+    },
+    {
+      "greek": "τρέχω",
+      "russian": "бегать",
+      "id": "τρεχω"
+    },
+    {
+      "greek": "φτιάχνω",
+      "russian": "готовить, делать",
+      "id": "φτιαχνω"
+    },
+    {
+      "greek": "χρειάζομαι",
+      "russian": "нуждаться",
+      "id": "χρειαζομαι"
+    },
+    {
+      "greek": "κρατάω / κρατώ",
+      "russian": "держать, сохранять",
+      "id": "κραταω-κρατω"
+    },
+    {
+      "greek": "κοιτάζω",
+      "russian": "смотреть",
+      "id": "κοιταζω"
+    },
+    {
+      "greek": "δείχνω",
+      "russian": "показывать",
+      "id": "δειχνω"
+    },
+    {
+      "greek": "αφήνω",
+      "russian": "оставлять, позволять",
+      "id": "αφηνω"
+    },
+    {
+      "greek": "πιάνω",
+      "russian": "хватать, ловить",
+      "id": "πιανω"
+    },
+    {
+      "greek": "βρίσκομαι",
+      "russian": "находиться",
+      "id": "βρισκομαι"
+    },
+    {
+      "greek": "επιστρέφω",
+      "russian": "возвращаться, возвращать",
+      "id": "επιστρεφω"
+    },
+    {
+      "greek": "σταματάω / σταματώ",
+      "russian": "останавливаться, прекращать",
+      "id": "σταματαω-σταματω"
+    },
+    {
+      "greek": "χρησιμοποιώ",
+      "russian": "использовать",
+      "id": "χρησιμοποιω"
+    },
+    {
+      "greek": "διορθώνω",
+      "russian": "исправлять",
+      "id": "διορθωνω"
+    },
+    {
+      "greek": "κοιμάμαι",
+      "russian": "спать",
+      "id": "κοιμαμαι"
+    },
+    {
+      "greek": "ντύνομαι",
+      "russian": "одеваться",
+      "id": "ντυνομαι"
+    },
+    {
+      "greek": "πεινάω / πεινώ",
+      "russian": "хотеть есть",
+      "id": "πειναω-πεινω"
+    },
+    {
+      "greek": "ετοιμάζω",
+      "russian": "подготавливать",
+      "id": "ετοιμαζω"
+    },
+    {
+      "greek": "καθαρίζω",
+      "russian": "чистить, убирать",
+      "id": "καθαριζω"
+    },
+    {
+      "greek": "εξηγώ",
+      "russian": "объяснять",
+      "id": "εξηγω"
+    },
+    {
+      "greek": "ευχαριστώ",
+      "russian": "благодарить",
+      "id": "ευχαριστω"
+    },
+    {
+      "greek": "θυμάμαι",
+      "russian": "помнить",
+      "id": "θυμαμαι"
+    },
+    {
+      "greek": "νομίζω",
+      "russian": "думать, полагать",
+      "id": "νομιζω"
+    },
+    {
+      "greek": "πιστεύω",
+      "russian": "верить, считать",
+      "id": "πιστευω"
+    },
+    {
+      "greek": "σπουδάζω",
+      "russian": "учиться в вузе",
+      "id": "σπουδαζω"
+    },
+    {
+      "greek": "συμπληρώνω",
+      "russian": "заполнять",
+      "id": "συμπληρωνω"
+    },
+    {
+      "greek": "περπατάω / περπατώ",
+      "russian": "ходить пешком",
+      "id": "περπαταω-περπατω"
+    },
+    {
+      "greek": "οδηγώ",
+      "russian": "водить",
+      "id": "οδηγω"
+    },
+    {
+      "greek": "δοκιμάζω",
+      "russian": "пробовать, примерять",
+      "id": "δοκιμαζω"
+    },
+    {
+      "greek": "κοστίζω",
+      "russian": "стоить",
+      "id": "κοστιζω"
+    },
+    {
+      "greek": "υπογράφω",
+      "russian": "подписывать",
+      "id": "υπογραφω"
+    },
+    {
+      "greek": "καταθέτω",
+      "russian": "подавать документы, вносить деньги",
+      "id": "καταθετω"
+    },
+    {
+      "greek": "φροντίζω",
+      "russian": "заботиться",
+      "id": "φροντιζω"
+    },
+    {
+      "greek": "λυπάμαι",
+      "russian": "сожалеть, огорчаться",
+      "id": "λυπαμαι"
+    },
+    {
+      "greek": "πρέπει",
+      "russian": "нужно, необходимо",
+      "id": "πρεπει"
+    },
+    {
+      "greek": "βρέχει",
+      "russian": "идёт дождь",
+      "id": "βρεχει"
+    },
+    {
+      "greek": "χιονίζει",
+      "russian": "идёт снег",
+      "id": "χιονιζει"
+    },
+    {
+      "greek": "αρέσω",
+      "russian": "нравиться",
+      "id": "αρεσω"
+    }
+  ],
+  "aliases": {
+    "ενοικιάζω": "νοικιάζω"
+  },
+  "formDifferences": [
+    {
+      "greek": "ανεβαίνω",
+      "pdfPast": "ανέβηκα",
+      "currentPast": "ανέβηκα",
+      "pdfFuture": "θα ανεβώ",
+      "currentFuture": "θα ανέβω"
+    },
+    {
+      "greek": "κατεβαίνω",
+      "pdfPast": "κατέβηκα",
+      "currentPast": "κατέβηκα",
+      "pdfFuture": "θα κατεβώ",
+      "currentFuture": "θα κατέβω"
+    },
+    {
+      "greek": "παραγγέλνω",
+      "pdfPast": "παράγγειλα",
+      "currentPast": "παρήγγειλα",
+      "pdfFuture": "θα παραγγείλω",
+      "currentFuture": "θα παραγγείλω"
+    },
+    {
+      "greek": "καλώ",
+      "pdfPast": "κάλεσα (προσκάλεσα)",
+      "currentPast": "κάλεσα",
+      "pdfFuture": "θα καλέσω",
+      "currentFuture": "θα καλέσω"
+    },
+    {
+      "greek": "γελάω",
+      "pdfPast": "(χαμο)γέλασα",
+      "currentPast": "γέλασα",
+      "pdfFuture": "θα (χαμο)γελάσω",
+      "currentFuture": "θα γελάσω"
+    }
+  ],
+  "source": "/Users/annavinogradova/Documents/учебники/Греческий/Глаголы А2.pdf",
+  "comparisonDate": "2026-12-07",
+  "normalisationNotes": [
+    "πάω / πηγαίνω treated as one lexical entry.",
+    "ενοικιάζω matched to existing νοικιάζω; not a missing lexical entry.",
+    "Contracted variants such as προτιμώ matched to the existing paired lemma.",
+    "καλώ (προσκαλώ) expands to two canonical verbs.",
+    "(χαμο)γελάω expands to γελάω (laugh) and χαμογελάω (smile); do not conflate meanings."
+  ],
+  "augmentCoreCount": 123,
+  "changesApplied": false
+}
