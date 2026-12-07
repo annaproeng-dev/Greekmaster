@@ -1724,3 +1724,6 @@ body:has(#sec-phrases.active) #practiceAllowance{display:none!important}#phraseW
 @media(max-width:760px){.practice-picker{grid-template-columns:1fr}.practice-picker .phrase-select{font-size:16px}.practice-picker-pairs{gap:10px}.practice-picker-pairs button{padding:10px;font-size:15px}}
 
 #sec-practice.practice-picker-ready .verb-filter-note,#sec-practice.practice-picker-ready>.local-sentence-practice{display:none}
+
+#sec-flashcards .fc-tense-chip[hidden]{display:none}
+#sec-flashcards .chip-imperfect{white-space:normal}

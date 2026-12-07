@@ -996,6 +996,15 @@ function renderFC() {
   document.getElementById('fcPastLbl').textContent  = t('fc_past') + ' ' + v.past;
   document.getElementById('fcPresLbl').textContent  = t('fc_pres') + ' ' + v.greek;
   document.getElementById('fcFutLbl').textContent   = t('fc_fut')  + ' ' + v.future;
+  const cardParams=new URLSearchParams(location.search);
+  const cardLevel=cardParams.get('verbLevel')||cardParams.get('verbSet')||(selectedLearningSet==='b1'?'b1':cardParams.get('level'))||'a2';
+  const imperfectChip=document.getElementById('fcImperfectLbl');
+  if(imperfectChip){
+    const isB1=cardLevel==='b1'||cardLevel==='all'&&v.learningSet==='b1';
+    imperfectChip.hidden=!isB1;
+    imperfectChip.textContent=isB1?(lang==='ru'?'Длит. прош. (παρατατικός): ':'Imperfect (παρατατικός): ')+(v.imperfect||A2_IMPERFECT_DICTIONARY[v.greek]||'—'):'';
+  }
+
   const illustration=VERB_ILLUSTRATIONS[v.greek], example=FC_EXAMPLES[v.greek];
   document.getElementById('fcExampleGreek').textContent = illustration?.sentence || example?.gr || verbExGreek(v);
   document.getElementById('fcExample').textContent = illustration?.[lang] || example?.[lang] || verbExTranslation(v);
