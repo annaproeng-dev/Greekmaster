@@ -3373,10 +3373,11 @@ function filteredVerbDictionary(){
   const teacher=window.TeacherLessons?.current();
   return [...ALL_VERBS,...B1_VERB_LIST].filter(v=>{
     const b1Lessons=(window.TEXTBOOK_LESSONS||[]).filter(l=>l.level==='B1');
+    const sharedA2=(window.TEXTBOOK_LESSONS||[]).some(l=>l.level==='A2'&&l.verbIds.includes(v.id));
     const isB1=v.learningSet==='b1'||b1Lessons.some(l=>l.verbIds.includes(v.id));
     if(teacher&&!teacher.ids.includes(v.id))return false;
-    if(level==='a2'&&v.learningSet==='b1'||level==='b1'&&!isB1)return false;
-    if(subset!=='all'&&v.learningSet!==subset)return false;
+    if(level==='a2'&&v.learningSet==='b1'&&!sharedA2||level==='b1'&&!isB1)return false;
+    if(subset!=='all'&&v.learningSet!==subset&&!(subset==='additional'&&level==='a2'&&sharedA2&&v.learningSet==='b1'))return false;
     if(lesson){const id=lesson.replace(':','-');const unit=(window.TEXTBOOK_LESSONS||[]).find(l=>l.id===id);if(!unit||!unit.verbIds.includes(v.id))return false;}
     return true;
   });

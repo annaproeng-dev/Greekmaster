@@ -32,3 +32,15 @@ Follow-up consistency audit (point 5)
 - Ten Russian translation wording differences between B1 lesson context and dictionary meanings are semantic variants, not confirmed content errors. They remain unchanged.
 - Report: docs/learning/textbook-consistency-2026-12-07.json, rebuilt with node scripts/audit_textbook_lessons.cjs.
 - Full manual review of all A2 OCR memberships and authoring A2 non-verb vocabulary remain outstanding. This audit does not declare them complete.
+
+A2 reviewed lexical selections (follow-up requested “как B1”)
+- Replaced the live OCR candidate memberships with manually authored selections from the visually inspected opening spreads of all 16 thematic units. The original OCR draft is preserved unchanged as research material, not used as the live lesson corpus.
+- Canonical source: scripts/content/ellinika-a-lessons.json; authoring source: scripts/build_a2_lesson_selections.py. Rebuild reviewed content, then run scripts/build_textbook_lessons.py.
+- Reviewed printed spreads: 14–15, 24–25, 38–39, 48–49, 66–67, 80–81, 94–95, 108–109, 132–133, 150–151, 166–167, 184–185, 212–213, 232–233, 246–247, 262–263.
+- Units 5, 10, 15 and 20 are editorial revision sets reusing the reviewed vocabulary of the preceding four thematic units. Their words retain the original printed-page references and source lesson ids. This does not claim each item occurs on the revision unit's first page.
+- Total A2: 667 per-unit entries, 311 distinct Greek learning strings (words, verb lemmas and phrases), 157 per-unit canonical verb memberships. These selections are not an exhaustive vocabulary inventory of all textbook pages.
+- The 29-unit catalog now has reviewed selections for both levels; no live A2 lesson retains membership-review-pending status.
+- A2 and B1 use the same lexical list filters, card controls, browser speech, personal-dictionary actions and practice modes (translation / Greek writing). Lesson practice rotates through the corpus in snapshots of up to ten entries and restores the current snapshot after reload.
+- Preserved canonical verb identities. ανησυχώ occurs in the reviewed A2 health dialogue, so its existing dictionary record is shared with A2; no duplicate verb or progress record was created.
+- The historic audit results above describe the prior OCR-based corpus and are superseded by this reviewed selection catalog. Full-book expansion remains possible, but is not claimed or required for this selected-lexicon scope.
+- Browser validation: tests/a2_lexicon_browser.cjs covers all 20 A2 lists, phrases, saving, card flip, scoring, rotation, reload, Greek input and mobile width.

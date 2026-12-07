@@ -1,14 +1,332 @@
 {
   "date": "2026-12-07",
-  "scope": "Canonical content audit for all 29 lessons; A2 shared spread PDF 31 visually checked. Not a complete manual review of all textbook pages.",
+  "scope": "Canonical content audit for all 29 lessons. A2 uses visually reviewed selections from 16 opening spreads and four revision sets. B1 uses reviewed vocabulary-block selections. Neither is an exhaustive textbook transcription.",
   "lessons": 29,
   "a2Lessons": 20,
   "b1Lessons": 9,
-  "a2VerbMemberships": 1117,
+  "a2VerbMemberships": 157,
   "b1VocabularyEntries": 467,
   "b1VerbMemberships": 73,
   "confirmedProblems": [],
   "contextualTranslationDifferences": [
+    {
+      "lesson": "a2-1",
+      "greek": "λέω",
+      "lessonMeaning": "говорить, называть",
+      "dictionaryMeaning": "говорить"
+    },
+    {
+      "lesson": "a2-3",
+      "greek": "λέω",
+      "lessonMeaning": "говорить, называть",
+      "dictionaryMeaning": "говорить"
+    },
+    {
+      "lesson": "a2-4",
+      "greek": "μιλάω",
+      "lessonMeaning": "говорить, разговаривать",
+      "dictionaryMeaning": "разговаривать"
+    },
+    {
+      "lesson": "a2-5",
+      "greek": "λέω",
+      "lessonMeaning": "говорить, называть",
+      "dictionaryMeaning": "говорить"
+    },
+    {
+      "lesson": "a2-5",
+      "greek": "μιλάω",
+      "lessonMeaning": "говорить, разговаривать",
+      "dictionaryMeaning": "разговаривать"
+    },
+    {
+      "lesson": "a2-6",
+      "greek": "πηγαίνω",
+      "lessonMeaning": "идти, ехать",
+      "dictionaryMeaning": "идти"
+    },
+    {
+      "lesson": "a2-6",
+      "greek": "περνάω",
+      "lessonMeaning": "проходить, проезжать",
+      "dictionaryMeaning": "проходить, проводить время"
+    },
+    {
+      "lesson": "a2-6",
+      "greek": "σταματάω",
+      "lessonMeaning": "останавливаться",
+      "dictionaryMeaning": "останавливаться, прекращать"
+    },
+    {
+      "lesson": "a2-6",
+      "greek": "αργώ",
+      "lessonMeaning": "опаздывать, задерживаться",
+      "dictionaryMeaning": "опаздывать"
+    },
+    {
+      "lesson": "a2-7",
+      "greek": "ξυπνάω",
+      "lessonMeaning": "просыпаться",
+      "dictionaryMeaning": "просыпаться, будить"
+    },
+    {
+      "lesson": "a2-7",
+      "greek": "τρώω",
+      "lessonMeaning": "есть, кушать",
+      "dictionaryMeaning": "есть"
+    },
+    {
+      "lesson": "a2-7",
+      "greek": "βλέπω",
+      "lessonMeaning": "видеть, смотреть",
+      "dictionaryMeaning": "видеть"
+    },
+    {
+      "lesson": "a2-8",
+      "greek": "κάνω",
+      "lessonMeaning": "делать; стоить",
+      "dictionaryMeaning": "делать"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "πηγαίνω",
+      "lessonMeaning": "идти, ехать",
+      "dictionaryMeaning": "идти"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "περνάω",
+      "lessonMeaning": "проходить, проезжать",
+      "dictionaryMeaning": "проходить, проводить время"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "σταματάω",
+      "lessonMeaning": "останавливаться",
+      "dictionaryMeaning": "останавливаться, прекращать"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "αργώ",
+      "lessonMeaning": "опаздывать, задерживаться",
+      "dictionaryMeaning": "опаздывать"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "ξυπνάω",
+      "lessonMeaning": "просыпаться",
+      "dictionaryMeaning": "просыпаться, будить"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "τρώω",
+      "lessonMeaning": "есть, кушать",
+      "dictionaryMeaning": "есть"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "βλέπω",
+      "lessonMeaning": "видеть, смотреть",
+      "dictionaryMeaning": "видеть"
+    },
+    {
+      "lesson": "a2-10",
+      "greek": "κάνω",
+      "lessonMeaning": "делать; стоить",
+      "dictionaryMeaning": "делать"
+    },
+    {
+      "lesson": "a2-11",
+      "greek": "νοικιάζω",
+      "lessonMeaning": "снимать или сдавать в аренду",
+      "dictionaryMeaning": "арендовать, сдавать в аренду"
+    },
+    {
+      "lesson": "a2-12",
+      "greek": "γυρίζω",
+      "lessonMeaning": "возвращаться",
+      "dictionaryMeaning": "возвращаться, поворачивать"
+    },
+    {
+      "lesson": "a2-12",
+      "greek": "κλείνω",
+      "lessonMeaning": "закрывать; бронировать",
+      "dictionaryMeaning": "закрывать, бронировать"
+    },
+    {
+      "lesson": "a2-12",
+      "greek": "αποφασίζω",
+      "lessonMeaning": "решать, принимать решение",
+      "dictionaryMeaning": "принимать решение"
+    },
+    {
+      "lesson": "a2-12",
+      "greek": "πηγαίνω",
+      "lessonMeaning": "идти, ехать",
+      "dictionaryMeaning": "идти"
+    },
+    {
+      "lesson": "a2-13",
+      "greek": "μεγαλώνω",
+      "lessonMeaning": "расти",
+      "dictionaryMeaning": "расти, выращивать"
+    },
+    {
+      "lesson": "a2-13",
+      "greek": "γνωρίζω",
+      "lessonMeaning": "знакомиться; знать",
+      "dictionaryMeaning": "знать, знакомиться"
+    },
+    {
+      "lesson": "a2-13",
+      "greek": "παντρεύομαι",
+      "lessonMeaning": "вступать в брак",
+      "dictionaryMeaning": "жениться, выходить замуж"
+    },
+    {
+      "lesson": "a2-14",
+      "greek": "τρώω",
+      "lessonMeaning": "есть, кушать",
+      "dictionaryMeaning": "есть"
+    },
+    {
+      "lesson": "a2-14",
+      "greek": "έρχομαι",
+      "lessonMeaning": "приходить, приезжать",
+      "dictionaryMeaning": "приходить"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "νοικιάζω",
+      "lessonMeaning": "снимать или сдавать в аренду",
+      "dictionaryMeaning": "арендовать, сдавать в аренду"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "γυρίζω",
+      "lessonMeaning": "возвращаться",
+      "dictionaryMeaning": "возвращаться, поворачивать"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "κλείνω",
+      "lessonMeaning": "закрывать; бронировать",
+      "dictionaryMeaning": "закрывать, бронировать"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "αποφασίζω",
+      "lessonMeaning": "решать, принимать решение",
+      "dictionaryMeaning": "принимать решение"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "πηγαίνω",
+      "lessonMeaning": "идти, ехать",
+      "dictionaryMeaning": "идти"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "μεγαλώνω",
+      "lessonMeaning": "расти",
+      "dictionaryMeaning": "расти, выращивать"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "γνωρίζω",
+      "lessonMeaning": "знакомиться; знать",
+      "dictionaryMeaning": "знать, знакомиться"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "παντρεύομαι",
+      "lessonMeaning": "вступать в брак",
+      "dictionaryMeaning": "жениться, выходить замуж"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "τρώω",
+      "lessonMeaning": "есть, кушать",
+      "dictionaryMeaning": "есть"
+    },
+    {
+      "lesson": "a2-15",
+      "greek": "έρχομαι",
+      "lessonMeaning": "приходить, приезжать",
+      "dictionaryMeaning": "приходить"
+    },
+    {
+      "lesson": "a2-17",
+      "greek": "γνωρίζω",
+      "lessonMeaning": "знать",
+      "dictionaryMeaning": "знать, знакомиться"
+    },
+    {
+      "lesson": "a2-18",
+      "greek": "πονάω",
+      "lessonMeaning": "болеть, испытывать боль",
+      "dictionaryMeaning": "болеть (о части тела)"
+    },
+    {
+      "lesson": "a2-18",
+      "greek": "νιώθω",
+      "lessonMeaning": "чувствовать себя",
+      "dictionaryMeaning": "чувствовать"
+    },
+    {
+      "lesson": "a2-18",
+      "greek": "παίρνω",
+      "lessonMeaning": "брать; принимать",
+      "dictionaryMeaning": "брать"
+    },
+    {
+      "lesson": "a2-19",
+      "greek": "καταθέτω",
+      "lessonMeaning": "вносить деньги, подавать",
+      "dictionaryMeaning": "подавать документы, вносить деньги"
+    },
+    {
+      "lesson": "a2-19",
+      "greek": "χάνω",
+      "lessonMeaning": "терять",
+      "dictionaryMeaning": "терять, проигрывать"
+    },
+    {
+      "lesson": "a2-20",
+      "greek": "γνωρίζω",
+      "lessonMeaning": "знать",
+      "dictionaryMeaning": "знать, знакомиться"
+    },
+    {
+      "lesson": "a2-20",
+      "greek": "πονάω",
+      "lessonMeaning": "болеть, испытывать боль",
+      "dictionaryMeaning": "болеть (о части тела)"
+    },
+    {
+      "lesson": "a2-20",
+      "greek": "νιώθω",
+      "lessonMeaning": "чувствовать себя",
+      "dictionaryMeaning": "чувствовать"
+    },
+    {
+      "lesson": "a2-20",
+      "greek": "παίρνω",
+      "lessonMeaning": "брать; принимать",
+      "dictionaryMeaning": "брать"
+    },
+    {
+      "lesson": "a2-20",
+      "greek": "καταθέτω",
+      "lessonMeaning": "вносить деньги, подавать",
+      "dictionaryMeaning": "подавать документы, вносить деньги"
+    },
+    {
+      "lesson": "a2-20",
+      "greek": "χάνω",
+      "lessonMeaning": "терять",
+      "dictionaryMeaning": "терять, проигрывать"
+    },
     {
       "lesson": "b1-1",
       "greek": "χωρίζω",
@@ -74,37 +392,9 @@
     "Stable canonical ids replace BASE.indexOf on lesson word objects; links no longer resolve to verb/-1.",
     "A2 unit 4 no longer includes έχω and πηγαίνω from the unit 5 half of PDF spread 31."
   ],
+  "a2VocabularyEntries": 667,
+  "a2UniqueVocabulary": 311,
   "remaining": [
-    {
-      "type": "a2-manual-content-review",
-      "lessons": [
-        "a2-1",
-        "a2-2",
-        "a2-3",
-        "a2-4",
-        "a2-5",
-        "a2-6",
-        "a2-7",
-        "a2-8",
-        "a2-9",
-        "a2-10",
-        "a2-11",
-        "a2-12",
-        "a2-13",
-        "a2-14",
-        "a2-15",
-        "a2-16",
-        "a2-17",
-        "a2-18",
-        "a2-19",
-        "a2-20"
-      ],
-      "detail": "OCR selections still need full manual review for instructional verbs, ambiguous forms and omissions."
-    },
-    {
-      "type": "a2-nonverb-vocabulary",
-      "detail": "A2 lesson vocabulary currently contains verbs only. Nouns, adjectives and phrases have not yet been authored."
-    },
     {
       "type": "b1-conjugation-coverage",
       "detail": "Dictionary-only B1 entries support lexical training; full six-person paradigms are still incomplete."

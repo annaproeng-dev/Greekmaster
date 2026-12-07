@@ -23,9 +23,9 @@ console.log('Verb filters: A2, B1, combined pool, saved selection and lesson iso
 for(const [query,count] of [
  ['?section=verbs&level=a2&verbLevel=b1&verbSubset=all',135],
  ['?section=flashcards&verbLevel=a2&verbSubset=core',112],
- ['?section=verbs&verbLevel=a2&verbSubset=additional',84],
+ ['?section=verbs&verbLevel=a2&verbSubset=additional',85],
  ['?section=verbs&verbLevel=all&verbSubset=all',314],
- ['?section=verbs&verbLevel=a2&verbSubset=all&verbLesson=a2:1',13],
+ ['?section=verbs&verbLevel=a2&verbSubset=all&verbLesson=a2:1',2],
  ['?section=verbs&verbLevel=b1&verbLesson=a2:1',0]
 ]) assert.equal(vm.runInContext('dictionaryVerbs().length',context(query)),count,query);
 console.log('Independent level, lesson and subset intersections OK');

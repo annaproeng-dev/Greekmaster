@@ -7,19 +7,21 @@ def norm(s):return unicodedata.normalize('NFC',s).strip()
 def lookup(gr):
  return next((v for v in dictionary if norm(gr)==norm(v['greek']) or norm(gr) in [norm(x) for x in v['greek'].split(' / ')]),None)
 a2greek=['Γεια σας','Πού μένεις;','Τι δουλειά κάνεις;','Μιλάς ελληνικά;','Πάμε πάλι!','Πού πάτε;','Ποτέ την Κυριακή','Πόσο κάνουν όλα;','Πάμε για ψώνια;','Πάμε πάλι!','Ψάχνω για σπίτι','Πού ήσουν;','Είναι μεγάλη ιστορία…','Τι θα κάνουμε;','Πάμε πάλι!','Πάμε βόλτα;','Βρήκες δουλειά;','Δεν αισθάνομαι καλά…','Περιμένετε στην ουρά, παρακαλώ!','Πάμε πάλι!']
+# Names and unit starts were checked against the textbook contents. Membership now comes from reviewed selections.
 text=(ROOT/'docs/learning/ellinika-a-verb-ocr-draft.md').read_text()
+names={int(m[1]):m[2] for m in re.finditer(r'^## Урок (\d+): (.+?) \(с\. \d+\)',text,re.M)}
+a2=json.loads((ROOT/'scripts/content/ellinika-a-lessons.json').read_text())
 lessons=[]
-corrections=json.loads((ROOT/'scripts/content/a2-lesson-corrections.json').read_text())['decisions']
-for m in re.finditer(r'^## Урок (\d+): (.+?) \(с\. (\d+)\)\n(.*?)(?=^## |\Z)',text,re.M|re.S):
- n,title,page,body=int(m[1]),m[2],int(m[3]),m[4]
- evidence=[]
- for x in re.finditer(r'^- (.+?) — .*?PDF ([\d, ]+)\.',body,re.M):
-  v=lookup(x[1]);
-  if v:evidence.append(dict(verbId=v['id'],pdfPages=[int(p) for p in x[2].split(',')]))
- rejected={d['verbId'] for d in corrections if d['lessonId']=='a2-'+str(n) and d['action']=='exclude'}
- evidence=[e for e in evidence if e['verbId'] not in rejected]
- verbs=[next(v for v in dictionary if v['id']==e['verbId']) for e in evidence]
- lessons.append(dict(id='a2-'+str(n),number=n,level='A2',book='Ελληνικά Α',name=title,title=a2greek[n-1],sourcePages=[page],scope='OCR candidate selection; titles and printed start pages checked against contents. Membership is not a full manual page-by-page audit.',reviewStatus='membership-review-pending',verbIds=[v['id'] for v in verbs],verbs=[v['greek'] for v in verbs],evidence=evidence,words=[dict(id=v['id'],verbId=v['id'],greek=v['greek'],russian=v['russian'],english=v['english'],kind='verb') for v in verbs]))
+for source in a2['lessons']:
+ l=dict(source,words=[dict(w) for w in source['words']]);verbs=[];evidence=[]
+ for w in l['words']:
+  if w['kind']!='verb':continue
+  v=lookup(w['greek'])
+  if not v:raise ValueError('Missing canonical A2 verb: '+w['greek'])
+  w['verbId']=v['id'];verbs.append(v)
+  evidence.append(dict(verbId=v['id'],pdfPages=sorted({(page+4)//2 for page in w['sourcePages']})))
+ l.update(book='Ελληνικά Α',name=names[l['number']],title=a2greek[l['number']-1],verbIds=list(dict.fromkeys(v['id'] for v in verbs)),verbs=list(dict.fromkeys(v['greek'] for v in verbs)),evidence=evidence)
+ lessons.append(l)
 assert len(lessons)==20
 b1=json.loads((ROOT/'scripts/content/klik-b1-lessons.json').read_text())
 missing=[]
