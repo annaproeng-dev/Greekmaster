@@ -1731,3 +1731,5 @@ body:has(#sec-phrases.active) #practiceAllowance{display:none!important}#phraseW
 .verb-view-switch{flex-wrap:wrap}
 .verb-view-switch a{text-decoration:none}
 .verb-view-switch [aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+#sec-practice.practice-exercise-open>.verb-hub-return{display:inline-flex}

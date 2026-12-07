@@ -32,23 +32,17 @@
  document.addEventListener('DOMContentLoaded',()=>{
   const section=document.getElementById('sec-flashcards');if(!section)return;
   section.classList.add('local-cards-clean');
-  for(const [id,current] of [['sec-flashcards','flashcards'],['sec-verbs','verbs'],['sec-practice','practice']]){
+  for(const id of ['sec-flashcards','sec-verbs','sec-practice']){
     const host=document.getElementById(id);if(!host)continue;
-    const views=document.createElement('div');views.className='verb-view-switch';
-    views.style.cssText='display:flex;gap:12px;margin:12px 0 24px';
-    for(const [target,label] of [['flashcards','Карточки'],['verbs','Список'],['practice','Тренировка']]){
-      const link=document.createElement('a');link.className='tool-btn';link.textContent=label;
-      const url=new URL(location.href);url.searchParams.set('section',target);url.searchParams.delete('view');if(target!=='practice')url.searchParams.delete('exercise');link.href=url.pathname+url.search;
-      if(target===current)link.setAttribute('aria-current','page');
-      link.onclick=()=>{const next=new URL(location.href);next.searchParams.set('section',target);next.searchParams.delete('view');if(target!=='practice')next.searchParams.delete('exercise');link.href=next.pathname+next.search;};
-      views.append(link);
-    }
-    host.prepend(views);
+    host.querySelectorAll(':scope > .context-back').forEach(el=>el.remove());
+    const back=document.createElement('a');back.className='context-back verb-hub-return';back.textContent='← Глаголы';
+    const destination=()=>{const u=new URL('/home.html',location.origin),current=new URLSearchParams(location.search);for(const key of ['level','verbLevel','verbSubset','verbLesson','lesson'])if(current.has(key))u.searchParams.set(key,current.get(key));u.hash='/verbs';return u.pathname+u.search+u.hash;};
+    back.href=destination();back.onclick=()=>{back.href=destination();};host.prepend(back);
   }
 
   const errorReview=document.createElement('a');errorReview.id='local-error-review';errorReview.className='tool-btn local-error-review';errorReview.href='/#/review';errorReview.textContent='↻ Повторить ошибки';errorReview.addEventListener('click',e=>{e.preventDefault();navigateLearningPage(errorReview.href);});document.querySelector('.wrap').prepend(errorReview);
 
-  document.querySelectorAll('#sec-flashcards .context-back').forEach(e=>e.remove());
+  document.querySelectorAll('#navContextBack-flashcards').forEach(e=>e.remove());
   document.querySelectorAll('body>nav a[href*="teacher"],#archetypeBtn').forEach(e=>e.hidden=true);
   // Navigation links already point to the canonical current screens.
   document.querySelectorAll('.wrap>a[href*="return"],.wrap>a[href*="alternative.html"]').forEach(e=>e.remove());
@@ -71,7 +65,7 @@
   const logo=document.querySelector('body>nav .nav-logo');if(logo){logo.childNodes.forEach(n=>{if(n.nodeType===3)n.textContent=n.textContent.replace(/A2|B1/g,'');});const stop=document.createElement('span');stop.hidden=true;logo.append(stop);}
   const level=document.querySelector('body>nav .level-menu');if(logo&&level)logo.after(level);
   const css=document.createElement('style');css.textContent=`
-  .local-error-review{display:inline-flex;align-items:center;margin:0 0 20px;text-decoration:none}.local-cards-clean .card-ux-settings,.local-cards-clean .card-practice-controls,.local-cards-clean .context-back{display:none!important}
+  .local-error-review{display:inline-flex;align-items:center;margin:0 0 20px;text-decoration:none}.local-cards-clean .card-ux-settings,.local-cards-clean .card-practice-controls,.local-cards-clean .context-back:not(.verb-hub-return){display:none!important}
   .local-card-selection{display:grid!important;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}.local-card-selection select{font-family:Inter,system-ui,sans-serif;font-size:17px!important}
   .local-card-options{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}.local-card-modes{display:flex;gap:6px;flex:1 1 360px;min-width:0}.local-card-modes button{flex:1;min-width:max-content;padding:12px 16px}.local-card-pictures{display:flex;align-items:center;gap:10px;font-size:16px;cursor:pointer}.local-card-pictures input{width:20px;height:20px;accent-color:var(--accent)}
   .local-progress-link{border:0;background:none;color:var(--accent);font:inherit;padding:5px;cursor:pointer}.local-progress-link:hover{text-decoration:underline}

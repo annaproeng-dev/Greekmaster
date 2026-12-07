@@ -66,7 +66,7 @@
       const note=document.createElement('p');note.className='verb-filter-note';
       const reset=document.createElement('button');reset.type='button';reset.className='tool-btn';reset.onclick=()=>update('level','all');
       bar.append(count,note,reset);
-      const views=section.querySelector('.verb-view-switch');if(views)views.after(bar);else section.prepend(bar);
+      const views=section.querySelector('.verb-hub-return');if(views)views.after(bar);else section.prepend(bar);
       bars.push({bar,level:selects[0],lesson:selects[1],subset:selects[2],count,note,reset,sectionId:id});
     }
     const initial=selection();
