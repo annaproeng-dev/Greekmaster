@@ -56,7 +56,7 @@ function renderVerbPage(){
   const returnPath = new URLSearchParams(location.search).get('back');
   if (returnPath) {
     const destination = new URL(returnPath, location.origin);
-    if (destination.origin === location.origin && ['/', '/index.html'].includes(destination.pathname)) back.href = destination.href;
+    if (destination.origin === location.origin && ['/', '/index.html', '/home.html'].includes(destination.pathname)) back.href = destination.href;
   }
   const id=new URLSearchParams(location.search).get('id');
   const v=[...ALL_VERBS,...B1_VERB_LIST].find(item=>item.id===id);

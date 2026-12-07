@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-07",
+  "scope": "Canonical content audit for all 29 lessons; A2 shared spread PDF 31 visually checked. Not a complete manual review of all textbook pages.",
+  "lessons": 29,
+  "a2Lessons": 20,
+  "b1Lessons": 9,
+  "a2VerbMemberships": 1117,
+  "b1VocabularyEntries": 467,
+  "b1VerbMemberships": 73,
+  "confirmedProblems": [],
+  "contextualTranslationDifferences": [
+    {
+      "lesson": "b1-1",
+      "greek": "χωρίζω",
+      "lessonMeaning": "разделять; расставаться",
+      "dictionaryMeaning": "разделять, расставаться"
+    },
+    {
+      "lesson": "b1-1",
+      "greek": "φιλοξενώ",
+      "lessonMeaning": "принимать в гостях",
+      "dictionaryMeaning": "принимать гостей, размещать"
+    },
+    {
+      "lesson": "b1-1",
+      "greek": "επιστρέφω",
+      "lessonMeaning": "возвращаться",
+      "dictionaryMeaning": "возвращаться, возвращать"
+    },
+    {
+      "lesson": "b1-2",
+      "greek": "καλύπτω",
+      "lessonMeaning": "покрывать; удовлетворять потребность",
+      "dictionaryMeaning": "покрывать, обеспечивать"
+    },
+    {
+      "lesson": "b1-2",
+      "greek": "νοικιάζω",
+      "lessonMeaning": "снимать или сдавать в аренду",
+      "dictionaryMeaning": "арендовать, сдавать в аренду"
+    },
+    {
+      "lesson": "b1-3",
+      "greek": "κινδυνεύω",
+      "lessonMeaning": "находиться в опасности",
+      "dictionaryMeaning": "быть в опасности"
+    },
+    {
+      "lesson": "b1-5",
+      "greek": "κερδίζω",
+      "lessonMeaning": "выигрывать; зарабатывать",
+      "dictionaryMeaning": "выигрывать, зарабатывать"
+    },
+    {
+      "lesson": "b1-5",
+      "greek": "σηκώνομαι",
+      "lessonMeaning": "подниматься",
+      "dictionaryMeaning": "вставать"
+    },
+    {
+      "lesson": "b1-6",
+      "greek": "μετανιώνω",
+      "lessonMeaning": "жалеть о сделанном",
+      "dictionaryMeaning": "сожалеть, раскаиваться"
+    },
+    {
+      "lesson": "b1-9",
+      "greek": "φυσάω",
+      "lessonMeaning": "дуть о ветре",
+      "dictionaryMeaning": "дуть"
+    }
+  ],
+  "corrected": [
+    "Stable canonical ids replace BASE.indexOf on lesson word objects; links no longer resolve to verb/-1.",
+    "A2 unit 4 no longer includes έχω and πηγαίνω from the unit 5 half of PDF spread 31."
+  ],
+  "remaining": [
+    {
+      "type": "a2-manual-content-review",
+      "lessons": [
+        "a2-1",
+        "a2-2",
+        "a2-3",
+        "a2-4",
+        "a2-5",
+        "a2-6",
+        "a2-7",
+        "a2-8",
+        "a2-9",
+        "a2-10",
+        "a2-11",
+        "a2-12",
+        "a2-13",
+        "a2-14",
+        "a2-15",
+        "a2-16",
+        "a2-17",
+        "a2-18",
+        "a2-19",
+        "a2-20"
+      ],
+      "detail": "OCR selections still need full manual review for instructional verbs, ambiguous forms and omissions."
+    },
+    {
+      "type": "a2-nonverb-vocabulary",
+      "detail": "A2 lesson vocabulary currently contains verbs only. Nouns, adjectives and phrases have not yet been authored."
+    },
+    {
+      "type": "b1-conjugation-coverage",
+      "detail": "Dictionary-only B1 entries support lexical training; full six-person paradigms are still incomplete."
+    }
+  ]
+}

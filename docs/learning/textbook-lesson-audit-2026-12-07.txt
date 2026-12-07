@@ -23,3 +23,12 @@ B1 / Κλικ B1
 List, cards and practice resolve the same lesson ids. Practice uses only records with existing full paradigms and explains the available count. Full B1 paradigms remain separate work.
 
 Validation: tests/textbook_lessons.test.cjs and tests/verb_filters.test.cjs; browser checks for shared B1 list/card counts, A2/B1 lesson lists and mobile width.
+
+Follow-up consistency audit (point 5)
+- Audited all 29 units: no duplicate words within units, no missing translations, no unresolved canonical verb references, and no B1 vocabulary page outside its declared source block.
+- Added stable word.verbId links. Fixed home lesson verb links that previously used BASE.indexOf on different objects and produced verb/-1, silently opening the first dictionary verb. The return link now preserves the source lesson.
+- Visually inspected PDF 31 (printed pp. 58–59). Removed έχω and πηγαίνω from A2 unit 4: these OCR-only boundary hits belong to the unit 5 half of that spread. They remain available in unit 5. Decisions are recorded in scripts/content/a2-lesson-corrections.json; the OCR draft is preserved unchanged.
+- A2 has 1,117 remaining per-unit verb memberships; this is not a count of unique verbs.
+- Ten Russian translation wording differences between B1 lesson context and dictionary meanings are semantic variants, not confirmed content errors. They remain unchanged.
+- Report: docs/learning/textbook-consistency-2026-12-07.json, rebuilt with node scripts/audit_textbook_lessons.cjs.
+- Full manual review of all A2 OCR memberships and authoring A2 non-verb vocabulary remain outstanding. This audit does not declare them complete.

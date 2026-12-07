@@ -1,0 +1,21 @@
+{
+  "reviewDate": "2026-12-07",
+  "decisions": [
+    {
+      "lessonId": "a2-4",
+      "verbId": "εχω",
+      "action": "exclude",
+      "pdfPage": 31,
+      "printedPages": [58, 59],
+      "reason": "Visually checked the shared spread: έχω appears on printed page 59, which starts lesson 5, not lesson 4."
+    },
+    {
+      "lessonId": "a2-4",
+      "verbId": "πηγαινω",
+      "action": "exclude",
+      "pdfPage": 31,
+      "printedPages": [58, 59],
+      "reason": "The only OCR hit is the heading Πάμε πάλι! on printed page 59 (lesson 5). No occurrence is visible on the lesson 4 page 58."
+    }
+  ]
+}

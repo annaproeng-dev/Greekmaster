@@ -29,3 +29,14 @@ for(const l of lessons){
  assert(vm.runInContext('learningVerbs().every(v=>v.conj_pres)',ctx),'No invented paradigms');
 }
 console.log('29 textbook lessons: ids, source vocabulary and identical filter membership OK');
+for(const l of lessons){
+ for(const w of l.words.filter(w=>w.kind==='verb')){
+  assert(l.verbIds.includes(w.verbId),l.id+' missing stable word-to-verb link');
+  const entry=dictionary.find(v=>v.id===w.verbId);assert(entry,l.id+' unknown linked verb');
+  assert(entry.greek===w.greek||entry.greek.split(' / ').includes(w.greek),l.id+' wrong linked verb');
+ }
+ if(l.level==='A2')for(const e of l.evidence)for(const pdf of e.pdfPages){const start=l.sourcePages[0],next=lessons.find(x=>x.level==='A2'&&x.number===l.number+1),end=next?next.sourcePages[0]-1:289;assert(2*pdf-3>=start&&2*pdf-4<=end,l.id+' source page outside lesson');}
+}
+const four=lessons.find(l=>l.id==='a2-4'),five=lessons.find(l=>l.id==='a2-5');
+for(const id of ['εχω','πηγαινω']){assert(!four.verbIds.includes(id));assert(five.verbIds.includes(id));}
+console.log('Stable verb links and reviewed A2 chapter boundary corrections OK');
