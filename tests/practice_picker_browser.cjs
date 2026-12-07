@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'});const p=await browser.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(()=>localStorage.setItem('greekOnboarding:guest','done'));
+await p.goto('http://localhost:8000/index.html?section=practice&level=b1&verbLevel=b1&verbSubset=all&verb=b1-037&exercise=quiz');await p.waitForSelector('#sec-practice.active #ex-focused.active');
+console.log('Initial',await p.locator('#practice-picker-verb').inputValue(),await p.locator('#practice-picker-mode').inputValue());
+const cookies=p.getByRole('button',{name:'Got it',exact:true});if(await cookies.isVisible())await cookies.click();
+await p.locator('#practice-picker-mode').selectOption('match');assert.equal(await p.locator('#practice-picker-verb').inputValue(),'b1-037');assert.equal(await p.locator('#ex-focused .practice-picker-pairs button').count(),6);
+await p.locator('#practice-picker-mode').selectOption('sentence');assert.match(await p.locator('#ex-focused').innerText(),/Ήρα/);
+await p.reload();await p.waitForSelector('#sec-practice.active #ex-focused.active');assert.equal(await p.locator('#practice-picker-mode').inputValue(),'sentence');assert.equal(await p.locator('#practice-picker-verb').inputValue(),'b1-037');
+await p.locator('#practice-picker-verb').selectOption('b1-071');assert.match(await p.locator('#ex-focused').innerText(),/Δίας/);assert.equal(await p.locator('#practice-picker-mode').inputValue(),'sentence');
+await p.setViewportSize({width:390,height:844});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile overflow');await p.screenshot({path:'tmp/pdfs/textbook-audit/practice-picker-mobile.png',fullPage:true});
+await p.goto('http://localhost:8000/index.html?section=flashcards&level=a2&verbLevel=a2&verbSubset=all&verbLesson=a2:1');await p.waitForSelector('#local-train-verb:not([disabled])');
+const cardVerb=await p.locator('#fcVerb').innerText();await p.locator('#local-train-verb').click();await p.waitForSelector('#sec-practice.active .practice-picker');
+assert((await p.locator('#practice-picker-verb option:checked').innerText()).includes(cardVerb));
+await p.locator('#practice-picker-mode').selectOption('conj');await p.waitForSelector('#ex-conj.active');assert((await p.locator('#practice-picker-verb option:checked').innerText()).includes(cardVerb));
+await p.locator('#practice-picker-mode').selectOption('match');assert.equal(await p.locator('#ex-focused .practice-picker-pairs button').count(),6);
+await p.locator('#practice-picker-mode').selectOption('quiz');await p.locator('#ex-focused .practice-picker-answers button').first().click();await p.waitForSelector('#ex-focused .feedback.correct, #ex-focused .feedback.wrong');
+console.log('errors',errors);assert.deepEqual(errors,[]);await browser.close();console.log('B1 verb selection, quiz/matching/sentence, reload and mobile OK');})().catch(e=>{console.error(e);process.exit(1)});

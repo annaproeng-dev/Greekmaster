@@ -1712,3 +1712,15 @@ body:has(#sec-phrases.active) #practiceAllowance{display:none!important}#phraseW
 .verb-filter-note{font-size:14px;line-height:1.5;color:var(--muted,#63778a)}
 .card-ux-choices:empty{display:none}
 @media(max-width:760px){.verb-filter-bar{grid-template-columns:1fr 1fr}.verb-filter-bar label:nth-child(2){grid-column:1/-1;grid-row:2}.verb-filter-bar .phrase-select{font-size:16px}.verb-filter-count{font-size:15px}}
+
+.practice-picker{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;max-width:1060px;margin:12px auto 26px}
+.practice-picker label{display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--muted)}
+.practice-picker select{width:100%;min-width:0;margin:0}
+.practice-picker-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px}
+.practice-picker-word{color:var(--accent);font-weight:600}.practice-picker-sentence{font-size:clamp(22px,3vw,34px);line-height:1.5}
+.practice-picker-answers{display:grid;gap:12px;margin:22px 0}.practice-picker-answers button{text-align:left;white-space:normal}
+.practice-picker-pairs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.practice-picker-pairs>div{display:grid;gap:12px}.practice-picker-pairs button{white-space:normal}.practice-picker-pairs button.selected{border-color:var(--accent);background:var(--surface-alt)}
+#sec-practice.practice-exercise-open>.practice-picker,#sec-practice.practice-exercise-open>.verb-filter-bar{display:grid}
+@media(max-width:760px){.practice-picker{grid-template-columns:1fr}.practice-picker .phrase-select{font-size:16px}.practice-picker-pairs{gap:10px}.practice-picker-pairs button{padding:10px;font-size:15px}}
+
+#sec-practice.practice-picker-ready .verb-filter-note,#sec-practice.practice-picker-ready>.local-sentence-practice{display:none}

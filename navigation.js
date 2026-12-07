@@ -71,7 +71,7 @@
     toggle.setAttribute('aria-label',(ru?'Уровень ':'Level ')+current.toUpperCase());
     buttons.a2.textContent=ru?'A2 · базовый':'A2 · elementary';buttons.b1.textContent=ru?'B1 · средний':'B1 · intermediate';
     for(const level of ['a2','b1'])buttons[level].setAttribute('aria-pressed',String(level===current));
-    const available=['verbs','flashcards'].includes(section);
+    const available=['verbs','flashcards','practice'].includes(section);
     placeholder.hidden=current!=='b1'||available;document.body.classList.toggle('study-level-b1',current==='b1'&&!available);
     const b1List=document.getElementById('b1Vocabulary');if(b1List)b1List.hidden=true;
     eyebrow.textContent=ru?'УРОВЕНЬ B1':'B1 LEVEL';title.textContent=names[section][ru?0:1]+' B1';description.textContent=ru?'Скоро здесь появятся материалы для B1. Мы уже готовимся к работе над этим разделом.':'B1 materials are coming soon. We will be working on this section next.';
@@ -84,7 +84,7 @@
     if(current==='b1'){window.cancelAutoAdvance?.();window.stopDialogue?.();window.speechSynthesis?.cancel();}
     if(!push&&current==='b1'&&!new URLSearchParams(location.search).has('verbSet')&&!new URLSearchParams(location.search).has('verbLevel'))setLearningSet('b1');
     render();
-    if(['verbs','flashcards'].includes(section)){
+    if(['verbs','flashcards','practice'].includes(section)){
       if(push)setLearningSet(current==='b1'?'b1':'a2');
       window.switchSection?.(section);
     }
@@ -97,7 +97,7 @@
   rail.addEventListener('click',event=>{
     const link=event.target.closest('.nav-link');if(current!=='b1'||!link||link.parentElement!==rail)return;
     event.preventDefault();event.stopImmediatePropagation();section=link.id.replace('nav-','');
-    const url=new URL(location.href);url.searchParams.set('section',section);url.searchParams.set('level','b1');history.pushState(history.state,'',url);render();if(['verbs','flashcards'].includes(section))window.switchSection?.(section);
+    const url=new URL(location.href);url.searchParams.set('section',section);url.searchParams.set('level','b1');history.pushState(history.state,'',url);render();if(['verbs','flashcards','practice'].includes(section))window.switchSection?.(section);
   },true);
   document.addEventListener('click',event=>{if(!holder.contains(event.target)){menu.hidden=true;toggle.setAttribute('aria-expanded','false');}});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden){menu.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}});

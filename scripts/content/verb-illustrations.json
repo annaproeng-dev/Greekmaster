@@ -678,5 +678,165 @@
     "en": "Aphrodite feels happy.",
     "mode": "built-in image_gen",
     "prompt": "Greek verb card in the existing flat cartoon Olympian style: Aphrodite feels happy. No text."
+  },
+  "μεταφέρω": {
+    "image": "assets/verbs/metakomizo-olympus-v1.png",
+    "sentence": "Ο Ερμής μεταφέρει τα κουτιά.",
+    "ru": "Гермес переносит коробки.",
+    "en": "Hermes carries the boxes.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes carries the boxes."
+  },
+  "μετακινούμαι": {
+    "image": "assets/verbs/xekinao-hermes-v1.png",
+    "sentence": "Ο Ερμής μετακινείται με τα πόδια.",
+    "ru": "Гермес передвигается пешком.",
+    "en": "Hermes gets around on foot.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes gets around on foot."
+  },
+  "εργάζομαι": {
+    "image": "assets/verbs/skoupizo-olympus-v1.png",
+    "sentence": "Η Αφροδίτη εργάζεται: σκουπίζει το πάτωμα.",
+    "ru": "Афродита работает: подметает пол.",
+    "en": "Aphrodite works: she sweeps the floor.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite works: she sweeps the floor."
+  },
+  "επισκέπτομαι": {
+    "image": "assets/verbs/xenago-olympus-v1.png",
+    "sentence": "Η Αφροδίτη επισκέπτεται τον ναό.",
+    "ru": "Афродита посещает храм.",
+    "en": "Aphrodite visits the temple.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite visits the temple."
+  },
+  "κατοικώ": {
+    "image": "assets/verbs/noikiazo-olympus-v1.png",
+    "sentence": "Η Αφροδίτη κατοικεί σε αυτό το σπίτι.",
+    "ru": "Афродита живёт в этом доме.",
+    "en": "Aphrodite lives in this house.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes lives in this house."
+  },
+  "διοργανώνω": {
+    "image": "assets/verbs/organono-olympus-v1.png",
+    "sentence": "Η Αθηνά διοργανώνει ένα πικνίκ.",
+    "ru": "Афина организует пикник.",
+    "en": "Athena organizes a picnic.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Athena organizes a picnic."
+  },
+  "επιλέγω": {
+    "image": "assets/verbs/dialego-olympus-v1.png",
+    "sentence": "Η Αφροδίτη επιλέγει ένα μήλο.",
+    "ru": "Афродита выбирает яблоко.",
+    "en": "Aphrodite chooses an apple.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite chooses an apple."
+  },
+  "πληροφορώ": {
+    "image": "assets/verbs/enimerono-olympus-v1.png",
+    "sentence": "Ο Ερμής πληροφορεί την Αφροδίτη.",
+    "ru": "Гермес информирует Афродиту.",
+    "en": "Hermes informs Aphrodite.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes informs Aphrodite."
+  },
+  "προσφέρω": {
+    "image": "assets/verbs/kernao-olympus-v1.png",
+    "sentence": "Η Αφροδίτη προσφέρει καφέ στον Ερμή.",
+    "ru": "Афродита предлагает Гермесу кофе.",
+    "en": "Aphrodite offers Hermes coffee.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite offers Hermes coffee."
+  },
+  "απολαμβάνω": {
+    "image": "assets/verbs/xekourazomai-aphrodite-v1.png",
+    "sentence": "Η Αφροδίτη απολαμβάνει την ξεκούραση.",
+    "ru": "Афродита наслаждается отдыхом.",
+    "en": "Aphrodite enjoys resting.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite enjoys resting."
+  },
+  "συγκεντρώνω": {
+    "image": "assets/verbs/mazevo-olympus-v1.png",
+    "sentence": "Ο Ερμής συγκεντρώνει τα βιβλία.",
+    "ru": "Гермес собирает книги.",
+    "en": "Hermes gathers the books.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes gathers the books."
+  },
+  "βρέχω": {
+    "image": "assets/verbs/potizo-aphrodite-v1.png",
+    "sentence": "Η Αφροδίτη βρέχει το χώμα με νερό.",
+    "ru": "Афродита смачивает землю водой.",
+    "en": "Aphrodite wets the soil with water.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite wets the soil with water."
+  },
+  "αισθάνομαι": {
+    "image": "assets/verbs/niotho-olympus-v1.png",
+    "sentence": "Ο Ερμής αισθάνεται άσχημα.",
+    "ru": "Гермес плохо себя чувствует.",
+    "en": "Hermes feels unwell.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes feels unwell."
+  },
+  "λατρεύω": {
+    "image": "assets/verbs/agapao-olympus-v1.png",
+    "sentence": "Η Αφροδίτη λατρεύει τον σκύλο της.",
+    "ru": "Афродита обожает свою собаку.",
+    "en": "Aphrodite adores her dog.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite adores her dog."
+  },
+  "αποχαιρετώ": {
+    "image": "assets/verbs/hairetao-olympus-v1.png",
+    "sentence": "Ο Ερμής αποχαιρετά την Αφροδίτη.",
+    "ru": "Гермес прощается с Афродитой.",
+    "en": "Hermes says goodbye to Aphrodite.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes says goodbye to Aphrodite."
+  },
+  "αθλούμαι": {
+    "image": "assets/verbs/gymnazomai-olympus-v1.png",
+    "sentence": "Η Αφροδίτη αθλείται.",
+    "ru": "Афродита занимается спортом.",
+    "en": "Aphrodite exercises.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Aphrodite exercises."
+  },
+  "αναχωρώ": {
+    "image": "assets/verbs/xekinao-hermes-v1.png",
+    "sentence": "Ο Ερμής αναχωρεί για ένα ταξίδι.",
+    "ru": "Гермес отправляется в путешествие.",
+    "en": "Hermes leaves for a trip.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Hermes leaves for a trip."
+  },
+  "συμμετέχω": {
+    "image": "assets/verbs/pairno-meros-olympus-v1.png",
+    "sentence": "Ο Δίας συμμετέχει στον αγώνα.",
+    "ru": "Зевс участвует в забеге.",
+    "en": "Zeus takes part in the race.",
+    "mode": "reuse-existing-illustration",
+    "prompt": "Reuse the existing scene without changing its image. Zeus takes part in the race."
+  },
+  "φιλοξενώ": {
+    "image": "assets/verbs/b1-filoxeno-hera-v1.png",
+    "sentence": "Η Ήρα φιλοξενεί τον Ερμή.",
+    "ru": "Гера принимает Гермеса в гостях.",
+    "en": "Hera hosts Hermes.",
+    "mode": "built-in image_gen",
+    "prompt": "Greek learning flashcard illustration for φιλοξενώ. Hera, dark-haired in a purple chiton with a small gold diadem, warmly welcomes Hermes with blue cape at the open door of her house; she offers a cup of tea. Simple flat 2D storybook cartoon, same style as cute Greek gods flashcards. Soft blue pink ochre pastel colors, rounded faces, clean broad shapes, very little shading. Landscape 3:2. One clear action, two characters, minimal pale courtyard background. No text, symbols, panels or decorative clutter. Keep it simple, not cinematic or realistic."
+  },
+  "χαρίζω": {
+    "image": "assets/verbs/b1-charizo-zeus-v1.png",
+    "sentence": "Ο Δίας χαρίζει ένα δώρο στην Αθηνά.",
+    "ru": "Зевс дарит Афине подарок.",
+    "en": "Zeus gives Athena a gift.",
+    "mode": "built-in image_gen",
+    "prompt": "Greek learning flashcard illustration for χαρίζω. Friendly white-bearded Zeus in a white chiton with gold trim gives a small gift box to Athena wearing a simple blue-plumed helmet. They smile. Simple flat 2D storybook cartoon, same style as cute Greek gods flashcards. Soft blue pink ochre pastel colors, rounded faces, clean broad shapes, very little shading. Landscape 3:2. One clear action, two characters, minimal pale courtyard background. No text, symbols, panels or decorative clutter. Keep it simple, not cinematic or realistic."
   }
 }
