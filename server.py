@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from api.auth import handler as AuthHandler, SECURITY_HEADERS
 from api.ideas import handler as IdeasHandler
+from api.payments import handler as PaymentsHandler
 
 ROOT = Path(__file__).resolve().parent
 ROUTES = json.loads((ROOT / 'routes.json').read_text())
@@ -21,7 +22,7 @@ class Handler(SimpleHTTPRequestHandler, AuthHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def end_headers(self):
-        if urlsplit(self.path).path != '/api/auth':
+        if urlsplit(self.path).path not in {'/api/auth', '/api/payments'}:
             self.send_header('Cache-Control', 'no-cache')
         page = urlsplit(self.path).path
         for key, value in SECURITY_HEADERS.items():
@@ -65,6 +66,8 @@ class Handler(SimpleHTTPRequestHandler, AuthHandler):
             return AuthHandler.do_GET(self)
         if urlsplit(self.path).path == '/api/ideas':
             return IdeasHandler.do_GET(self)
+        if urlsplit(self.path).path == '/api/payments':
+            return PaymentsHandler.do_GET(self)
         route = ROUTES.get(urlsplit(self.path).path)
         if route:
             self.path = '/' + route['file']
@@ -89,6 +92,8 @@ class Handler(SimpleHTTPRequestHandler, AuthHandler):
             return AuthHandler.do_POST(self)
         if urlsplit(self.path).path == '/api/ideas':
             return IdeasHandler.do_POST(self)
+        if urlsplit(self.path).path == '/api/payments':
+            return PaymentsHandler.do_POST(self)
         self.send_error(404)
 
     def list_directory(self, path):

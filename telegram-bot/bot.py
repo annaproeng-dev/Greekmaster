@@ -22,6 +22,7 @@ HEARTBEAT = os.environ.get('TELEGRAM_BOT_HEARTBEAT')
 VERBS = SITE + '?section=practice'
 PROGRESS = SITE + '?view=olympus'
 PRICING = SITE + 'pricing'
+PLUS_BOT_KEY = os.environ.get('PLUS_BOT_KEY', '').strip()
 HERMES_PHOTO = SITE + 'assets/olympus/mascots/hermes-login-v2.png'
 QUESTIONS = [
  ('Что означает γράφω?', ['Писать', 'Читать', 'Говорить'], 0, 'γράφω — писать.'),
@@ -78,6 +79,41 @@ def destinations():
 
 def send(chat_id, message, rows=None):
     call('sendMessage', {'chat_id': chat_id, 'text': message, **({'reply_markup': inline(rows)} if rows else {})})
+
+def show_plans(chat_id, update_id, start=''):
+    message = ('Бесплатный — глаголы и повседневная практика.\n'
+               'Plus — также тренировочные экзамены. Стоимость и срок доступа указаны в Tribute.')
+    if not PLUS_BOT_KEY:
+        send(chat_id, message + '\n\nОплата Plus пока недоступна.')
+        return
+    data = json.dumps({'telegramId': chat_id, 'updateId': update_id, 'start': start}).encode()
+    request = urllib.request.Request(SITE + 'api/payments?action=bot', data, {
+        'Content-Type': 'application/json',
+        'Authorization': f'Bearer {PLUS_BOT_KEY}',
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=10) as response:
+            result = json.load(response)
+    except (OSError, ValueError) as error:
+        logging.warning('Could not open Plus checkout (%s)', type(error).__name__)
+        send(chat_id, 'Не удалось открыть тарифы. Попробуй ещё раз командой /plans.')
+        return
+    if result['conflict']:
+        send(chat_id, message + '\n\nОткрой тарифы из того аккаунта Greek Master, который связан с этим Telegram.')
+    elif result['active'] and not result['linked']:
+        send(chat_id, 'Оплата Plus уже подтверждена. Войди в Greek Master и снова нажми «Перейти к оплате» на странице тарифов. Бот привяжет уже оплаченный доступ.', [
+            [{'text': 'Открыть тарифы', 'web_app': {'url': PRICING}}],
+        ])
+    elif result['active']:
+        send(chat_id, 'Plus уже активен в твоём аккаунте Greek Master.', [
+            [{'text': 'Открыть Greek Master', 'web_app': {'url': SITE}}],
+        ])
+    elif result.get('checkoutUrl'):
+        if not result['linked']:
+            message += '\n\nЧтобы открыть Plus на сайте после оплаты, войди в аккаунт Greek Master и снова перейди сюда со страницы тарифов.'
+        send(chat_id, message, [[{'text': 'Оплатить Plus', 'url': result['checkoutUrl']}]])
+    else:
+        send(chat_id, message + '\n\nОплата Plus пока недоступна.')
 
 def main_keyboard():
     return {'keyboard': [
@@ -146,10 +182,14 @@ def handle(update):
     if msg and msg.get('chat', {}).get('type') == 'private':
         chat_id = msg['chat']['id']
         message_text = msg.get('text', '')
-        command = message_text.split(' ', 1)[0].split('@', 1)[0]
+        parts = message_text.split(maxsplit=1)
+        command = parts[0].split('@', 1)[0] if parts else ''
+        start = parts[1] if len(parts) == 2 else ''
         with connect() as db:
             db.execute('INSERT OR IGNORE INTO people (chat_id) VALUES (?)', (chat_id,))
-        if command == '/start':
+        if command == '/start' and start.startswith('plus_'):
+            show_plans(chat_id, update['update_id'], start)
+        elif command == '/start':
             with connect() as db:
                 existing = db.execute('SELECT onboarding FROM people WHERE chat_id=?', (chat_id,)).fetchone()
             if existing['onboarding'] == 'done':
@@ -160,14 +200,14 @@ def handle(update):
             show_quiz(chat_id)
         elif command == '/settings' or message_text == '⚙️ Настройки':
             show_settings(chat_id)
-        elif message_text == '💳 Оплата':
-            send(chat_id, '💳 Тарифы доступны на сайте Greek Master.\n\nОплата пока не подключена.', [[{'text': 'Посмотреть тарифы', 'url': PRICING}]])
+        elif command == '/plans' or message_text == '💳 Оплата':
+            show_plans(chat_id, update['update_id'])
         elif command == '/progress':
             send(chat_id, 'Открой «Мой Олимп», чтобы посмотреть прогресс на сайте. Если занимались в другом браузере, войдите в свой аккаунт сайта.', [[{'text': '🌿 Мой прогресс', 'web_app': {'url': PROGRESS}}]])
         elif command == '/reminders':
             ask(chat_id, 'frequency')
         elif command == '/help':
-            send(chat_id, 'Открой Greek Master или реши короткое задание прямо в чате. Настроить напоминания можно командой /reminders.', destinations())
+            send(chat_id, 'Открой Greek Master или реши короткое задание прямо в чате. Напоминания — /reminders. Тарифы и оплата — /plans.', destinations())
         return
     if not cb or cb.get('message', {}).get('chat', {}).get('type') != 'private':
         return
@@ -257,6 +297,12 @@ def main():
     if HEARTBEAT:
         Path(HEARTBEAT).unlink(missing_ok=True)
     init()
+    try:
+        commands = call('getMyCommands', {}) or []
+        if not any(item['command'] == 'plans' for item in commands):
+            call('setMyCommands', {'commands': commands + [{'command': 'plans', 'description': 'Тарифы и оплата Plus'}]})
+    except (RuntimeError, urllib.error.URLError, TimeoutError, OSError):
+        logging.warning('Could not register the plans command in Telegram')
     with connect() as db:
         row = db.execute("SELECT value FROM metadata WHERE key='offset'").fetchone()
         offset = int(row['value']) if row else 0

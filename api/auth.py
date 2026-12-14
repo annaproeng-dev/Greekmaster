@@ -68,6 +68,8 @@ def database():
         execute('CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions (expires_at)')
         execute('CREATE INDEX IF NOT EXISTS auth_attempts_expiry ON auth_attempts (expires_at)')
         execute('CREATE INDEX IF NOT EXISTS password_reset_expiry ON password_reset_tokens (expires_at)')
+        from api.payments import init_payments
+        init_payments(execute)
         yield execute
         connection.commit()
     except Exception:
@@ -279,6 +281,8 @@ class handler(BaseHTTPRequestHandler):
                             execute('DELETE FROM learning_metadata WHERE owner = ?', ('user:' + account[0],))
                             for table in ('sessions', 'password_reset_tokens', 'legal_acceptances', 'promo_grants', 'subscriptions', 'user_roles'):
                                 execute('DELETE FROM ' + table + ' WHERE user_id = ?', (account[0],))
+                            from api.payments import forget_account
+                            forget_account(execute, account[0])
                             # Security counters are pseudonymous and expire after the fixed rate-limit window.
                             execute('DELETE FROM users WHERE id = ?', (account[0],))
                             result = (200, {'user': None, 'deleted': True}, self.cookie())

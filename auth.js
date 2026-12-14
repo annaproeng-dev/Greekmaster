@@ -476,6 +476,10 @@ async function showAdminPanel() {
   const close=document.createElement('button'); close.className='lang-btn'; close.textContent='×';
   close.ariaLabel=lang==='ru'?'Закрыть':'Close'; close.onclick=()=>dialog.close();
   dialog.append(close,title); dialog.showModal();
+  const funnel=document.createElement('a');
+  funnel.href='/api/payments?action=funnel';
+  funnel.textContent=lang==='ru'?'Скачать воронку оплаты (CSV)':'Download payment funnel (CSV)';
+  dialog.append(funnel);
   const status=document.createElement('p'); status.textContent=lang==='ru'?'Загрузка…':'Loading…'; dialog.append(status);
   try {
     const response=await fetch('/api/auth?action=admin_users',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'});

@@ -11,6 +11,13 @@ TEST_EXPIRES = int(datetime(2027, 1, 1, tzinfo=ZoneInfo('Europe/Nicosia')).times
 def subscription_payload(execute, user_id, now=None):
     now = int(time.time()) if now is None else now
     row = execute('SELECT plan, expires_at FROM subscriptions WHERE user_id = ?', (user_id,)).fetchone()
+    linked = execute('SELECT telegram_id FROM plus_telegram_accounts WHERE user_id = ?', (user_id,)).fetchone()
+    from api.payments import paid_until
+    paid_expiry = paid_until(execute, linked[0]) if linked else None
+    if paid_expiry and paid_expiry > now:
+        if row and row[0] == 'pro' and row[1] > now:
+            return {'plan': 'pro', 'expiresAt': row[1]}
+        return {'plan': 'plus', 'expiresAt': max(paid_expiry, row[1] if row else 0)}
     if row and row[1] > now:
         result = {'plan': row[0], 'expiresAt': row[1]}
         grant = execute('SELECT expires_at FROM promo_grants WHERE user_id = ?', (user_id,)).fetchone()
