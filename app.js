@@ -979,6 +979,11 @@ function renderFC() {
   updateFCControls();
   renderCombinedProgress();
   const v = fcDeck[fcIdx];
+  const formNote = document.getElementById('fcFormNote');
+  if (formNote) {
+    formNote.textContent = v?.formNotes?.[lang] || '';
+    formNote.hidden = !formNote.textContent;
+  }
   if(!v){ document.getElementById('fcFrontImages').hidden=true;document.getElementById('fcMeanings').hidden=true;document.getElementById('fcPreviewImage').hidden=true;document.getElementById('fcBackImage').hidden=true;
     document.getElementById('fcCounter').textContent='0 / 0';
     document.getElementById('fcVerb').textContent=t('empty_practice');
@@ -993,7 +998,10 @@ function renderFC() {
   document.getElementById('fcVerb').textContent = v.greek;
   document.getElementById('fcFrontLabel').textContent = t('fc_front_label');
   document.getElementById('fcTranslation').textContent = verbTrans(v);
-  document.getElementById('fcPastLbl').textContent  = t('fc_past') + ' ' + v.past;
+  const pastLabel = v.pastAspect === 'shared'
+    ? (lang === 'ru' ? 'Аорист / имперфект:' : 'Aorist / imperfect:')
+    : t('fc_past');
+  document.getElementById('fcPastLbl').textContent = pastLabel + ' ' + v.past;
   document.getElementById('fcPresLbl').textContent  = t('fc_pres') + ' ' + v.greek;
   document.getElementById('fcFutLbl').textContent   = t('fc_fut')  + ' ' + v.future;
   const cardParams=new URLSearchParams(location.search);

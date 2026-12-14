@@ -28,3 +28,5 @@ docs/
 prototypes/
 output/
 tmp/
+
+/telegram-bot/

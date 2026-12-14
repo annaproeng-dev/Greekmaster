@@ -13,3 +13,5 @@ __pycache__/
 # Local audio drafts; shipped recordings live under assets/.
 /.codex-audio-build/
 *.partial.mp3
+
+/telegram-bot/.data/

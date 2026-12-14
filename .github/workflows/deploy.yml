@@ -1,4 +1,4 @@
-name: Deploy to DigitalOcean
+name: Deploy website and bot to DigitalOcean
 
 # Запускается вручную кнопкой "Run workflow" или при push в main.
 # Секреты лежат в GitHub (Settings → Secrets and variables → Actions)
@@ -58,31 +58,28 @@ jobs:
             echo "Ключ не задан, будет использован пароль"
           fi
 
-      - name: Проверить деплой без записи
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_SSH_KEY != '' && '' || secrets.DEPLOY_PASSWORD }}
+      - name: Собрать список файлов и версии образов
         run: ./deploy/deploy.sh --dry-run
 
-      - name: Выложить
+      - name: Обновить контейнеры сайта и бота
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_SSH_KEY != '' && '' || secrets.DEPLOY_PASSWORD }}
-        run: ./deploy/deploy.sh
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          if [ -n "$DEPLOY_SSH_KEY" ]; then unset DEPLOY_PASSWORD; fi
+          ./deploy/deploy.sh
 
       - name: Проверить, что сайт отвечает
         env:
           APP_ORIGIN: ${{ secrets.APP_ORIGIN }}
         run: |
           ORIGIN="${APP_ORIGIN:-https://greekmaster.com}"
-          for path in / /alternative; do
-            CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$ORIGIN$path" || echo 000)
+          for path in / /home.html /api/auth; do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$ORIGIN$path") || CODE=000
             echo "$path -> $CODE"
             case "$CODE" in
               2*|3*) ;;

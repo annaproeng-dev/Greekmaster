@@ -3331,9 +3331,9 @@ function renderB1VerbList(){
   document.getElementById('b1ListNote').textContent=ru?'Настоящее · прошедшее · простое будущее · παρατατικός. Для συμφέρω и περιέχω указаны употребительные прошедшие и будущие формы без отдельного аориста.':'Present · past · simple future · imperfect. For συμφέρω and περιέχω the common past and future forms are shown without a separate aorist.';
   const all=b1DictionaryVerbs();
   const setControl=document.getElementById('b1LearningSet');
-  fillSelect(setControl,[['core',`${ru?'Основные для подготовки к B1':'Core for B1 preparation'} (${all.filter(v=>v.learningSet==='core').length})`],['additional',`${ru?'Дополнительные':'Additional verbs'} (${all.filter(v=>v.learningSet==='additional').length})`],['b1',`${ru?'Глаголы B1':'B1 verbs'} (${all.filter(v=>v.learningSet==='b1').length})`],['all',`${ru?'Все глаголы':'All verbs'} (${all.length})`]],setControl.value||'all');
+  fillSelect(setControl,[['core',`${ru?'Основные для подготовки к B1':'Core for B1 preparation'} (${all.filter(v=>v.learningSet==='core').length})`],['additional',`${ru?'Дополнительные':'Additional verbs'} (${all.filter(v=>v.learningSet==='additional').length})`],['b1',`${ru?'Глаголы B1':'B1 verbs'} (${all.filter(v=>v.learningSet==='b1').length})`],['all',`${ru?'Все глаголы':'All verbs'} (${all.length})`],['klik',`${ru?'Из уроков Клик B1':'From Klik B1 lessons'} (${all.filter(v=>v.source==='klik-b1-vocabulary').length})`]],setControl.value||'all');
   document.getElementById('b1LearningSetLabel').textContent=ru?'Учебный набор':'Learning set';
-  const pool=all.filter(v=>setControl.value==='all'||v.learningSet===setControl.value);
+  const pool=all.filter(v=>setControl.value==='all'||(setControl.value==='klik'?v.source==='klik-b1-vocabulary':v.learningSet===setControl.value));
   const groupControl=document.getElementById('b1VerbGroup');
   const groupMatches=(v,key)=>key==='all'||(key==='special-past'?!v.aoristSupported:key==='irregular'?v.irregular:v.group===key);
   fillSelect(groupControl,['all','a','b1','b2','omai','irregular','special-past'].map(key=>[key,`${t(key==='all'?'filter_all':key==='special-past'?'group_special_past':key==='irregular'?'group_irregular':'group_'+key)} (${pool.filter(v=>groupMatches(v,key)).length})`]),groupControl.value||'all');
@@ -3356,7 +3356,7 @@ function renderB1VerbList(){
   head.append(headRow);table.append(head);
   const rows=document.createElement('tbody');
   for(const v of verbs){
-    const row=document.createElement('tr');
+    const row=document.createElement('tr');if(v.formNotes)row.title=v.formNotes[ru?'ru':'en'];
     for(const value of [v.greek,v.past,v.future,v.imperfect,ru?v.russian:v.english]){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}
     rows.append(row);
   }
@@ -3377,7 +3377,8 @@ function filteredVerbDictionary(){
     const isB1=v.learningSet==='b1'||b1Lessons.some(l=>l.verbIds.includes(v.id));
     if(teacher&&!teacher.ids.includes(v.id))return false;
     if(level==='a2'&&v.learningSet==='b1'&&!sharedA2||level==='b1'&&!isB1)return false;
-    if(subset!=='all'&&v.learningSet!==subset&&!(subset==='additional'&&level==='a2'&&sharedA2&&v.learningSet==='b1'))return false;
+    if(subset==='klik'&&v.source!=='klik-b1-vocabulary')return false;
+    if(subset!=='all'&&subset!=='klik'&&v.learningSet!==subset&&!(subset==='additional'&&level==='a2'&&sharedA2&&v.learningSet==='b1'))return false;
     if(lesson){const id=lesson.replace(':','-');const unit=(window.TEXTBOOK_LESSONS||[]).find(l=>l.id===id);if(!unit||!unit.verbIds.includes(v.id))return false;}
     return true;
   });
@@ -3385,7 +3386,7 @@ function filteredVerbDictionary(){
 function dictionaryVerbs(){
   const filtered=filteredVerbDictionary();if(filtered)return filtered;
   const lesson=window.TeacherLessons?.current();
-  const additions=lesson||new URLSearchParams(location.search).has('lesson')?[]:B1_VERB_LIST.filter(v=>selectedLearningSet==='all'||selectedLearningSet==='b1');
+  const additions=lesson?[]:B1_VERB_LIST.filter(v=>(v.levels||['A2','B1']).includes('A2')&&(selectedLearningSet==='all'||selectedLearningSet==='b1'));
   return [...learningVerbs(),...additions];
 }
 
@@ -3395,14 +3396,14 @@ function renderB1Flashcards(){
   let panel=document.getElementById('b1Flashcards');
   if(!panel){
     panel=document.createElement('section');panel.id='b1Flashcards';panel.className='b1-flashcards';
-    panel.innerHTML=`<div class="learning-set-control"><label id="b1CardSetLabel" for="b1CardSet"></label><select id="b1CardSet" class="tool-input"></select></div><div class="verb-tools"><select id="b1CardGroup" class="phrase-select"></select><input id="b1CardSearch" type="search" class="tool-input"><select id="b1CardTranslation" class="phrase-select"></select></div><button type="button" id="b1RevealCard" class="b1-flashcard" aria-expanded="false"><span id="b1CardPrompt" class="fc-front-label"></span><img id="b1CardImage" class="verb-card-illustration" alt="" hidden><strong id="b1CardGreek" class="b1-card-greek" lang="el"></strong><span id="b1CardRevealHint"></span></button><div id="b1CardAnswer" class="b1-card-answer" hidden><h2 id="b1CardMeaning"></h2><dl id="b1CardForms"></dl><p id="b1CardExample" lang="el"></p><p id="b1CardExampleTranslation"></p></div><button type="button" id="b1CardAudio" class="tool-btn"></button><div class="fc-btn-row"><button id="b1CardPrevious" class="tool-btn" type="button"></button><span id="b1CardCounter" aria-live="polite"></span><button id="b1CardNext" class="tool-btn" type="button"></button></div><div class="fc-btn-row"><button id="b1CardLearning" class="tool-btn" type="button"></button><button id="b1CardKnown" class="tool-btn" type="button"></button></div>`;
+    panel.innerHTML=`<div class="learning-set-control"><label id="b1CardSetLabel" for="b1CardSet"></label><select id="b1CardSet" class="tool-input"></select></div><div class="verb-tools"><select id="b1CardGroup" class="phrase-select"></select><input id="b1CardSearch" type="search" class="tool-input"><select id="b1CardTranslation" class="phrase-select"></select></div><button type="button" id="b1RevealCard" class="b1-flashcard" aria-expanded="false"><span id="b1CardPrompt" class="fc-front-label"></span><img id="b1CardImage" class="verb-card-illustration" alt="" hidden><strong id="b1CardGreek" class="b1-card-greek" lang="el"></strong><span id="b1CardRevealHint"></span></button><div id="b1CardAnswer" class="b1-card-answer" hidden><h2 id="b1CardMeaning"></h2><dl id="b1CardForms"></dl><p id="b1CardExample" lang="el"></p><p id="b1CardExampleTranslation"></p><p id="b1CardFormNote" class="exam-note" hidden></p></div><button type="button" id="b1CardAudio" class="tool-btn"></button><div class="fc-btn-row"><button id="b1CardPrevious" class="tool-btn" type="button"></button><span id="b1CardCounter" aria-live="polite"></span><button id="b1CardNext" class="tool-btn" type="button"></button></div><div class="fc-btn-row"><button id="b1CardLearning" class="tool-btn" type="button"></button><button id="b1CardKnown" class="tool-btn" type="button"></button></div>`;
     for(const id of ['b1CardSet','b1CardGroup','b1CardTranslation'])panel.querySelector('#'+id).onchange=()=>{b1CardIndex=0;b1CardRevealed=false;renderB1Flashcards();};
     panel.querySelector('#b1CardSearch').oninput=()=>{b1CardIndex=0;b1CardRevealed=false;renderB1Flashcards();};
   }
   const ru=lang==='ru',all=b1DictionaryVerbs(),el=id=>panel.querySelector('#'+id),translate=v=>ru?v.russian:v.english;
-  fillSelect(el('b1CardSet'),[['all',`${ru?'Все глаголы':'All verbs'} (${all.length})`],['core',`${ru?'Основные':'Core verbs'} (112)`],['additional',`${ru?'Дополнительные':'Additional verbs'} (84)`],['b1',`${ru?'Глаголы B1':'B1 verbs'} (79)`]],el('b1CardSet').value||'b1');
+  fillSelect(el('b1CardSet'),[['all',`${ru?'Все глаголы':'All verbs'} (${all.length})`],['core',`${ru?'Основные':'Core verbs'} (${all.filter(v=>v.learningSet==='core').length})`],['additional',`${ru?'Дополнительные':'Additional verbs'} (${all.filter(v=>v.learningSet==='additional').length})`],['b1',`${ru?'Глаголы B1':'B1 verbs'} (${all.filter(v=>v.learningSet==='b1').length})`],['klik',`${ru?'Из уроков Клик B1':'From Klik B1 lessons'} (${all.filter(v=>v.source==='klik-b1-vocabulary').length})`]],el('b1CardSet').value||'b1');
   el('b1CardSetLabel').textContent=ru?'Учебный набор':'Learning set';
-  const pool=all.filter(v=>el('b1CardSet').value==='all'||v.learningSet===el('b1CardSet').value);
+  const pool=all.filter(v=>el('b1CardSet').value==='all'||(el('b1CardSet').value==='klik'?v.source==='klik-b1-vocabulary':v.learningSet===el('b1CardSet').value));
   const matchesGroup=(v,key)=>key==='all'||(key==='irregular'?v.irregular:key==='special-past'?!v.aoristSupported:v.group===key);
   fillSelect(el('b1CardGroup'),['all','a','b1','b2','omai','irregular','special-past'].map(key=>[key,`${t(key==='all'?'filter_all':key==='special-past'?'group_special_past':key==='irregular'?'group_irregular':'group_'+key)} (${pool.filter(v=>matchesGroup(v,key)).length})`]),el('b1CardGroup').value||'all');
   el('b1CardGroup').setAttribute('aria-label',ru?'Спряжение':'Conjugation');
@@ -3430,10 +3431,12 @@ function renderB1Flashcards(){
     el('b1CardMeaning').textContent=translate(v);
     const labels=ru?['Настоящее','Прошедшее · αόριστος','Простое будущее','Длительное прошедшее · παρατατικός']:['Present','Past · aorist','Simple future','Imperfect'];
     if(!v.aoristSupported)labels[1]=ru?'Прошедшее · παρατατικός':'Past · imperfect';
+    if(v.pastAspect==='shared')labels[1]=ru?'Прошедшее · αόριστος / παρατατικός':'Past · aorist / imperfect';
     [v.greek,v.past,v.future,v.imperfect].forEach((value,i)=>{const label=document.createElement('dt');label.textContent=labels[i];const form=document.createElement('dd');form.lang='el';form.textContent=value;el('b1CardForms').append(label,form);});
     el('b1CardExample').textContent=v.greek==='ξοδεύω'?'Ξόδεψα πολλά χρήματα χθες.':v.ex_gr||'';
     el('b1CardExampleTranslation').textContent=v.greek==='ξοδεύω'?(ru?'Вчера я потратила много денег.':'I spent a lot of money yesterday.'):(ru?v.ex_ru:v.ex_en)||'';
   }
+  const formNote=v?.formNotes?.[ru?'ru':'en'];el('b1CardFormNote').textContent=formNote||'';el('b1CardFormNote').hidden=!formNote;
   el('b1CardAudio').textContent=ru?'🔊 Послушать четыре формы':'🔊 Listen to four forms';el('b1CardAudio').disabled=!v;el('b1CardAudio').onclick=event=>{if(v)speakGreek([v.greek,v.past,v.future,v.imperfect].join('. '),event);};
   el('b1CardCounter').textContent=deck.length?`${b1CardIndex+1} / ${deck.length}`:'0 / 0';
   for(const [id,delta,label] of [['b1CardPrevious',-1,ru?'← Назад':'← Previous'],['b1CardNext',1,ru?'Далее →':'Next →']]){el(id).textContent=label;el(id).disabled=deck.length<2;el(id).onclick=()=>{b1CardIndex+=delta;b1CardRevealed=false;renderB1Flashcards();};}

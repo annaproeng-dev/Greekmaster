@@ -41,7 +41,7 @@ class Handler(SimpleHTTPRequestHandler, AuthHandler):
         super().end_headers()
 
     def allowed_request(self):
-        # The dev server is loopback-only; reject DNS rebinding and foreign Host values.
+        # Accept the loopback Host sent by local clients and the production proxy.
         port = self.server.server_port
         if self.headers.get('Host') not in {f'localhost:{port}', f'127.0.0.1:{port}'}:
             self.send_error(403)
@@ -115,7 +115,7 @@ def start_retention_worker():
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', '8000'))
     print(f'Greek Verbs: http://localhost:{port}', flush=True)
-    server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    server = ThreadingHTTPServer((os.environ.get('SITE_BIND_HOST', '127.0.0.1'), port), Handler)
     retention_stop = start_retention_worker()
     try:
         server.serve_forever()

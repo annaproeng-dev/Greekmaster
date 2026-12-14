@@ -12,14 +12,13 @@ python3 server.py
 
 ## DigitalOcean production
 
-Live URL: https://greekmaster.com/
+Сайт и Telegram-бот работают отдельными сервисами Docker Compose. GitHub Actions запускает общий деплой при push в `main` или вручную. Сервис обновляется при изменении его образа или конфигурации.
 
-`deploy/setup-server.sh` runs as root on Ubuntu after the initial upload. It configures the Python environment, the `greek-verbs` systemd service, Nginx, and a TLS certificate with automatic renewal. The application database is stored outside the code directory at `/var/lib/greek-verbs/auth.sqlite3`; back up this directory.
+Порядок первого перехода на Docker, настройки сервера и проверки описаны в [deploy/containers/README.md](deploy/containers/README.md). Локальная сборка списка файлов доступна через `./deploy/deploy.sh --dry-run`.
 
-`./deploy/deploy.sh` uploads code and restarts the service. Password authentication uses `sshpass` when installed, otherwise SSH_ASKPASS. The earlier instructions describing upload-only deployment are superseded by this production setup. Before re-running server setup, review the existing Nginx configuration.
+## Telegram-бот Greek Master
 
-
-Configuration: `deploy/.env` (ignored by Git), template: `deploy/.env.example`. Preview: `./deploy/deploy.sh --dry-run`. Code uploads preserve remote data and do not transfer local secrets.
+Код бота, банк вопросов и Dockerfile находятся в [telegram-bot/](telegram-bot/README.md).
 
 ## Хранение данных
 

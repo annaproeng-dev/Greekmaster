@@ -8,13 +8,17 @@ import sqlite3
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
-TOKEN = os.environ['TELEGRAM_BOT_TOKEN']
+TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+if not TOKEN:
+    raise SystemExit('Set TELEGRAM_BOT_TOKEN before starting the bot.')
 DB = os.environ.get('TELEGRAM_BOT_DB', '/var/lib/greek-master-bot/bot.sqlite3')
 API = f'https://api.telegram.org/bot{TOKEN}/'
 TZ = ZoneInfo('Asia/Nicosia')
-SITE = 'https://greekmaster.com/'
+SITE = os.environ.get('GREEK_MASTER_SITE', 'https://greekmaster.com').rstrip('/') + '/'
+HEARTBEAT = os.environ.get('TELEGRAM_BOT_HEARTBEAT')
 VERBS = SITE + '?section=practice'
 PROGRESS = SITE + '?view=olympus'
 PRICING = SITE + 'pricing'
@@ -79,7 +83,7 @@ def main_keyboard():
     return {'keyboard': [
         [{'text': '📚 Глаголы', 'web_app': {'url': VERBS}}, {'text': '🌿 Мой прогресс', 'web_app': {'url': PROGRESS}}],
         [{'text': '✍️ Задание в чате'}, {'text': '⚙️ Настройки'}],
-        [{'text': '💳 Оплата'}],
+        [{'text': '🏛️ Открыть Greek Master', 'web_app': {'url': SITE}}, {'text': '💳 Оплата'}],
     ], 'resize_keyboard': True, 'is_persistent': True}
 
 def show_main_keyboard(chat_id, text='Выбирай действие в меню внизу 👇'):
@@ -250,13 +254,18 @@ def reminders():
             db.execute('UPDATE people SET next_reminder=? WHERE chat_id=?', (next_at, row['chat_id']))
 
 def main():
+    if HEARTBEAT:
+        Path(HEARTBEAT).unlink(missing_ok=True)
     init()
     with connect() as db:
         row = db.execute("SELECT value FROM metadata WHERE key='offset'").fetchone()
         offset = int(row['value']) if row else 0
     while True:
         try:
-            for update in call('getUpdates', {'offset': offset, 'timeout': 20, 'allowed_updates': ['message', 'callback_query']}):
+            updates = call('getUpdates', {'offset': offset, 'timeout': 20, 'allowed_updates': ['message', 'callback_query']})
+            if HEARTBEAT:
+                Path(HEARTBEAT).touch()
+            for update in updates:
                 handle(update)
                 offset = update['update_id'] + 1
                 with connect() as db:

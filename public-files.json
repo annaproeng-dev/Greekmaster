@@ -1,6 +1,9 @@
 {
   "schemaVersion": 1,
   "files": [
+    "a2-trip-data.js",
+    "a2-trip-lesson.css",
+    "a2-trip-lesson.js",
     "account-privacy.js",
     "app.js",
     "apple-touch-icon.png",
@@ -10,6 +13,7 @@
     "assessment.html",
     "assessment.js",
     "auth.js",
+    "b1-lessons.js",
     "b1-vocabulary.js",
     "cards-local.js",
     "data.js",

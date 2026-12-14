@@ -1,0 +1,40 @@
+name: greek-master
+services:
+  site:
+    image: greek-master-site:${SITE_RELEASE:?}
+    build: ./site
+    user: "${SITE_UID:?}:${SITE_GID:?}"
+    env_file: /etc/greek-master/site.env
+    environment:
+      SITE_BIND_HOST: 127.0.0.1
+      PORT: "8000"
+      AUTH_DB_PATH: /data/auth.sqlite3
+    network_mode: host
+    volumes:
+      - /var/lib/greek-verbs:/data
+      - /var/run/postgresql:/var/run/postgresql:ro
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/auth', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+  bot:
+    image: greek-master-bot:${BOT_RELEASE:?}
+    build: ./bot
+    user: "${BOT_UID:?}:${BOT_GID:?}"
+    env_file: /etc/greek-master/bot.env
+    environment:
+      TELEGRAM_BOT_DB: /data/bot.sqlite3
+      TELEGRAM_BOT_HEARTBEAT: /tmp/telegram-poll
+    volumes:
+      - /var/lib/greek-master-bot:/data
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; import time; assert time.time() - Path('/tmp/telegram-poll').stat().st_mtime < 90"]
+      interval: 5s
+      timeout: 3s
+      start_period: 30s
+      retries: 6

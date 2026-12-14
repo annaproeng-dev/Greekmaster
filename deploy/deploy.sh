@@ -7,11 +7,12 @@ PROJECT_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
 
 usage() {
   cat <<'HELP'
-Usage: ./deploy/deploy.sh [--dry-run] [--runtime-only] [--alternative-only]
+Usage: ./deploy/deploy.sh [--dry-run]
 
-Upload code to the DigitalOcean VPS using rsync over SSH.
+Deploy the website and Telegram bot containers to DigitalOcean.
+The partial release options below apply only to legacy systemd installations.
 Configuration: deploy/.env (see deploy/.env.example), or environment variables.
---dry-run  Preview changes; still connects over SSH, but writes no remote files.
+--dry-run  Prepare the container release locally and display both image tags.
 --runtime-only Preserve and verify the entire live legal bundle; deploy runtime only.
 --alternative-only Deploy only /alternative and its assets; preserve the live app.
 --home-only Publish the prepared home release, preserving trainer/API/legal files.
@@ -59,6 +60,7 @@ AUTH=(env)
 ASKPASS_DIR=""
 cleanup() {
   unset SSHPASS DEPLOY_PASSWORD
+  if [[ -n "${CONTAINER_STAGE:-}" ]]; then rm -rf -- "$CONTAINER_STAGE"; fi
   if [[ -n "${RELEASE_FILES:-}" ]]; then rm -f -- "$RELEASE_FILES"; fi
   if [[ -n "$ASKPASS_DIR" ]]; then rm -rf -- "$ASKPASS_DIR"; fi
 }
@@ -76,6 +78,32 @@ if [[ -n "$DEPLOY_PASSWORD" ]]; then
 fi
 SSH=(ssh -p "$DEPLOY_PORT" -o StrictHostKeyChecking=ask -o ConnectTimeout=15)
 TARGET="$DEPLOY_USER@$DEPLOY_HOST"
+
+if [[ "$RUNTIME_ONLY" == false && "$HOME_ONLY" == false && "$HIDE_ALTERNATIVE" == false && "$ALTERNATIVE_ONLY" == false ]]; then
+  python3 "$PROJECT_ROOT/scripts/build_legal.py" --check
+  python3 "$PROJECT_ROOT/scripts/build_routes.py" --check
+  CONTAINER_STAGE=$(mktemp -d)
+  LEGAL_ARGS=()
+  if ! python3 "$PROJECT_ROOT/scripts/build_legal.py" --release --check; then
+    echo 'Keeping the verified legal bundle from the active release.'
+    LEGAL_ARGS+=(--keep-live-legal)
+  fi
+  python3 "$SCRIPT_DIR/containers/stage.py" "$CONTAINER_STAGE" "${LEGAL_ARGS[@]}"
+  cat "$CONTAINER_STAGE/images.env"
+  if [[ "$DRY_RUN" == true ]]; then
+    exit 0
+  fi
+
+  CONTAINER_ROOT="${DEPLOY_PATH}-containers"
+  REMOTE_RELEASE=$("${AUTH[@]}" "${SSH[@]}" "$TARGET" \
+    "mkdir -p '$CONTAINER_ROOT/releases' && mktemp -d '$CONTAINER_ROOT/releases/release.XXXXXXXX'")
+  [[ "$REMOTE_RELEASE" == "$CONTAINER_ROOT"/releases/release.* && "$REMOTE_RELEASE" =~ ^/[a-zA-Z0-9_./-]+$ ]]
+  "${AUTH[@]}" rsync -azc --link-dest="$CONTAINER_ROOT/current" \
+    -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=ask -o ConnectTimeout=15" \
+    "$CONTAINER_STAGE/" "$TARGET:$REMOTE_RELEASE/"
+  "${AUTH[@]}" "${SSH[@]}" "$TARGET" "bash '$REMOTE_RELEASE/release.sh' '$DEPLOY_PATH'"
+  exit 0
+fi
 
 if [[ "$HOME_ONLY" == true ]]; then
   if [[ "$DRY_RUN" == true ]]; then

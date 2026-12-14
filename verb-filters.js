@@ -24,9 +24,9 @@
       for(const unit of window.TEXTBOOK_LESSONS||[]){if(state.level!=='all'&&unit.level.toLowerCase()!==state.level)continue;lessons.push([unit.id.replace('-',':'),tr('Урок ','Lesson ')+unit.number+' — '+(lang==='ru'?unit.name:unit.title)+' · '+unit.book]);}
       options(lesson,lessons,state.lesson);
       const pending=state.level==='b1';
-      options(subset,[['all',tr('Все','All')],['core',tr('Основные','Core'),pending],['additional',tr('Дополнительные','Additional'),pending]],state.subset);
+      options(subset,[['all',tr('Все','All')],['core',tr('Основные','Core'),pending],['additional',tr('Дополнительные','Additional'),pending],...(state.level==='a2'?[]:[['klik',tr('Из уроков Κλικ B1','From Klik B1 lessons')]])],state.subset);
       note.textContent=pending?tr('Основной и дополнительный наборы B1 ещё нужно определить. Уроки доступны по подборкам из Κλικ B1.','B1 core and additional sets are pending review. Lessons use the Κλικ B1 vocabulary selections.'):
-        state.level==='all'&&state.subset!=='all'?tr('Основной и дополнительный наборы пока определены только для A2.','Core and additional sets are currently defined for A2 only.'):'';
+        state.level==='all'&&['core','additional'].includes(state.subset)?tr('Основной и дополнительный наборы пока определены только для A2.','Core and additional sets are currently defined for A2 only.'):'';
       if(sectionId==='sec-practice'&&learningVerbs().length<dictionaryVerbs().length)note.textContent+=' '+tr('Для упражнений на спряжение полные формы доступны у ','Full paradigms for conjugation exercises are available for ')+learningVerbs().length+tr(' из ',' of ')+dictionaryVerbs().length+tr(' глаголов.',' verbs.');
       note.hidden=!note.textContent;
       const found=sectionId==='sec-flashcards'?fcDeck.length:sectionId==='sec-practice'?dictionaryVerbs().length:document.querySelectorAll('#verbTbody .verb-row').length;
