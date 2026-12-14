@@ -41,7 +41,13 @@ if [[ -f "$release/keep-live-legal" ]]; then
   rm -- "$release/keep-live-legal"
 fi
 
-compose "$release" config --quiet
+compose "$release" config --format json | python3 -c '
+import json
+import sys
+bot = json.load(sys.stdin)["services"]["bot"]["environment"]
+if not (bot.get("TELEGRAM_BOT_TOKEN") or "").strip():
+    sys.exit("The Telegram bot token is missing from the server configuration.")
+'
 image_list=$(compose "$release" config --images)
 mapfile -t images <<< "$image_list"
 for image in "${images[@]}"; do
