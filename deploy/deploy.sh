@@ -98,7 +98,7 @@ if [[ "$RUNTIME_ONLY" == false && "$HOME_ONLY" == false && "$HIDE_ALTERNATIVE" =
   REMOTE_RELEASE=$("${AUTH[@]}" "${SSH[@]}" "$TARGET" \
     "mkdir -p '$CONTAINER_ROOT/releases' && mktemp -d '$CONTAINER_ROOT/releases/release.XXXXXXXX'")
   [[ "$REMOTE_RELEASE" == "$CONTAINER_ROOT"/releases/release.* && "$REMOTE_RELEASE" =~ ^/[a-zA-Z0-9_./-]+$ ]]
-  "${AUTH[@]}" rsync -azc --link-dest="$CONTAINER_ROOT/current" \
+  "${AUTH[@]}" rsync -azc --no-owner --no-group --link-dest="$CONTAINER_ROOT/current" \
     -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=ask -o ConnectTimeout=15" \
     "$CONTAINER_STAGE/" "$TARGET:$REMOTE_RELEASE/"
   "${AUTH[@]}" "${SSH[@]}" "$TARGET" "bash '$REMOTE_RELEASE/release.sh' '$DEPLOY_PATH'"
