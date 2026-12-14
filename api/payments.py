@@ -131,8 +131,9 @@ def timestamp(value):
 
 def find_attempt(execute, telegram_id, paid):
     row = execute("""SELECT id FROM plus_funnel WHERE telegram_id = ?
-                     AND tribute_clicked_at <= ?
-                     ORDER BY tribute_clicked_at DESC, bot_started_at DESC, id LIMIT 1""",
+                     AND COALESCE(tribute_clicked_at, bot_started_at) <= ?
+                     ORDER BY COALESCE(tribute_clicked_at, bot_started_at) DESC,
+                              bot_started_at DESC, id LIMIT 1""",
                   (telegram_id, paid)).fetchone()
     return row[0] if row else None
 
@@ -345,9 +346,9 @@ class handler(AuthHandler):
                     if not positive_int(telegram_id) or not positive_int(update_id) or not isinstance(start, str) or len(start) > 64:
                         raise ValueError('Invalid Telegram update')
                     result = bot_funnel(execute, telegram_id, start, update_id, key, now)
-                    if checkout_config():
-                        result['checkoutUrl'] = (os.environ.get('APP_ORIGIN', 'https://greekmaster.com').rstrip('/')
-                                                 + f'/api/payments?action=checkout&code={result["code"]}')
+                    config = checkout_config()
+                    if config:
+                        result['checkoutUrl'] = config[0]
                 else:
                     visit = payload['visit']
                     if not isinstance(visit, str) or not CODE.fullmatch(visit):

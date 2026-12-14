@@ -89,10 +89,7 @@ class PaymentTests(unittest.TestCase):
         result = self.bot(123, start)
         self.assertTrue(result['linked'])
         self.assertFalse(self.bot(321, start, 2)['linked'])
-        url = urlsplit(result['checkoutUrl'])
-        status, headers, _ = self.http(url.path + '?' + url.query)
-        self.assertEqual(status, 303)
-        self.assertEqual(headers['Location'], os.environ['TRIBUTE_PLUS_URL'])
+        self.assertEqual(result['checkoutUrl'], os.environ['TRIBUTE_PLUS_URL'])
         self.assertEqual(self.event(valid=False)[0], 401)
         self.assertEqual(self.event(product=999)[0], 200)
         auth = lambda: self.http('/api/auth', headers={'Cookie': self.cookie})[2]['user']['subscription']
@@ -107,6 +104,11 @@ class PaymentTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn('Оплачено', report.decode('utf-8-sig'))
         self.assertIn('Открыл тарифы', report.decode('utf-8-sig'))
+        with database() as execute:
+            self.assertEqual(execute('SELECT funnel_id FROM plus_purchases').fetchone()[0],
+                             execute('SELECT id FROM plus_funnel WHERE checkout_code = ?', (result['code'],)).fetchone()[0])
+            self.assertIsNone(execute('SELECT tribute_clicked_at FROM plus_funnel WHERE checkout_code = ?',
+                                      (result['code'],)).fetchone()[0])
         self.assertEqual(self.event('digital_product_refunded')[0], 200)
         self.assertEqual(auth()['plan'], 'free')
         self.assertEqual(self.event()[0], 200)
@@ -126,8 +128,7 @@ class PaymentTests(unittest.TestCase):
         os.environ['TRIBUTE_PLUS_URL'] = 'https://t.me/tribute/app?startapp=s1c08'
         os.environ['TRIBUTE_PLUS_SUBSCRIPTION_ID'] = '284464'
         now = int(time.time())
-        checkout = urlsplit(self.bot(123, self.start(self.cookie))['checkoutUrl'])
-        self.assertEqual(self.http(checkout.path + '?' + checkout.query)[1]['Location'], os.environ['TRIBUTE_PLUS_URL'])
+        self.assertEqual(self.bot(123, self.start(self.cookie))['checkoutUrl'], os.environ['TRIBUTE_PLUS_URL'])
 
         def date(value):
             return datetime.fromtimestamp(value, timezone.utc).isoformat()
@@ -149,7 +150,7 @@ class PaymentTests(unittest.TestCase):
         _, _, report = self.http('/api/payments?action=funnel', headers={'Cookie': self.cookie})
         self.assertIn('Подписка отменена', report.decode('utf-8-sig'))
 
-    def test_website_start_sends_one_tribute_button(self):
+    def test_bot_sends_one_direct_tribute_button(self):
         os.environ['TRIBUTE_PLUS_URL'] = 'https://t.me/tribute/app?startapp=s1c08'
         os.environ['TRIBUTE_PLUS_SUBSCRIPTION_ID'] = '284464'
         spec = importlib.util.spec_from_file_location(
@@ -160,20 +161,21 @@ class PaymentTests(unittest.TestCase):
             spec.loader.exec_module(bot)
         bot.init()
 
-        update = {'update_id': 1, 'message': {
-            'chat': {'id': 123, 'type': 'private'}, 'text': '/start ' + self.start(),
-        }}
-        with patch.object(bot, 'call') as telegram:
-            bot.handle(update)
-        telegram.assert_called_once()
-        method, message = telegram.call_args.args
-        self.assertEqual(method, 'sendMessage')
-        keyboard = message['reply_markup']['inline_keyboard']
-        self.assertEqual(len(keyboard), 1)
-        self.assertEqual(len(keyboard[0]), 1)
-        self.assertEqual(keyboard[0][0]['text'], 'Оплатить Plus')
-        checkout = urlsplit(keyboard[0][0]['url'])
-        status, headers, _ = self.http(checkout.path + '?' + checkout.query)
+        for update_id, trigger in enumerate(['/start ' + self.start(), '/plans', '💳 Оплата'], 1):
+            with self.subTest(trigger=trigger), patch.object(bot, 'call') as telegram:
+                bot.handle({'update_id': update_id, 'message': {
+                    'chat': {'id': 123, 'type': 'private'}, 'text': trigger,
+                }})
+                telegram.assert_called_once()
+                method, message = telegram.call_args.args
+                self.assertEqual(method, 'sendMessage')
+                self.assertEqual(message['reply_markup']['inline_keyboard'], [[
+                    {'text': 'Оплатить Plus', 'url': os.environ['TRIBUTE_PLUS_URL']},
+                ]])
+
+    def test_legacy_checkout_button_still_redirects(self):
+        code = self.bot(123)['code']
+        status, headers, _ = self.http('/api/payments?action=checkout&code=' + code)
         self.assertEqual(status, 303)
         self.assertEqual(headers['Location'], os.environ['TRIBUTE_PLUS_URL'])
 
