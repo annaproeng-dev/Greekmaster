@@ -9,6 +9,8 @@ window.B1_KLIK_LESSONS = [
     "sourcePages": [
       24,
       25,
+      27,
+      28,
       39,
       40
     ],
@@ -420,6 +422,222 @@ window.B1_KLIK_LESSONS = [
         "english": "have a child",
         "kind": "phrase",
         "sourcePage": 40
+      },
+      {
+        "id": "klik-b1-1-52",
+        "greek": "τα μαλλιά",
+        "russian": "волосы",
+        "english": "hair",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-53",
+        "greek": "οι ανταύγειες",
+        "russian": "мелирование, пряди",
+        "english": "highlights",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-54",
+        "greek": "τα χείλη",
+        "russian": "губы",
+        "english": "lips",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-55",
+        "greek": "το μέτωπο",
+        "russian": "лоб",
+        "english": "forehead",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-56",
+        "greek": "οι βλεφαρίδες",
+        "russian": "ресницы",
+        "english": "eyelashes",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-57",
+        "greek": "η ελιά",
+        "russian": "родинка",
+        "english": "mole",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-58",
+        "greek": "το πηγούνι",
+        "russian": "подбородок",
+        "english": "chin",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-59",
+        "greek": "τα φρύδια",
+        "russian": "брови",
+        "english": "eyebrows",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-60",
+        "greek": "τα μάγουλα",
+        "russian": "щёки",
+        "english": "cheeks",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-61",
+        "greek": "η φαλάκρα",
+        "russian": "лысина",
+        "english": "baldness",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-62",
+        "greek": "το μούσι",
+        "russian": "борода",
+        "english": "beard",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-63",
+        "greek": "οι ρυτίδες",
+        "russian": "морщины",
+        "english": "wrinkles",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-64",
+        "greek": "το μουστάκι",
+        "russian": "усы",
+        "english": "moustache",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-65",
+        "greek": "τα σγουρά μαλλιά",
+        "russian": "кудрявые волосы",
+        "english": "curly hair",
+        "kind": "phrase",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-66",
+        "greek": "τα πυκνά μαλλιά",
+        "russian": "густые волосы",
+        "english": "thick hair",
+        "kind": "phrase",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-67",
+        "greek": "τα κοντά μαλλιά",
+        "russian": "короткие волосы",
+        "english": "short hair",
+        "kind": "phrase",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-68",
+        "greek": "τα μακριά μαλλιά",
+        "russian": "длинные волосы",
+        "english": "long hair",
+        "kind": "phrase",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-69",
+        "greek": "τα γυαλιά",
+        "russian": "очки",
+        "english": "glasses",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-70",
+        "greek": "το στρογγυλό πρόσωπο",
+        "russian": "круглое лицо",
+        "english": "round face",
+        "kind": "phrase",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-71",
+        "greek": "το μακρόστενο πρόσωπο",
+        "russian": "продолговатое лицо",
+        "english": "long face",
+        "kind": "phrase",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-72",
+        "greek": "ξανθός",
+        "russian": "светловолосый",
+        "english": "blond",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-73",
+        "greek": "καστανός",
+        "russian": "каштанового цвета, шатен",
+        "english": "brown-haired",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-74",
+        "greek": "φαλακρός",
+        "russian": "лысый",
+        "english": "bald",
+        "kind": "word",
+        "sourcePage": 27
+      },
+      {
+        "id": "klik-b1-1-75",
+        "greek": "ψηλός",
+        "russian": "высокий",
+        "english": "tall",
+        "kind": "word",
+        "sourcePage": 28
+      },
+      {
+        "id": "klik-b1-1-76",
+        "greek": "κοντός",
+        "russian": "невысокий",
+        "english": "short",
+        "kind": "word",
+        "sourcePage": 28
+      },
+      {
+        "id": "klik-b1-1-77",
+        "greek": "ο ανοιχτός χαρακτήρας",
+        "russian": "открытый характер",
+        "english": "open personality",
+        "kind": "phrase",
+        "sourcePage": 28
+      },
+      {
+        "id": "klik-b1-1-78",
+        "greek": "ο κλειστός χαρακτήρας",
+        "russian": "замкнутый характер",
+        "english": "reserved personality",
+        "kind": "phrase",
+        "sourcePage": 28
       }
     ],
     "example": {
@@ -3490,7 +3708,11 @@ window.B1_KLIK_LESSONS = [
       340,
       341,
       354,
-      355
+      355,
+      356,
+      357,
+      358,
+      359
     ],
     "words": [
       {
@@ -3908,6 +4130,134 @@ window.B1_KLIK_LESSONS = [
         "english": "the temperature falls",
         "kind": "phrase",
         "sourcePage": 340
+      },
+      {
+        "id": "klik-b1-9-53",
+        "greek": "η μπαταρία",
+        "russian": "батарейка",
+        "english": "battery",
+        "kind": "word",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-54",
+        "greek": "το αλουμίνιο",
+        "russian": "алюминий",
+        "english": "aluminium",
+        "kind": "word",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-55",
+        "greek": "το πλαστικό",
+        "russian": "пластик",
+        "english": "plastic",
+        "kind": "word",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-56",
+        "greek": "το γυαλί",
+        "russian": "стекло",
+        "english": "glass",
+        "kind": "word",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-57",
+        "greek": "τα αποφάγια",
+        "russian": "остатки еды",
+        "english": "food leftovers",
+        "kind": "word",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-58",
+        "greek": "ο κάδος ανακύκλωσης",
+        "russian": "контейнер для переработки",
+        "english": "recycling bin",
+        "kind": "phrase",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-59",
+        "greek": "τα χημικά απόβλητα",
+        "russian": "химические отходы",
+        "english": "chemical waste",
+        "kind": "phrase",
+        "sourcePage": 357
+      },
+      {
+        "id": "klik-b1-9-60",
+        "greek": "τα τοξικά αέρια",
+        "russian": "токсичные газы",
+        "english": "toxic gases",
+        "kind": "phrase",
+        "sourcePage": 357
+      },
+      {
+        "id": "klik-b1-9-61",
+        "greek": "τα απορρίμματα",
+        "russian": "отходы",
+        "english": "waste",
+        "kind": "word",
+        "sourcePage": 358
+      },
+      {
+        "id": "klik-b1-9-62",
+        "greek": "η εξοικονόμηση",
+        "russian": "экономия",
+        "english": "saving",
+        "kind": "word",
+        "sourcePage": 358
+      },
+      {
+        "id": "klik-b1-9-63",
+        "greek": "η κατανάλωση",
+        "russian": "потребление",
+        "english": "consumption",
+        "kind": "word",
+        "sourcePage": 358
+      },
+      {
+        "id": "klik-b1-9-64",
+        "greek": "η ηλεκτρική συσκευή",
+        "russian": "электроприбор",
+        "english": "electrical appliance",
+        "kind": "phrase",
+        "sourcePage": 358
+      },
+      {
+        "id": "klik-b1-9-65",
+        "greek": "το ηλεκτρικό ρεύμα",
+        "russian": "электроэнергия",
+        "english": "electricity",
+        "kind": "phrase",
+        "sourcePage": 358
+      },
+      {
+        "id": "klik-b1-9-66",
+        "greek": "η προστασία του περιβάλλοντος",
+        "russian": "охрана окружающей среды",
+        "english": "environmental protection",
+        "kind": "phrase",
+        "sourcePage": 358
+      },
+      {
+        "id": "klik-b1-9-67",
+        "greek": "το ποτάμι",
+        "russian": "река",
+        "english": "river",
+        "kind": "word",
+        "sourcePage": 356
+      },
+      {
+        "id": "klik-b1-9-68",
+        "greek": "η βιομηχανία",
+        "russian": "промышленность",
+        "english": "industry",
+        "kind": "word",
+        "sourcePage": 358
       }
     ],
     "example": {

@@ -28,7 +28,7 @@ window.Subscriptions = {
   show(reason='exam'){
     if(reason!=='exam')return;
     let dialog=document.getElementById('subscriptionGate');if(!dialog){dialog=document.createElement('dialog');dialog.id='subscriptionGate';dialog.className='verb-dialog';document.body.append(dialog);}dialog.replaceChildren();
-    const title=document.createElement('h2');title.textContent=this.en()?'Practice exam':'Тренировочный экзамен';
+    const title=document.createElement('h2');title.textContent=this.en()?'Practice exam':'Пробный экзамен';
     const text=document.createElement('p');text.textContent=this.en()?'Available with paid access.':'Доступен по платному тарифу.';
     const link=document.createElement('a');link.href='/pricing';link.className='account-primary';link.textContent=this.en()?'View plans':'Посмотреть тарифы';
     const close=document.createElement('button');close.className='tool-btn';close.textContent=this.en()?'Close':'Закрыть';close.onclick=()=>dialog.close();dialog.append(title,text,link,close);if(!dialog.open)dialog.showModal();

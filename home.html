@@ -336,7 +336,17 @@ html[data-theme="dark"] #gmOnboarding::backdrop{background:rgba(4,10,16,.58);}
 #gmOnboarding{margin:auto;max-height:calc(100dvh - 24px)}#gmOnboarding button{font-family:inherit}
 @media(min-width:761px){#gmOnboarding .onboarding-layout{grid-template-rows:minmax(0,1fr)}#gmOnboarding .onboarding-layout:not(.onboarding-language-layout){height:min(660px,calc(100dvh - 28px))}}
 </style>
-</head>
+<style>.prep-plus{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:#fff1cf;color:#916300;font-size:12px;font-weight:700;vertical-align:middle;flex:none}</style><style>
+/* Compact learning dashboard and section navigation. */
+.home-dashboard{display:grid;gap:12px}.home-dashboard-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.home-dashboard-title h1{font-size:clamp(28px,4.2vw,40px);margin:0}.home-date-button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 11px;background:var(--surface-strong);color:var(--accent);border:1px solid var(--border);border-radius:11px;font-size:14px;font-weight:650;text-align:left}.home-date-button span{font-size:19px;line-height:1}.home-habit{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin:0}.home-habit>strong{font-size:14px;white-space:nowrap}.home-habit-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;flex:1;min-width:0}.home-habit-week>div{display:grid;justify-items:center;gap:3px;padding:3px 1px;border-radius:7px;line-height:1.15;color:var(--muted)}.home-habit-week>div.today{outline:1px solid var(--accent);color:var(--accent)}.home-habit-week small{font-size:11px}.home-habit-week b{font-size:17px;font-weight:500;line-height:1.15}.home-dashboard .home-next{margin:0;padding:16px 18px;border-radius:16px;border-color:var(--accent)}.home-card-kicker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:5px}.home-next h2{font-size:clamp(19px,3vw,24px);line-height:1.3;margin:0 0 5px}.home-next .subtle{font-size:14px;margin:0 0 10px}.home-next .cta{display:block;width:100%;margin:0;text-align:center;padding:11px 14px;min-height:44px}.home-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-quick-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;margin:0;padding:14px;border-radius:14px;position:relative;text-decoration:none;color:var(--text)}.home-quick-card h2{font-size:16px;line-height:1.25;margin:0}.home-quick-card .subtle{font-size:13px;line-height:1.35;margin:0}.home-quick-card .tool-button{margin-top:auto;min-height:40px;padding:8px 10px;font-size:14px}.home-quick-arrow{align-self:flex-end;margin-top:auto;font-size:22px;color:var(--accent);line-height:1}.home-dashboard .home-exam-shortcut,.home-dashboard .home-olympus{min-height:68px;padding:12px 14px;margin:0;border-radius:14px;gap:12px}.home-dashboard .home-exam-shortcut strong,.home-dashboard .home-olympus b{font-size:16px}.home-dashboard .home-exam-shortcut small,.home-dashboard .home-olympus small{font-size:13px;margin-top:3px}.home-dashboard .home-olympus img{width:37px;height:53px}.home-dashboard .home-olympus>span:nth-child(2){flex:1;text-align:left}.home-dashboard .main-footer{margin:8px 0 0;padding-top:12px}.back-link{font-size:14px;font-weight:650;margin-bottom:10px;min-height:32px;display:inline-flex;align-items:center;text-decoration:none;color:var(--muted)}.back-link:hover,.back-link:focus-visible{color:var(--accent);text-decoration:underline}.route-head{margin-bottom:14px}.route-head h1{font-size:clamp(26px,4vw,34px);line-height:1.2}.learning-section-grid,.textbook-lesson-grid{gap:9px}.learning-section-grid .tile,.textbook-lesson-grid .tile{min-height:76px;padding:12px 14px;border-radius:14px;gap:12px}.learning-section-grid .tile strong,.textbook-lesson-grid .tile strong{font-size:16px;line-height:1.25}.learning-section-grid .tile small,.textbook-lesson-grid .tile small{font-size:13px}.textbook-lesson-number{height:48px;width:42px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);display:grid;justify-items:center;align-content:center;gap:2px}.textbook-lesson-number>small{font-size:10px!important;line-height:1;margin:0;color:inherit}.textbook-lesson-number>strong{font-size:20px!important;color:inherit;line-height:1.1}.textbook-lesson-tile .tc{flex:1;min-width:0}.textbook-arrow{color:var(--accent);font-size:23px}.dictionary-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.dictionary-heading h1{font-size:clamp(26px,4vw,34px);line-height:1.2;color:var(--text);background:none;-webkit-text-fill-color:var(--text);margin:0 0 3px}.dictionary-heading small{font-size:13px;color:var(--muted)}.dictionary-add{display:grid;place-items:center;width:44px;height:44px;color:#fff;background:var(--accent);border-radius:12px;font-size:25px;font-weight:650;flex:none}.dictionary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.dictionary-actions .tool-button{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;font-size:14px}.dictionary-search input{width:100%;margin-bottom:12px}.dictionary-list{padding:0 14px;margin:0}.dictionary-list .saved-word{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;min-width:0}.dictionary-list .saved-word[hidden]{display:none!important}.dictionary-list .saved-word>div{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.dictionary-delete{display:grid;place-items:center;width:36px;height:36px;font-size:21px;color:var(--muted);flex:none;border-radius:9px}.dictionary-delete:hover{background:var(--surface-hover);color:var(--wrong,#b34343)}.dictionary-empty{display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 18px}.dictionary-empty>span{font-size:37px}.dictionary-empty h2{font-size:20px;margin:0}.dictionary-empty .subtle{max-width:290px;font-size:14px;margin:0 0 5px}.dictionary-empty .tool-button{min-height:44px}.dictionary-page #dictionary-no-results{margin-top:12px}
+@media(min-width:900px){.home-dashboard{max-width:760px;margin:0 auto}.home-habit{max-width:480px}.home-dashboard-title h1{font-size:40px}.textbook-lesson-grid{grid-template-columns:1fr 1fr}.learning-section-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.home-dashboard{gap:10px}.home-dashboard-title{gap:8px}.home-dashboard-title h1{font-size:28px}.home-date-button{font-size:12px;min-height:36px;padding:6px 9px}.home-habit{padding:9px 10px;gap:7px}.home-habit>strong{font-size:12px}.home-habit-week{gap:2px}.home-habit-week small{font-size:10px}.home-habit-week b{font-size:15px}.home-dashboard .home-next{padding:14px}.home-quick-card{padding:11px 12px}.home-quick-card h2{font-size:15px}.home-quick-card .subtle{font-size:12px}.dictionary-heading{margin-bottom:13px}.home-dashboard .main-footer{font-size:12px}}
+@media(max-width:350px){.home-habit{gap:4px;padding:8px 7px}.home-habit>strong{font-size:11px}.home-habit-week small{font-size:9px}.home-habit-week b{font-size:14px}.home-quick-card{padding:10px}.home-quick-card h2{font-size:14px}}
+</style><style>
+.home-top-action{border:1px solid var(--border);border-radius:11px;background:var(--surface-strong);flex:0 0 40px;line-height:1;text-decoration:none}.home-account-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 11px;background:var(--accent);color:#fff!important;font-size:13px;font-weight:700;border-radius:11px;white-space:nowrap;text-decoration:none}.home-settings-list{display:grid;gap:8px}.home-settings-list .tool-button{display:flex;align-items:center;justify-content:flex-start;text-decoration:none;min-height:44px}.home-dashboard .home-olympus{text-decoration:none;color:var(--text);display:flex;align-items:center}.side .home-account-button{min-width:0;padding:7px 8px}
+@media(max-width:480px){.topbar.mobile-only{gap:7px;padding:9px 12px}.topbar.mobile-only .brand{gap:4px;font-size:14px;color:var(--accent);font-weight:800}.topbar.mobile-only .brand .flag{font-size:14px}.topbar.mobile-only .home-top-action{width:37px;height:40px;flex-basis:37px}.topbar.mobile-only .home-account-button{font-size:12px;padding:7px 10px}.topbar.mobile-only .header-level select{font-size:13px;padding:7px}}
+@media(max-width:350px){.topbar.mobile-only{padding-inline:9px;gap:5px}.topbar.mobile-only .home-top-action{width:34px;flex-basis:34px}.topbar.mobile-only .home-account-button{padding:7px 8px}.topbar.mobile-only .brand{font-size:12px}}
+</style><style>.learning-section-grid .tc,.verb-mode-grid .tc{flex:1;min-width:0}.learning-section-grid .tile:has(>.tc:last-child)::after,.verb-mode-grid .tile::after{content:'›';font-size:23px;color:var(--accent);line-height:1}.verb-mode-grid{gap:9px}.verb-mode-grid .tile{min-height:76px;padding:12px 14px;border-radius:14px;gap:12px}.verb-mode-grid .tile strong{font-size:16px;line-height:1.25}.verb-mode-grid .tile small{font-size:13px}</style></head>
 <body>
 
 <div class="app">
@@ -347,7 +357,7 @@ html[data-theme="dark"] #gmOnboarding::backdrop{background:rgba(4,10,16,.58);}
     <nav class="nav" id="navDesk" aria-label="Разделы"></nav>
     <div style="margin-top:auto;display:flex;gap:6px">
       <button class="ibtn avatar-button" data-action="profile" aria-label="Мой персонаж и аккаунт"><img class="profile-avatar" src="assets/olympus/characters/apprentice.png" alt="Твой персонаж"></button><button class="ibtn" data-action="settings" aria-label="Настройки">⚙️</button>
-      <button class="ibtn" data-action="theme" aria-label="Тёмная тема" id="themeDesk">🌙</button>
+      <a class="home-account-button" href="/login" data-home-account>Войти</a>
     </div>
   </aside>
 
@@ -355,8 +365,7 @@ html[data-theme="dark"] #gmOnboarding::backdrop{background:rgba(4,10,16,.58);}
     <header class="topbar mobile-only">
       <a class="brand" href="/#/home"><span class="flag">🇬🇷</span> ελληνικά</a><label class="header-level"><span class="sr-only">Уровень</span><select id="topLvl" aria-label="Уровень"><option>A2</option><option>B1</option></select></label>
       <div class="spacer"></div>
-      <button class="ibtn" data-action="theme" aria-label="Тёмная тема" id="themeMob">🌙</button>
-      <button class="ibtn avatar-button" data-action="profile" aria-label="Мой персонаж и аккаунт"><img class="profile-avatar" src="assets/olympus/characters/apprentice.png" alt="Твой персонаж"></button><button class="ibtn" data-action="settings" aria-label="Настройки">⚙️</button>
+      <a class="ibtn home-top-action" href="/index.html?view=olympus" aria-label="Мой Олимп">🏛️</a><button class="ibtn home-top-action" data-action="settings" aria-label="Настройки">⚙️</button><a class="home-account-button" href="/login" data-home-account>Войти</a>
     </header>
 
     <main>
@@ -384,9 +393,6 @@ html[data-theme="dark"] #gmOnboarding::backdrop{background:rgba(4,10,16,.58);}
         </span>
         <span class="arrow" aria-hidden="true">→</span>
       </button>
-
-      <p class="sec-title">РАЗДЕЛЫ</p>
-      <div class="grid" id="tiles"></div>
 
       <div class="flag-note"><p id="saveMessage">Прогресс сохраняется в этом браузере.</p><div class="footer-actions"><button class="text-link" data-action="profile">Про аккаунт</button><button class="text-link" data-action="onboarding">Знакомство с Гермесом</button><a href="/">Текущая главная</a></div><p>Альтернативная главная · учебные результаты не являются официальной оценкой экзамена.</p></div>
     </main>
@@ -421,9 +427,13 @@ html[data-theme="dark"] #gmOnboarding::backdrop{background:rgba(4,10,16,.58);}
 <script src="a2-trip-data.js?v=20261205-trip2"></script>
 <script src="a2-trip-lesson.js?v=20261205-trip2"></script>
 <script src="home-data.js"></script>
-<script src="textbook-lessons.js?v=20261214-merge"></script>
-<script src="b1-lessons.js?v=20261203-klik1"></script>
+<script src="textbook-lessons.js?v=20261221-exam-hub"></script>
+<script src="b1-lessons.js?v=20261221-exam-hub"></script>
 <dialog id="gmOnboarding" class="onboarding-dialog" aria-labelledby="onboardingTitle"><div id="gmOnboardingContent"></div></dialog>
-<script src="home.js?v=20261214-merge"></script>
+<script src="exam-tasks.js?v=20261221-deep-prep"></script>
+<script src="exam-vocabulary.js?v=20261221-exam-hub"></script>
+<script src="assessment-mini-data.js?v=20261221-exam-hub"></script>
+<script src="app-course/habit.js?v=20261221-exam-hub" data-habit-quiet></script>
+<script src="home.js?v=20261224-mobile-dashboard"></script>
 </body>
 </html>

@@ -18,7 +18,20 @@ const assessmentPhrases=Object.keys(assessmentTranslations).sort((a,b)=>b.length
 function translateAssessmentText(value){if(assessmentLang!=='en')return value;let text=value;for(const phrase of assessmentPhrases)text=text.split(phrase).join(assessmentTranslations[phrase]);return text.replace(/Результат (\d+) процентов/g,'Result: $1 percent');}
 function translateAssessmentNode(root){if(assessmentLang!=='en')return;const visit=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=visit.nextNode()){if(node.parentElement?.closest('[lang="el"],script,style,textarea'))continue;const next=translateAssessmentText(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next}if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{for(const attr of ['placeholder','aria-label'])if(el.hasAttribute(attr))el.setAttribute(attr,translateAssessmentText(el.getAttribute(attr)))})}
 
-const KEY='greekmaster_quick_assessment_v4_'+(new URLSearchParams(location.search).get('level')==='b1'?'b1':'a2');
+const assessmentParams=new URLSearchParams(location.search);
+const prepBase=assessmentParams.get('level')==='b1'?[...(window.B1_PREP_THEMES||[]),...(window.B1_EXAM_PREP||[])].find(t=>t.id===assessmentParams.get('prepTopic')):null;
+const themeTask=prepBase?.tasksBySkill?.[assessmentParams.get('skill')];
+const prepTopic=themeTask?{...prepBase,skill:assessmentParams.get('skill'),task:themeTask.task,storageId:themeTask.source||prepBase.id}:prepBase?.skill===assessmentParams.get('skill')?prepBase:prepBase?.speakingTask&&assessmentParams.get('skill')==='speaking'?{...prepBase,skill:'speaking',task:prepBase.speakingTask}:null;
+const briefAssessment=assessmentParams.get('brief')==='1';
+const requestedTopic=Number(assessmentParams.get('checkTopic'));
+const checkTopics=assessmentParams.get('skill')==='writing'&&assessmentParams.get('level')==='b1'?[1,2,3,4,5,6]:assessmentParams.get('skill')==='speaking'?[1,2,3,4,5]:assessmentParams.get('skill')==='reading'?[1,2,3,4]:[1,2,3];
+const checkTopic=briefAssessment && checkTopics.includes(requestedTopic)?requestedTopic:0;
+const topicsOnly=briefAssessment && assessmentParams.get('topics')==='1';
+
+const letterSpeaking=assessmentParams.get('topic')==='letter'&&assessmentParams.get('skill')==='speaking';
+const KEY='greekmaster_quick_assessment_v4_'+(assessmentParams.get('level')==='b1'?'b1':'a2')+(letterSpeaking?'_letter':'')+(briefAssessment?'_brief':'')+(checkTopic?'_topic'+checkTopic:'')+(prepTopic?'_prep_'+(prepTopic.storageId||prepTopic.id):'');
+const localSpeech=['127.0.0.1','localhost'].includes(location.hostname);
+let speechGeneration=0,recordingEpoch=0,recordingStarting=false,recordingDeleting=false;
 let assessmentLang=['ru','en'].includes(localStorage.getItem('greekTrainerLang'))?localStorage.getItem('greekTrainerLang'):'en';
 function updateAssessmentLanguage(){document.documentElement.lang=assessmentLang;document.getElementById('assessmentLang').textContent=assessmentLang==='ru'?'EN':'RU';document.getElementById('assessmentLang').setAttribute('aria-label',assessmentLang==='ru'?'Переключить на английский':'Switch to Russian');document.querySelector('.top-note').textContent=assessmentLang==='ru'?'Проверка навыков':'Skills check';document.querySelector('.check-back').textContent=assessmentLang==='ru'?'← Подготовка к A2':'← A2 preparation';document.querySelector('.check-page>.eyebrow').textContent=assessmentLang==='ru'?'ГРЕЧЕСКИЙ · A2':'GREEK · A2';document.querySelector('.check-page>h1').textContent=assessmentLang==='ru'?'Быстрая проверка навыков':'Quick skills check';document.querySelector('.check-page>.check-lead').textContent=assessmentLang==='ru'?'Проверь навыки на материалах подготовки к A2.':'Check your skills using A2 preparation materials.';document.title=assessmentLang==='ru'?'Быстрая проверка навыков · Greek Master':'Quick skills check · Greek Master'}
 function toggleAssessmentLanguage(){if(recorder?.state==='recording'||recordingFinalizing){const status=document.getElementById('recordStatus');if(status)status.textContent=assessmentLang==='ru'?'Сначала останови запись, затем переключи язык.':'Stop recording before changing language.';return}assessmentLang=assessmentLang==='ru'?'en':'ru';try{localStorage.setItem('greekTrainerLang',assessmentLang)}catch{}updateAssessmentLanguage();render()}
@@ -41,8 +54,8 @@ function readingAnswered(){return answered(packs,state.answers)}
 function formatTime(sec){return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
 function elapsed(){return activeTimer?Math.floor((Date.now()-timerStart)/1000)+(state.timers[activeTimer]||0):0}
 function pauseTimer(){if(!activeTimer)return;state.timers[activeTimer]=elapsed();activeTimer=null;clearInterval(timerTicker);save()}
-const SKILL_TIME_LIMIT=5*60;
-function remainingText(){const remaining=Math.max(0,SKILL_TIME_LIMIT-elapsed());return remaining?`${formatTime(remaining)} из 05:00`:'Время вышло · можно продолжить'}
+const SKILL_TIME_LIMIT=(briefAssessment?2:5)*60;
+function remainingText(){const limit=activeTimer==='reading'&&prepTopic?.task.packs?prepTopic.task.packs.length*3*60:briefAssessment&&activeTimer==='writing'&&assessmentParams.get('level')==='b1'?5*60:SKILL_TIME_LIMIT;const remaining=Math.max(0,limit-elapsed());return remaining?`${formatTime(remaining)} из ${formatTime(limit)}`:'Время вышло · можно продолжить'}
 function startTimer(skill){if(activeTimer===skill)return;pauseTimer();activeTimer=skill;timerStart=Date.now();timerTicker=setInterval(()=>{let e=document.getElementById('skillTimer');if(e)e.textContent=remainingText()},1000)}
 function timerHTML(){return activeTimer?`<div class="timer-line">⏱ Осталось: <strong id="skillTimer">${remainingText()}</strong></div>`:''}
 const REVIEW_CRITERIA={
@@ -52,10 +65,44 @@ const REVIEW_CRITERIA={
 function practiceResult(skill){const r=state.results[skill];return r?.selfScore!==undefined?`Самооценка: ${r.selfScore} / 25 · ${formatTime(r.seconds||0)}`:r?'Ответ сохранён · '+formatTime(r.seconds||0):skill==='writing'?'Задание и черновик из подготовки':'Описание картинки · запись ответа'}
 function reviewPanel(skill){const checked=state.selfReview[skill]||{};return `<section class="intro-box"><strong>Самопроверка · до 25 баллов</strong><p class="footnote">Отметь только то, что получилось. Каждый пункт — 5 баллов. Это твоя самооценка, не автоматическая оценка экзаменатора.</p><div class="self-review">${REVIEW_CRITERIA[skill].map((q,i)=>`<label><input type="checkbox" ${checked[i]?'checked':''} onchange="setReview('${skill}',${i},this.checked)"><span>${esc(q)}</span></label>`).join('')}</div><p class="footnote">Отмечено: <strong id="selfScore">${Object.values(checked).filter(Boolean).length*5} / 25</strong></p></section>`}
 function setReview(skill,i,checked){state.selfReview[skill] ||= {};state.selfReview[skill][i]=checked;save();const score=document.getElementById('selfScore');if(score)score.textContent=Object.values(state.selfReview[skill]).filter(Boolean).length*5+' / 25'}
-const AUDIO_DB='greekmaster-assessment-audio-v1',AUDIO_STORE='recordings',AUDIO_KEY='speaking-picture-'+(new URLSearchParams(location.search).get('level')==='b1'?'b1':'a2');
+const AUDIO_DB='greekmaster-assessment-audio-v1',AUDIO_STORE='recordings',AUDIO_KEY='speaking-picture-'+(assessmentParams.get('level')==='b1'?'b1':'a2')+(letterSpeaking?'-letter':'')+(briefAssessment?'-brief':'')+(checkTopic?'-topic'+checkTopic:'')+(prepTopic?'-prep-'+(prepTopic.storageId||prepTopic.id):'');
 function audioDB(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error('IndexedDB unavailable'));return}const request=indexedDB.open(AUDIO_DB,1);request.onupgradeneeded=()=>request.result.createObjectStore(AUDIO_STORE);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
 async function saveAudio(blob){const db=await audioDB();return new Promise((resolve,reject)=>{const tx=db.transaction(AUDIO_STORE,'readwrite');tx.objectStore(AUDIO_STORE).put(blob,AUDIO_KEY);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)};tx.onabort=()=>{db.close();reject(tx.error)}})}
-async function loadAudio(){try{const db=await audioDB();const blob=await new Promise((resolve,reject)=>{const tx=db.transaction(AUDIO_STORE,'readonly'),r=tx.objectStore(AUDIO_STORE).get(AUDIO_KEY);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();if(blob){if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(blob);const player=document.getElementById('recordPlayback');if(player){player.src=recordedUrl;player.hidden=false}return true}}catch{}return false}
+function syncRecordingControls(){
+ const active=recorder?.state==='recording',busy=recordingStarting||recordingFinalizing||recordingDeleting;
+ const start=document.getElementById('recordStart'),stop=document.getElementById('recordStop'),remove=document.getElementById('recordDelete');
+ if(start)start.disabled=!!(active||busy);
+ if(stop)stop.disabled=!active;
+ if(remove){remove.hidden=!recordedUrl;remove.disabled=!!(active||busy);}
+}
+async function deleteRecording(){
+ if(!recordedUrl||recordingStarting||recordingDeleting||recordingFinalizing||recorder?.state==='recording')return;
+ if(!confirm(speechText('Удалить запись, её расшифровку и разбор?','Delete this recording, its transcript and review?')))return;
+ recordingDeleting=true;recordingEpoch++;speechGeneration++;syncRecordingControls();
+ try{
+  const db=await audioDB();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction(AUDIO_STORE,'readwrite');tx.objectStore(AUDIO_STORE).delete(AUDIO_KEY);
+   tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>{db.close();reject(tx.error)};tx.onerror=()=>{db.close();reject(tx.error)};
+  });
+  const player=document.getElementById('recordPlayback');
+  if(player){player.pause();player.removeAttribute('src');player.load();player.hidden=true;}
+  URL.revokeObjectURL(recordedUrl);recordedUrl='';
+  delete state.drafts.transcript;delete state.speechFeedback;delete state.results.speaking;delete state.selfReview.speaking;save();
+  if(screen==='speaking'){render();speechStatus('');document.getElementById('recordStatus').textContent=speechText('Запись удалена. Можно записать новый ответ.','Recording deleted. You can record a new answer.');}
+ }catch{const status=document.getElementById('recordStatus');if(status)status.textContent=speechText('Не удалось удалить запись. Попробуй ещё раз.','Could not delete the recording. Try again.');}
+ finally{recordingDeleting=false;syncRecordingControls();}
+}
+async function loadAudio(){
+ const epoch=recordingEpoch;
+ try{
+  const db=await audioDB();const blob=await new Promise((resolve,reject)=>{const tx=db.transaction(AUDIO_STORE,'readonly'),r=tx.objectStore(AUDIO_STORE).get(AUDIO_KEY);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});db.close();
+  if(!blob||epoch!==recordingEpoch||recordingDeleting||recordingStarting)return false;
+  if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(blob);
+  const player=document.getElementById('recordPlayback');if(player){player.src=recordedUrl;player.hidden=false;}syncRecordingControls();
+  if(localSpeech&&screen==='speaking'){if(!state.drafts.transcript?.trim())transcribeRecording(blob);else if(state.speechFeedback?.version!==2)reviewSpeech();else renderSpeechFeedback();}else renderSpeechFeedback();return true;
+ }catch{return false;}
+}
 function stopMicrophone(){if(recorder&&recorder.state!=='inactive'){recordingFinalizing=true;recorder.stop()};if(recognizer){try{recognizer.stop()}catch{}recognizer=null}if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}}
 function go(s){if(screen==='speaking'&&s!=='speaking')stopMicrophone();if(['reading','listening','writing','speaking'].includes(s))startTimer(s);else pauseTimer();screen=s;part=0;render();if(s==='speaking'&&!recordedUrl)loadAudio();window.scrollTo({top:0,behavior:'smooth'})}
 function resultText(skill){const r=state.results[skill];if(!r||!Number.isFinite(r.correct)||!Number.isFinite(r.total)||r.total<=0)return '<span class="skill-no-result">Результата пока нет</span>';const percent=Math.min(100,Math.max(0,Math.round(r.correct/r.total*100)));return `<div class="skill-achievement"><div class="skill-achievement-header"><strong>${percent}%</strong><span>${r.correct} / ${r.total} правильных ответов</span></div><div class="skill-result-track" role="progressbar" aria-label="Результат проверки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div><small>Последняя проверка: ${esc(new Date(r.date).toLocaleDateString('ru-RU'))}</small></div>`}
@@ -84,39 +131,125 @@ async function claimCompletion(skill){
  }catch{state.results[skill].award='failed';save()}
  finally{awardBusy=false;if(screen==='result'&&resultSkill===skill)render()}
 }
-function finishSkill(skill){const list=skill==='reading'?packs:listeningPacks,answers=skill==='reading'?state.answers:state.listeningAnswers,total=skill==='reading'?readingTotal:listeningTotal;let missing=[];list.forEach((p,i)=>p.questions.forEach(q=>{if(answers[q.id]===undefined)missing.push(i)}));if(missing.length){part=missing[0];render();document.getElementById('readingStatus').textContent=`Ответь на все вопросы. Осталось: ${missing.length}.`;document.getElementById('readingStatus').scrollIntoView({block:'center'});return}let correct=list.reduce((n,p)=>n+p.questions.filter(q=>q.options[answers[q.id]]===q.answer).length,0);pauseTimer();state.results[skill]={correct,total,date:new Date().toISOString(),seconds:state.timers[skill]||0,award:'pending'};save();resultSkill=skill;screen='result';render();window.scrollTo({top:0,behavior:'smooth'});claimCompletion(skill)}
+function finishSkill(skill){const list=skill==='reading'?packs:listeningPacks,answers=skill==='reading'?state.answers:state.listeningAnswers,total=skill==='reading'?readingTotal:listeningTotal;let missing=[];list.forEach((p,i)=>p.questions.forEach(q=>{if(answers[q.id]===undefined)missing.push(i)}));if(missing.length){part=missing[0];render();document.getElementById('readingStatus').textContent=`Ответь на все вопросы. Осталось: ${missing.length}.`;document.getElementById('readingStatus').scrollIntoView({block:'center'});return}let correct=list.reduce((n,p)=>n+p.questions.filter(q=>q.options[answers[q.id]]===q.answer).length,0);pauseTimer();state.results[skill]={correct,total,date:new Date().toISOString(),seconds:state.timers[skill]||0,award:'pending'};save();window.courseHabit?.record('exam:assessment:'+skill);resultSkill=skill;screen='result';render();window.scrollTo({top:0,behavior:'smooth'});claimCompletion(skill)}
 function result(){const r=state.results[resultSkill];if(!r){screen='home';return home()}let pct=Math.round(r.correct/r.total*100),label=resultSkill==='reading'?'ЧТЕНИЕ':'АУДИРОВАНИЕ';const reward=r.award==='new'?'<strong>+1 балл за первое прохождение</strong>':r.award==='already'?'<strong>Балл за прохождение уже получен</strong>':r.award==='failed'?`<strong>Не удалось начислить балл</strong><br><button class="secondary" onclick="claimCompletion('${resultSkill}')">Повторить начисление</button>`:'<strong>Начисляем балл…</strong>';return `<span class="quest-tag">РЕЗУЛЬТАТ · ${label}</span><div class="result-visual"><div class="trophy-icon" role="img" aria-label="Кубок за прохождение"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 20h48v15c0 17-9 26-20 28v11h14v8H32v-8h14V63C35 61 26 52 26 35z" fill="#e4a532"/><path d="M26 26H14v8c0 12 7 20 19 21M74 26h12v8c0 12-7 20-19 21" fill="none" stroke="#cc8e20" stroke-width="7"/><path d="m50 29 4 8 9 1-6 6 2 9-9-4-9 4 2-9-6-6 9-1z" fill="#fff2c3"/></svg></div><div class="result-ring" role="img" aria-label="Результат ${pct} процентов" style="--percent:${pct}%"><div><strong>${pct}%</strong><small>${r.correct} / ${r.total}</small></div></div></div><h2>Раздел завершён!</h2><p class="check-lead">${r.correct/r.total>=.6?'По этой проверке ты достиг(ла) ориентира 60% по навыку.':'Продолжай тренироваться в своём темпе.'}</p><div class="completion-reward">${reward}<p>Баллы добавляются в общий прогресс Олимпа. При повторном прохождении балл повторно не начисляется.</p></div><div class="intro-box"><strong>Последняя проверка: ${new Date(r.date).toLocaleDateString('ru-RU')} · ${formatTime(r.seconds||0)}</strong><p>Учебный результат по этому навыку, не официальный результат экзамена.</p></div><div class="actions"><button class="primary" onclick="go('home')">К навыкам</button><a class="secondary" href="index.html">На главную</a><button class="secondary" onclick="retrySkill('${resultSkill}')">Пройти заново</button></div>`}
 
 function retrySkill(skill){if(skill==='reading')state.answers={};else state.listeningAnswers={};state.timers[skill]=0;save();go(skill)}
 function writeDraft(value){state.drafts.writing=value;save();const counter=document.getElementById('wordCount');if(counter)counter.textContent=value.trim()?value.trim().split(/\s+/).length:0}
 function writing(){const w=A2_CONTENT.writing[0],draft=state.drafts.writing||'';return `<span class="quest-tag">ПИСЬМО · ЗАДАНИЕ ИЗ ПОДГОТОВКИ</span>${timerHTML()}<h2>${esc(w.title[assessmentLang]||w.title.ru)}</h2><p class="check-lead">Напиши 80–100 слов по заданию. Черновик сохранится на этом устройстве.</p><div class="reading-text" lang="el">${esc(w.prompt)}<ul>${w.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><label for="writingDraft"><strong>Твой текст</strong></label><textarea id="writingDraft" rows="9" placeholder="Напиши ответ по-гречески…" oninput="writeDraft(this.value)">${esc(draft)}</textarea><p class="footnote">Слов: <span id="wordCount">${draft.trim()?draft.trim().split(/\s+/).length:0}</span> · Автоматическая оценка пока недоступна.</p>${reviewPanel('writing')}<div class="actions"><button class="primary" onclick="finishPractice('writing')">Сохранить и вернуться</button><a class="secondary" href="exam.html">Перейти к подготовке</a></div>`}
-function speaking(){const item=A2_CONTENT.pictures.find(x=>x.id==='food'),supported=!!(window.SpeechRecognition||window.webkitSpeechRecognition);return `<span class="quest-tag">ГОВОРЕНИЕ · ОПИСАНИЕ КАРТИНКИ</span>${timerHTML()}<h2>${esc(item.title[assessmentLang]||item.title.ru)}</h2><p class="check-lead">Расскажи, кого ты видишь, где находятся люди и что они делают. Затем ответь на вопросы.</p><img class="assessment-picture" src="${esc(item.image)}" alt="Сцена в ресторане"><div class="reading-text" lang="el"><ol>${item.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div><div class="intro-box"><strong>Запиши свой ответ</strong><p class="footnote">Для записи потребуется разрешение на микрофон. После записи дождись сообщения о сохранении. Запись и расшифровка сохраняются в этом браузере на устройстве; текст можно исправить.</p><div class="actions"><button class="primary" id="recordStart" onclick="startRecording()">🎙 Начать запись</button><button class="secondary" id="recordStop" onclick="finishRecording()" disabled>Остановить</button></div><p id="recordStatus" role="status"></p><audio id="recordPlayback" controls ${recordedUrl?'':'hidden'} ${recordedUrl?`src="${recordedUrl}"`:''}></audio><label for="transcript"><strong>Расшифровка ответа</strong></label><textarea id="transcript" rows="6" oninput="saveTranscript(this.value)" placeholder="${supported?'Распознавание запустится вместе с записью; текст можно исправить.':'В этом браузере автоматическая расшифровка недоступна — введи ответ вручную.'}">${esc(state.drafts.transcript||'')}</textarea><p class="footnote">${supported?'Распознавание может выполняться службой браузера.':'Автоматическая расшифровка зависит от браузера.'} Автоматическая оценка речи пока недоступна.</p></div><details class="intro-box"><summary>Посмотреть и послушать пример ответа</summary><p lang="el">${esc(item.model)}</p><audio controls preload="none" src="assets/exam-neural/models-pictures-food.mp3">Браузер не поддерживает аудио.</audio></details>${reviewPanel('speaking')}<div class="actions"><button class="primary" onclick="finishPractice('speaking')">Сохранить текст и вернуться</button><a class="secondary" href="exam.html">Перейти к подготовке</a></div>`}
-function finishPractice(skill){if(skill==='speaking'&&(recorder?.state==='recording'||recordingFinalizing)){document.getElementById('recordStatus').textContent='Сначала останови запись, затем сохрани ответ.';return}pauseTimer();if(skill==='writing'&&state.drafts.writing?.trim()||skill==='speaking'&&(state.drafts.transcript?.trim()||recordedUrl)){state.results[skill]={date:new Date().toISOString(),seconds:state.timers[skill]||0,...(state.selfReview[skill]?{selfScore:Object.values(state.selfReview[skill]).filter(Boolean).length*5}:{})};save()}go('home')}
-function saveTranscript(text){state.drafts.transcript=text;save()}
+function prepPicture(task){
+ if(!task?.image)return '';
+ return `<figure class="prep-picture"><div class="prep-picture-frame"><img src="${esc(task.image)}" alt="${esc(task.imageAlt||'Фотография для задания')}">${task.pictureLabels?.length===4?`<div class="prep-picture-labels" aria-hidden="true">${task.pictureLabels.map(label=>`<span><b>${esc(label)}</b></span>`).join('')}</div>`:''}</div></figure>`;
+}
+function speaking(){const pictureId=prepTopic?null:({2:'food',4:'shopping',5:'picnic'})[checkTopic];const item=A2_CONTENT.pictures.find(x=>x.id===(pictureId||'food')),supported=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+ const letter=assessmentParams.get('level')==='b1'
+  ? {title:'Письмо о пропавшем кошельке',prompts:['Τι είχες μέσα στο πορτοφόλι;','Πού ήσουν και με ποιον όταν το έχασες;','Τι έκανες μετά; Ποιος το βρήκε;','Πώς ένιωσες;']}
+  : {title:'Письмо о несчастном случае',prompts:['Πώς έγινε το ατύχημα;','Τι έκανες μετά;','Πώς είσαι τώρα;']};
+ const title=prepTopic?prepTopic.title:briefAssessment?'Короткий устный ответ':letterSpeaking?letter.title:item.title[assessmentLang]||item.title.ru;
+ const prompt=prepTopic?.task.image?'Рассмотри фотографии. Ответь по-гречески на вопросы, запиши свой ответ.':prepTopic?.task.outline?'Подготовь свой ответ на 1–2 минуты. Используй опорные выражения.':briefAssessment?'Ответь голосом за 30–60 секунд. Текст ответа можно отредактировать.':letterSpeaking?'Расскажи содержание письма по-гречески. После записи можешь исправить текст.':'Расскажи, кого ты видишь, где находятся люди и что они делают. Затем ответь на вопросы.';
+ const briefQuestions=pictureId?item.questions:checkTopic===3?['Θέλεις να οργανώσεις μια εκδρομή με έναν φίλο. Πού και πότε θα πάτε;']:['Τι κάνεις συνήθως στον ελεύθερο χρόνο σου;'];
+ const questions=prepTopic?prepTopic.task.questions:briefAssessment?briefQuestions:letterSpeaking?letter.prompts:item.questions;
+ return `<span class="quest-tag">${letterSpeaking?'ГОВОРЕНИЕ · ОТВЕТ ПО ТЕМЕ ПИСЬМА':briefAssessment&&!pictureId?'ГОВОРЕНИЕ':'ГОВОРЕНИЕ · ОПИСАНИЕ ФОТОГРАФИИ'}</span>${timerHTML()}<h2>${esc(title)}</h2><p class="check-lead">${prompt}</p>${prepTopic?.task.image?prepPicture(prepTopic.task):letterSpeaking||(briefAssessment&&!pictureId)?'':`<img class="assessment-picture" src="${esc(briefAssessment?'assets/exam-photos/'+pictureId+'.jpg':item.image)}" alt="${esc(item.title[assessmentLang]||item.title.ru)}">`}<div class="reading-text" lang="el"><ol>${(briefAssessment&&pictureId?['Περιέγραψε την εικόνα. Τι κάνουν οι άνθρωποι;',...questions]:questions).map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>${prepTopic?.task.outline?`<details class="intro-box"><summary>Опоры для ответа</summary>${prepTopic.task.outline.map(o=>`<p><strong lang="el">${esc(o.greek)}</strong><br><span class="footnote">${esc(o.russian)}</span></p>`).join('')}</details>`:''}<div class="intro-box"><strong>Запиши свой ответ</strong><p class="footnote">Для записи потребуется разрешение на микрофон. После записи дождись сообщения о сохранении. Запись и расшифровка сохраняются в этом браузере на устройстве; текст можно исправить.</p><div class="actions"><button class="primary" id="recordStart" onclick="startRecording()">🎙 Начать запись</button><button class="secondary" id="recordStop" onclick="finishRecording()" disabled>Остановить</button></div><p id="recordStatus" role="status"></p><audio id="recordPlayback" controls ${recordedUrl?'':'hidden'} ${recordedUrl?`src="${recordedUrl}"`:''}></audio><button type="button" class="secondary" id="recordDelete" onclick="deleteRecording()" ${recordedUrl?'':'hidden'}>${speechText('Удалить запись','Delete recording')}</button><label for="transcript"><strong>Расшифровка ответа</strong></label><textarea id="transcript" rows="6" oninput="saveTranscript(this.value)" placeholder="${localSpeech?'Расшифровка появится после записи.':supported?'Распознавание запустится вместе с записью; текст можно исправить.':'В этом браузере автоматическая расшифровка недоступна — введи ответ вручную.'}">${esc(state.drafts.transcript||'')}</textarea>${localSpeech?speechPanel():`<p class="footnote">${supported?'Распознавание может выполняться службой браузера.':'Автоматическая расшифровка зависит от браузера.'}</p>`}</div>${letterSpeaking||briefAssessment?'':`<details class="intro-box"><summary>Посмотреть и послушать пример ответа</summary><p lang="el">${esc(item.model)}</p><audio controls preload="none" src="assets/exam-neural/models-pictures-food.mp3">Браузер не поддерживает аудио.</audio></details>${reviewPanel('speaking')}`}<div class="actions"><button class="primary" onclick="finishPractice('speaking')">Сохранить текст и вернуться</button><a class="secondary" href="exam.html">Перейти к подготовке</a></div>`}
+function finishPractice(skill){
+ if(skill==='speaking'&&(recordingStarting||recordingDeleting||recordingFinalizing||recorder?.state==='recording')){document.getElementById('recordStatus').textContent='Сначала останови запись, затем сохрани ответ.';return;}
+ pauseTimer();
+ const hasAnswer=skill==='writing'&&state.drafts.writing?.trim()||skill==='speaking'&&(state.drafts.transcript?.trim()||recordedUrl);
+ if(hasAnswer){
+  state.results[skill]={date:new Date().toISOString(),seconds:state.timers[skill]||0,...(state.selfReview[skill]?{selfScore:Object.values(state.selfReview[skill]).filter(Boolean).length*5}:{})};save();
+  window.courseHabit?.record('exam:assessment:'+skill);
+  if(briefAssessment){resultSkill=skill;screen='result';render();window.scrollTo(0,0);return;}
+ }
+ go('home');
+}
+function saveTranscript(text){
+ if(state.drafts.transcript!==text){state.speechFeedback=null;speechGeneration++;}
+ state.drafts.transcript=text;save();renderSpeechFeedback();
+}
+function speechText(ru,en){return assessmentLang==='en'?en:ru;}
+function speechStatus(text){const node=document.getElementById('speechStatus');if(node)node.textContent=text;}
+function speechPanel(){return `<div class="speech-review-actions"><button class="secondary" type="button" id="transcribeAgain" onclick="transcribeRecording()" ${localSpeech?'':'hidden'}>${speechText('Расшифровать запись','Transcribe recording')}</button><button class="secondary" type="button" id="reviewSpeech" onclick="reviewSpeech()" ${localSpeech?'':'hidden'}>${speechText('Разобрать ответ','Review answer')}</button></div><p id="speechStatus" class="footnote" role="status"></p><section id="speechFeedback" aria-live="polite">${speechFeedbackHTML()}</section>`;}
+function speechFeedbackHTML(){
+ const review=state.speechFeedback;
+ if(!review||review.version!==2||review.text!==state.drafts.transcript)return '';
+ const {data}=review;
+ const corrections=(data.corrections||[]).filter(item=>item&&typeof item.original==='string'&&typeof item.corrected==='string').slice(0,3);
+ const expressions=(data.expressions||[]).filter(item=>item&&typeof item.greek==='string').slice(0,3);
+ return `<h3>${speechText('Разбор ответа','Answer review')}</h3>
+ <section class="speech-review-card"><h4>${speechText('Что стоит проверить','What to check')}</h4>${corrections.length?corrections.map(item=>`<div class="speech-review-row"><s lang="el">${esc(item.original)}</s><strong lang="el">${esc(item.corrected)}</strong><small>${esc(String(item.reason||''))}</small></div>`).join(''):`<p>${speechText('Проверь расшифровку и попробуй новые фразы.','Check the transcript and try the new phrases.')}</p>`}</section>
+ <section class="speech-review-card"><h4>${speechText('Как обогатить речь','Enrich your answer')}</h4>${expressions.map(item=>`<div class="speech-review-row"><strong lang="el">${esc(item.greek)}</strong><small>${esc(String(item.meaning||''))}</small><p lang="el">${esc(String(item.example||''))}</p></div>`).join('')}</section>
+ ${typeof data.advice==='string'?`<p class="speech-review-advice">${esc(data.advice)}</p>`:''}`;
+}
+function renderSpeechFeedback(){const node=document.getElementById('speechFeedback');if(node)node.innerHTML=speechFeedbackHTML();}
+async function speechRequest(action,body,type){
+ const response=await fetch('/api/local-speech/'+action,{method:'POST',headers:{'Content-Type':type},body});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Processing failed');return data;
+}
+async function transcribeRecording(blob){
+ if(!localSpeech||screen!=='speaking'||recordingDeleting)return;
+ if(!blob&&!recordedUrl){speechStatus(speechText('Сначала запиши ответ.','Record an answer first.'));return;}
+ const generation=++speechGeneration;
+ const button=document.getElementById('transcribeAgain');if(button)button.disabled=true;
+ speechStatus(speechText('Расшифровываю запись…','Transcribing recording…'));
+ try{
+  if(!blob)blob=await fetch(recordedUrl).then(r=>r.blob());
+  if(generation!==speechGeneration)return;
+  const data=await speechRequest('transcribe',blob,blob.type||'application/octet-stream');
+  if(generation!==speechGeneration)return;
+  if(!data.text?.trim()){speechStatus(speechText('Речь не распознана. Попробуй ещё раз или введи текст.','No speech recognized. Try again or enter your answer.'));return;}
+  saveTranscript(data.text.trim());const field=document.getElementById('transcript');if(field)field.value=state.drafts.transcript;
+  await reviewSpeech();
+ }catch(error){if(generation===speechGeneration)speechStatus(error.message);}
+ finally{if(button)button.disabled=false;}
+}
+async function reviewSpeech(){
+ if(recordingDeleting)return;
+ const text=state.drafts.transcript?.trim();
+ if(!text){speechStatus(speechText('Сначала нужна расшифровка ответа.','Transcribe your answer first.'));return;}
+ if(!localSpeech)return;
+ const generation=++speechGeneration,button=document.getElementById('reviewSpeech');if(button)button.disabled=true;
+ speechStatus(speechText('Проверяю фразы и подбираю выражения…','Reviewing your phrases and finding expressions…'));
+ try{
+  const data=await speechRequest('feedback',JSON.stringify({text,level:assessmentParams.get('level'),language:assessmentLang,topic:checkTopic||1}),'application/json');
+  if(generation!==speechGeneration)return;
+  if(prepTopic?.task.expressions){
+    const english={work:['I have customer service experience','I would like to develop my skills'],volunteering:['I would like to offer help','I can dedicate time'],leisure:['I am especially interested in','I would like to try']};
+    data.expressions=prepTopic.task.expressions.map((item,index)=>({...item,meaning:assessmentLang==='en'?item.english||english[prepTopic.id]?.[index]||item.meaning:item.meaning}));
+  }
+  state.speechFeedback={version:2,text:state.drafts.transcript,data};save();renderSpeechFeedback();speechStatus(speechText('Разбор готов. Проверь распознанный текст.','Review ready. Check the recognized text.'));
+ }catch(error){if(generation===speechGeneration)speechStatus(error.message);}
+ finally{if(button)button.disabled=false;}
+}
 async function startRecording(){
+ if(recordingStarting||recordingDeleting||recordingFinalizing||recorder?.state==='recording')return;
  const status=document.getElementById('recordStatus');
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='Запись недоступна в этом браузере. Ответ можно ввести вручную.';return}
+ recordingStarting=true;syncRecordingControls();
  try{
   micStream=await navigator.mediaDevices.getUserMedia({audio:true});
   if(screen!=='speaking'){micStream.getTracks().forEach(t=>t.stop());micStream=null;return}
+  const epoch=++recordingEpoch;
   const localChunks=[],localRecorder=new MediaRecorder(micStream);recorder=localRecorder;
   localRecorder.ondataavailable=e=>{if(e.data.size)localChunks.push(e.data)};
   localRecorder.onstop=async()=>{
-   if(!localChunks.length){recordingFinalizing=false;return}
+   if(!localChunks.length){recordingFinalizing=false;syncRecordingControls();return}
    const blob=new Blob(localChunks,{type:localRecorder.mimeType||'audio/webm'});
-   if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(blob);recordingFinalizing=false;
+   if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(blob);
    const player=document.getElementById('recordPlayback');if(player){player.src=recordedUrl;player.hidden=false}
    try{await saveAudio(blob);const node=document.getElementById('recordStatus');if(node)node.textContent='Запись сохранена в этом браузере.'}
    catch{const node=document.getElementById('recordStatus');if(node)node.textContent='Запись доступна до закрытия страницы: сохранить её в браузере не удалось.'}
+   recordingFinalizing=false;syncRecordingControls();
+   if(localSpeech&&screen==='speaking')transcribeRecording(blob);
   };
-  localRecorder.start();document.getElementById('recordStart').disabled=true;document.getElementById('recordStop').disabled=false;status.textContent='Идёт запись. Говори по-гречески.';
+  speechGeneration++;state.speechFeedback=null;state.drafts.transcript='';save();const field=document.getElementById('transcript');if(field)field.value='';renderSpeechFeedback();
+  localRecorder.start();syncRecordingControls();status.textContent='Идёт запись. Говори по-гречески.';
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){try{recognizer=new SR();recognizer.lang='el-GR';recognizer.continuous=true;recognizer.interimResults=false;recognizer.onresult=e=>{let text=state.drafts.transcript||'';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)text+=(text?' ':'')+e.results[i][0].transcript;saveTranscript(text);let box=document.getElementById('transcript');if(box)box.value=text};recognizer.onerror=()=>{let node=document.getElementById('recordStatus');if(node)node.textContent='Запись продолжается; автоматическая расшифровка недоступна. Можно ввести текст вручную.'};recognizer.start()}catch{status.textContent='Идёт запись. Автоматическая расшифровка недоступна — введи текст вручную.'}}
+  if(SR&&!localSpeech){try{recognizer=new SR();recognizer.lang='el-GR';recognizer.continuous=true;recognizer.interimResults=false;recognizer.onresult=e=>{if(epoch!==recordingEpoch)return;let text=state.drafts.transcript||'';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)text+=(text?' ':'')+e.results[i][0].transcript;saveTranscript(text);let box=document.getElementById('transcript');if(box)box.value=text};recognizer.onerror=()=>{let node=document.getElementById('recordStatus');if(node)node.textContent='Запись продолжается; автоматическая расшифровка недоступна. Можно ввести текст вручную.'};recognizer.start()}catch{status.textContent='Идёт запись. Автоматическая расшифровка недоступна — введи текст вручную.'}}
  }catch{status.textContent='Не удалось открыть микрофон. Проверь разрешение и попробуй снова.'}
+ finally{recordingStarting=false;syncRecordingControls();}
 }
 
-function finishRecording(){stopMicrophone();const start=document.getElementById('recordStart'),stop=document.getElementById('recordStop'),status=document.getElementById('recordStatus');if(start)start.disabled=false;if(stop)stop.disabled=true;if(status)status.textContent='Запись завершена. Её можно прослушать и проверить расшифровку.'}
-function render(){view.innerHTML=screen==='home'?home():screen==='reading'?reading():screen==='listening'?listening():screen==='result'?result():screen==='writing'?writing():speaking();translateAssessmentNode(view)}
+function finishRecording(){stopMicrophone();syncRecordingControls();const status=document.getElementById('recordStatus');if(status)status.textContent='Запись завершена. Её можно прослушать и проверить расшифровку.'}
+function render(){view.innerHTML=screen==='home'?home():screen==='reading'?reading():screen==='listening'?listening():screen==='result'?result():screen==='writing'?writing():speaking();translateAssessmentNode(view);if(screen==='speaking')syncRecordingControls();}
 window.addEventListener('pagehide',()=>{pauseTimer();stopMicrophone()});
 new MutationObserver(()=>translateAssessmentNode(view)).observe(view,{childList:true,subtree:true,characterData:true});
 updateAssessmentLanguage();render();
