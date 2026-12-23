@@ -1054,3 +1054,5 @@ body:has(.assessment-catalogue-head) .assessment-topic-link:hover,body:has(.asse
 .theme-step-details summary .theme-step-copy small{font-weight:400}
 body:has(.assessment-catalogue-head) .top-note{display:none}
 body:has(.assessment-catalogue-head) .top .brand{white-space:nowrap}
+
+.exam-hub-grid .readiness-instruction{font-size:.77rem;line-height:1.3;color:var(--muted);margin:0 0 8px}.readiness-chevron{font-size:.9em;color:var(--muted);font-weight:550;margin-left:2px}

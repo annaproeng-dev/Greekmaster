@@ -85,7 +85,7 @@ window.ExamStart = (() => {
     return (params.get('examLevel') || params.get('level') || saved.level || mainLevel) === 'b1' ? 'b1' : 'a2';
   }
   function preparation(lvl = level()) { return `exam.html?module=past&examLevel=${lvl}`; }
-  function lesson(lvl, skill = 'reading', year = 2015) { return preparation(lvl) + `&prep=vocabulary&skill=${skill}&shortLesson=1&year=${year}`; }
+  function lesson(lvl, skill = 'reading') { return preparation(lvl) + `&lessonSkill=${skill}`; }
   function entry(lvl = level()) { return `exam.html?examLevel=${lvl}&onboarding=1`; }
   function showDate() {
     const host = document.querySelector('main');
@@ -331,9 +331,7 @@ window.ExamStart = (() => {
       index + 1, { max: questions.length, label: `Проверка · ${draft.level.toUpperCase()}`, focus, marks });
   }
   function examDestination(plan, skill = plan.startSkill || plan.focus?.[0] || (plan.path === 'group' ? 'speaking' : 'reading')) {
-    if (skill === 'speaking') return lesson(plan.level, 'writing') + '&focus=speaking';
-    if (skill === 'listening') return `assessment.html?level=${plan.level}&skill=listening`;
-    return lesson(plan.level, skill === 'writing' ? 'writing' : 'reading');
+    return lesson(plan.level, ['reading','listening','writing','speaking'].includes(skill)?skill:'reading');
   }
   function destination() {
     if (draft.goal === 'self') return 'home.html#/lessons';
@@ -545,10 +543,8 @@ window.ExamStart = (() => {
       if (value) handle(value);
     });
     const params = new URLSearchParams(location.search);
-    const saved = read(startKey);
     if (params.get('quickCheck') === '1') start(true);
-    else if (params.get('onboarding') === '1' || Object.hasOwn(paths, params.get('path')) || legacyPaths.has(params.get('path'))
-      || (!saved.path && !saved.dismissed && !params.get('module'))) start(false);
+    else if (params.get('onboarding') === '1' || Object.hasOwn(paths, params.get('path')) || legacyPaths.has(params.get('path'))) start(false);
   }
   document.addEventListener('DOMContentLoaded', init);
   return { showDate, dateLabel, preparation, lesson, entry, suggestion, planCard };

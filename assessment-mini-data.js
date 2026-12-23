@@ -4959,7 +4959,7 @@ window.B1_EXAM_PREP = [
 window.B1PrepAccess = {
   status: typeof location==='undefined'||['127.0.0.1','localhost',''].includes(location.hostname) ? true : null,
   request: null,
-  demo(id) { return /^b1-20(?:15|16)-(reading|writing)$/.test(id); },
+  demo(id) { return ['environment','transport','moving'].includes(id) || /^b1-20(?:15|16)-(reading|writing)$/.test(id) || (window.A2_EXAM_PREP||[]).some(t=>t.id===id); },
   check() {
     if (this.status !== null) return Promise.resolve(this.status);
     if (!this.request) this.request = fetch('/api/auth', {credentials:'same-origin',cache:'no-store'})
@@ -11105,5 +11105,770 @@ window.B1_PREP_THEMES = [
     "originals": [],
     "hiddenFromCatalogue": true,
     "sourceLesson": 8
+  }
+];
+
+/* Independent A2 preparation demos. */
+window.A2_EXAM_PREP = [
+  {
+    "id": "a2-demo-work",
+    "level": "a2",
+    "title": "Объявление о работе в гостинице",
+    "skill": "reading",
+    "words": [
+      {
+        "id": "ellinika-a-17-1",
+        "greek": "η εμπειρία",
+        "russian": "опыт",
+        "english": "experience",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-3",
+        "greek": "το βιογραφικό σημείωμα",
+        "russian": "резюме",
+        "english": "CV",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-4",
+        "greek": "ο μισθός",
+        "russian": "зарплата",
+        "english": "salary",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-5",
+        "greek": "η εταιρεία",
+        "russian": "компания",
+        "english": "company",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-6",
+        "greek": "η θέση",
+        "russian": "должность, место",
+        "english": "position, place",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-7",
+        "greek": "ο υπάλληλος",
+        "russian": "служащий, сотрудник",
+        "english": "employee",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-8",
+        "greek": "το ξενοδοχείο",
+        "russian": "гостиница",
+        "english": "hotel",
+        "kind": "word",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-14",
+        "greek": "δουλεύω",
+        "russian": "работать",
+        "english": "work",
+        "kind": "verb",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "verbId": "δουλευω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-16",
+        "greek": "στέλνω",
+        "russian": "отправлять",
+        "english": "send",
+        "kind": "verb",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "verbId": "στελνω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-19",
+        "greek": "Έχετε εμπειρία;",
+        "russian": "У вас есть опыт?",
+        "english": "Do you have experience?",
+        "kind": "phrase",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      },
+      {
+        "id": "ellinika-a-17-20",
+        "greek": "Στείλτε μας το βιογραφικό σας.",
+        "russian": "Пришлите нам своё резюме.",
+        "english": "Send us your CV.",
+        "kind": "phrase",
+        "sourcePages": [
+          232,
+          233
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 17
+      }
+    ],
+    "sourceLesson": 17,
+    "rule": "Обращай внимание на слова о месте работы, времени и условиях.",
+    "grammar": [
+      {
+        "id": "a2-demo-work-g1",
+        "stem": "Στο ξενοδοχείο ο Νίκος ___ κάθε πρωί.",
+        "options": [
+          "δουλεύει",
+          "δουλεύω",
+          "δουλεύουμε"
+        ],
+        "answer": "δουλεύει",
+        "explanation": "Ο Νίκος — третье лицо единственного числа."
+      },
+      {
+        "id": "a2-demo-work-g2",
+        "stem": "Στείλτε μας το ___.",
+        "options": [
+          "βιογραφικό σημείωμα",
+          "μισθό",
+          "ξενοδοχείο"
+        ],
+        "answer": "βιογραφικό σημείωμα",
+        "explanation": "Для подачи на работу отправляют резюме."
+      }
+    ],
+    "lexicalPractice": [
+      {
+        "id": "vocabulary",
+        "title": "Слова объявления",
+        "questions": [
+          {
+            "id": "a2-demo-work-v1",
+            "stem": "Πού δουλεύουν οι υπάλληλοι;",
+            "options": [
+              "Στο ξενοδοχείο.",
+              "Στο βιογραφικό.",
+              "Στον μισθό."
+            ],
+            "answer": "Στο ξενοδοχείο.",
+            "explanation": "Ξενοδοχείο — гостиница."
+          }
+        ]
+      }
+    ],
+    "task": {
+      "id": "a2-demo-work-task",
+      "kind": "choice",
+      "title": "Μια νέα θέση στο ξενοδοχείο",
+      "instruction": "Διαβάστε την αγγελία και επιλέξτε τη σωστή απάντηση.",
+      "text": "Το ξενοδοχείο «Ήλιος» ζητά υπάλληλο για τη ρεσεψιόν. Η εργασία είναι από Δευτέρα μέχρι Παρασκευή, από τις οκτώ το πρωί μέχρι τις τέσσερις το απόγευμα. Χρειάζεται να μιλάτε ελληνικά και αγγλικά. Η εμπειρία σε ξενοδοχείο είναι χρήσιμη, αλλά δεν είναι απαραίτητη. Στείλτε το βιογραφικό σας μέχρι την Παρασκευή στο info@example.com. Για τον μισθό θα μιλήσουμε στη συνέντευξη.",
+      "questions": [
+        {
+          "id": "a2-demo-work-r1",
+          "stem": "Πού είναι η θέση εργασίας;",
+          "options": [
+            "Σε ξενοδοχείο.",
+            "Σε σχολείο.",
+            "Σε εστιατόριο."
+          ],
+          "answer": "Σε ξενοδοχείο.",
+          "explanation": "Η αγγελία αφορά τη ρεσεψιόν του ξενοδοχείου."
+        },
+        {
+          "id": "a2-demo-work-r2",
+          "stem": "Πότε δουλεύει ο υπάλληλος;",
+          "options": [
+            "Μόνο το Σαββατοκύριακο.",
+            "Από Δευτέρα μέχρι Παρασκευή.",
+            "Κάθε βράδυ."
+          ],
+          "answer": "Από Δευτέρα μέχρι Παρασκευή.",
+          "explanation": "Η εργασία είναι πέντε ημέρες την εβδομάδα."
+        },
+        {
+          "id": "a2-demo-work-r3",
+          "stem": "Τι πρέπει να στείλει ο ενδιαφερόμενος;",
+          "options": [
+            "Το βιογραφικό του.",
+            "Ένα εισιτήριο.",
+            "Μια φωτογραφία."
+          ],
+          "answer": "Το βιογραφικό του.",
+          "explanation": "Στο κείμενο ζητούν το βιογραφικό."
+        },
+        {
+          "id": "a2-demo-work-r4",
+          "stem": "Πότε θα μάθει τον μισθό;",
+          "options": [
+            "Στη συνέντευξη.",
+            "Σήμερα το πρωί.",
+            "Στο διαδίκτυο."
+          ],
+          "answer": "Στη συνέντευξη.",
+          "explanation": "Ο μισθός συζητείται στη συνέντευξη."
+        }
+      ]
+    }
+  },
+  {
+    "id": "a2-demo-travel",
+    "level": "a2",
+    "title": "Поездка на автобусе",
+    "skill": "reading",
+    "words": [
+      {
+        "id": "ellinika-a-6-1",
+        "greek": "το λεωφορείο",
+        "russian": "автобус",
+        "english": "bus",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-3",
+        "greek": "το μετρό",
+        "russian": "метро",
+        "english": "metro",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-5",
+        "greek": "το εισιτήριο",
+        "russian": "билет",
+        "english": "ticket",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-6",
+        "greek": "η στάση",
+        "russian": "остановка",
+        "english": "stop",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-7",
+        "greek": "το κέντρο",
+        "russian": "центр",
+        "english": "centre",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-10",
+        "greek": "το λεπτό",
+        "russian": "минута; евроцент",
+        "english": "minute; euro cent",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-12",
+        "greek": "επόμενος",
+        "russian": "следующий",
+        "english": "next",
+        "kind": "word",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-13",
+        "greek": "πηγαίνω",
+        "russian": "идти, ехать",
+        "english": "go",
+        "kind": "verb",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "verbId": "πηγαινω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-14",
+        "greek": "περνάω",
+        "russian": "проходить, проезжать",
+        "english": "pass",
+        "kind": "verb",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "verbId": "περναω-περνω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-15",
+        "greek": "σταματάω",
+        "russian": "останавливаться",
+        "english": "stop",
+        "kind": "verb",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "verbId": "σταματαω-σταματω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-16",
+        "greek": "αργώ",
+        "russian": "опаздывать, задерживаться",
+        "english": "be late",
+        "kind": "verb",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "verbId": "αργω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-20",
+        "greek": "Πόσο κάνει;",
+        "russian": "Сколько стоит?",
+        "english": "How much is it?",
+        "kind": "phrase",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      },
+      {
+        "id": "ellinika-a-6-22",
+        "greek": "Κάθε πότε περνάει;",
+        "russian": "Как часто он ходит?",
+        "english": "How often does it run?",
+        "kind": "phrase",
+        "sourcePages": [
+          66,
+          67
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 6
+      }
+    ],
+    "sourceLesson": 6,
+    "rule": "В объявлениях о транспорте ищи время, маршрут и цену билета.",
+    "grammar": [
+      {
+        "id": "a2-demo-travel-g1",
+        "stem": "Το λεωφορείο ___ από το κέντρο.",
+        "options": [
+          "περνάει",
+          "περνάω",
+          "περνάμε"
+        ],
+        "answer": "περνάει",
+        "explanation": "Το λεωφορείο — третье лицо единственного числа."
+      },
+      {
+        "id": "a2-demo-travel-g2",
+        "stem": "Αγοράζω ένα ___.",
+        "options": [
+          "εισιτήριο",
+          "στάση",
+          "λεωφορείο"
+        ],
+        "answer": "εισιτήριο",
+        "explanation": "Εισιτήριο — билет."
+      }
+    ],
+    "lexicalPractice": [
+      {
+        "id": "vocabulary",
+        "title": "Маршрут и время",
+        "questions": [
+          {
+            "id": "a2-demo-travel-v1",
+            "stem": "Πού περιμένουμε το λεωφορείο;",
+            "options": [
+              "Στη στάση.",
+              "Στο εισιτήριο.",
+              "Στο λεπτό."
+            ],
+            "answer": "Στη στάση.",
+            "explanation": "Στάση — остановка."
+          }
+        ]
+      }
+    ],
+    "task": {
+      "id": "a2-demo-travel-task",
+      "kind": "choice",
+      "title": "Από τη γειτονιά στο κέντρο",
+      "instruction": "Διαβάστε το μήνυμα και επιλέξτε τη σωστή απάντηση.",
+      "text": "Το Σάββατο το λεωφορείο 12 δεν περνάει από την κεντρική πλατεία. Η νέα στάση είναι μπροστά στο σχολείο. Το πρώτο λεωφορείο φεύγει στις 8:00 και το επόμενο στις 8:30. Το εισιτήριο κοστίζει δύο ευρώ. Μπορείτε να το αγοράσετε στο περίπτερο δίπλα στη στάση. Για το κέντρο το ταξίδι διαρκεί είκοσι λεπτά.",
+      "questions": [
+        {
+          "id": "a2-demo-travel-r1",
+          "stem": "Πού είναι η νέα στάση;",
+          "options": [
+            "Μπροστά στο σχολείο.",
+            "Στην κεντρική πλατεία.",
+            "Στο μετρό."
+          ],
+          "answer": "Μπροστά στο σχολείο.",
+          "explanation": "Η νέα στάση είναι μπροστά στο σχολείο."
+        },
+        {
+          "id": "a2-demo-travel-r2",
+          "stem": "Τι ώρα φεύγει το δεύτερο λεωφορείο;",
+          "options": [
+            "Στις οκτώ.",
+            "Στις οκτώ και μισή.",
+            "Στις εννέα."
+          ],
+          "answer": "Στις οκτώ και μισή.",
+          "explanation": "Το δεύτερο λεωφορείο φεύγει στις 8:30."
+        },
+        {
+          "id": "a2-demo-travel-r3",
+          "stem": "Πόσο κοστίζει το εισιτήριο;",
+          "options": [
+            "Ένα ευρώ.",
+            "Δύο ευρώ.",
+            "Τρία ευρώ."
+          ],
+          "answer": "Δύο ευρώ.",
+          "explanation": "Στο κείμενο το εισιτήριο κοστίζει δύο ευρώ."
+        },
+        {
+          "id": "a2-demo-travel-r4",
+          "stem": "Πόσο διαρκεί το ταξίδι;",
+          "options": [
+            "Δέκα λεπτά.",
+            "Είκοσι λεπτά.",
+            "Μισή ώρα."
+          ],
+          "answer": "Είκοσι λεπτά.",
+          "explanation": "Το ταξίδι διαρκεί είκοσι λεπτά."
+        }
+      ]
+    },
+    "speakingTask": {
+      "questions": [
+        "Πώς πηγαίνεις συνήθως στο κέντρο;",
+        "Πόση ώρα χρειάζεσαι;",
+        "Πού αγοράζεις εισιτήριο;"
+      ],
+      "outline": [
+        "Πρώτα πες πώς πηγαίνεις.",
+        "Μετά πες πόση ώρα χρειάζεσαι."
+      ],
+      "model": "Πηγαίνω στο κέντρο με το λεωφορείο. Αγοράζω το εισιτήριο στο περίπτερο. Περιμένω στη στάση και χρειάζομαι περίπου είκοσι λεπτά."
+    }
+  },
+  {
+    "id": "a2-demo-health",
+    "level": "a2",
+    "title": "Сообщение другу о болезни",
+    "skill": "writing",
+    "words": [
+      {
+        "id": "ellinika-a-18-1",
+        "greek": "ο γιατρός",
+        "russian": "врач",
+        "english": "doctor",
+        "kind": "word",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-2",
+        "greek": "ο πυρετός",
+        "russian": "повышенная температура, жар",
+        "english": "fever",
+        "kind": "word",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-4",
+        "greek": "ο λαιμός",
+        "russian": "горло",
+        "english": "throat",
+        "kind": "word",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-6",
+        "greek": "ο βήχας",
+        "russian": "кашель",
+        "english": "cough",
+        "kind": "word",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-8",
+        "greek": "η συνταγή",
+        "russian": "рецепт",
+        "english": "prescription",
+        "kind": "word",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-9",
+        "greek": "το φάρμακο",
+        "russian": "лекарство",
+        "english": "medicine",
+        "kind": "word",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-13",
+        "greek": "βήχω",
+        "russian": "кашлять",
+        "english": "cough",
+        "kind": "verb",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "verbId": "βηχω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-14",
+        "greek": "πονάω",
+        "russian": "болеть, испытывать боль",
+        "english": "hurt, ache",
+        "kind": "verb",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "verbId": "ποναω-πονω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-15",
+        "greek": "νιώθω",
+        "russian": "чувствовать себя",
+        "english": "feel",
+        "kind": "verb",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "verbId": "νιωθω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-16",
+        "greek": "παίρνω",
+        "russian": "брать; принимать",
+        "english": "take",
+        "kind": "verb",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "verbId": "παιρνω",
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-18",
+        "greek": "Έχω πυρετό.",
+        "russian": "У меня температура.",
+        "english": "I have a fever.",
+        "kind": "phrase",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      },
+      {
+        "id": "ellinika-a-18-19",
+        "greek": "Πονάει ο λαιμός μου.",
+        "russian": "У меня болит горло.",
+        "english": "My throat hurts.",
+        "kind": "phrase",
+        "sourcePages": [
+          246,
+          247
+        ],
+        "source": "Ελληνικά Α",
+        "sourceUnit": 18
+      }
+    ],
+    "sourceLesson": 18,
+    "rule": "В сообщении другу используй простое приветствие, причину и новый план встречи.",
+    "grammar": [
+      {
+        "id": "a2-demo-health-g1",
+        "stem": "Σήμερα ___ πυρετό.",
+        "options": [
+          "έχω",
+          "έχεις",
+          "έχει"
+        ],
+        "answer": "έχω",
+        "explanation": "Το ρήμα έχω με εγώ."
+      },
+      {
+        "id": "a2-demo-health-g2",
+        "stem": "Ο γιατρός μου έδωσε ένα ___.",
+        "options": [
+          "φάρμακο",
+          "λαιμό",
+          "πυρετό"
+        ],
+        "answer": "φάρμακο",
+        "explanation": "Φάρμακο — лекарство."
+      }
+    ],
+    "lexicalPractice": [
+      {
+        "id": "vocabulary",
+        "title": "Самочувствие",
+        "questions": [
+          {
+            "id": "a2-demo-health-v1",
+            "stem": "Όταν είμαι άρρωστος, πηγαίνω στον ___.",
+            "options": [
+              "γιατρό",
+              "λαιμό",
+              "πυρετό"
+            ],
+            "answer": "γιατρό",
+            "explanation": "Πηγαίνω στον γιατρό — идти к врачу."
+          }
+        ]
+      }
+    ],
+    "task": {
+      "format": "Сообщение другу",
+      "prompt": "Σήμερα δεν μπορείς να συναντήσεις τον φίλο σου, γιατί είσαι άρρωστος/άρρωστη. Γράψε ένα σύντομο μήνυμα. Πες πώς νιώθεις, τι σου είπε ο γιατρός και πότε μπορείτε να συναντηθείτε.",
+      "template": "Γεια σου!\nΣήμερα δεν μπορώ να …\nΟ γιατρός μου είπε να …\nΜπορούμε να συναντηθούμε …\nΤα λέμε!",
+      "model": "Γεια σου, Μαρία! Σήμερα δεν μπορώ να έρθω στο ραντεβού μας, γιατί έχω πυρετό και πονάει ο λαιμός μου. Πήγα στον γιατρό και μου έδωσε ένα φάρμακο. Μου είπε να μείνω στο σπίτι και να ξεκουραστώ. Μπορούμε να συναντηθούμε την Κυριακή το απόγευμα; Τα λέμε σύντομα!"
+    }
   }
 ];

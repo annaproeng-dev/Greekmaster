@@ -19,7 +19,7 @@ function translateAssessmentText(value){if(assessmentLang!=='en')return value;le
 function translateAssessmentNode(root){if(assessmentLang!=='en')return;const visit=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while(node=visit.nextNode()){if(node.parentElement?.closest('[lang="el"],script,style,textarea'))continue;const next=translateAssessmentText(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next}if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{for(const attr of ['placeholder','aria-label'])if(el.hasAttribute(attr))el.setAttribute(attr,translateAssessmentText(el.getAttribute(attr)))})}
 
 const assessmentParams=new URLSearchParams(location.search);
-const prepBase=assessmentParams.get('level')==='b1'?[...(window.B1_PREP_THEMES||[]),...(window.B1_EXAM_PREP||[])].find(t=>t.id===assessmentParams.get('prepTopic')):null;
+const prepBase=(assessmentParams.get('level')==='b1'?[...(window.B1_PREP_THEMES||[]),...(window.B1_EXAM_PREP||[])]:window.A2_EXAM_PREP||[]).find(t=>t.id===assessmentParams.get('prepTopic'));
 const themeTask=prepBase?.tasksBySkill?.[assessmentParams.get('skill')];
 const prepTopic=themeTask?{...prepBase,skill:assessmentParams.get('skill'),task:themeTask.task,storageId:themeTask.source||prepBase.id}:prepBase?.skill===assessmentParams.get('skill')?prepBase:prepBase?.speakingTask&&assessmentParams.get('skill')==='speaking'?{...prepBase,skill:'speaking',task:prepBase.speakingTask}:null;
 const briefAssessment=assessmentParams.get('brief')==='1';

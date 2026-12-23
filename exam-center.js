@@ -2,40 +2,6 @@
 window.ExamCenter=(()=>{
  const T=window.ExamTasks,E=T.esc,stages=['reading','listening','writing','speaking'];
  const labels={reading:'Чтение',listening:'Аудирование',writing:'Письмо',speaking:'Говорение'};
- const availableTopics = {
-   a2: [
-     ['Объявление о работе', 'reading', 'слова и формы глаголов'],
-     ['Письмо о несчастном случае', 'writing', 'выражения из задания'],
-     ['Прогноз погоды', 'reading', 'слова и формы глаголов', 2016]
-   ],
-   b1: [
-     ['Безопасная поездка', 'reading', 'слова и формы глаголов'],
-     ['Письмо о потерянном кошельке', 'writing', 'выражения из задания'],
-     ['Школьный огород', 'reading', 'слова и формы глаголов', 2016]
-   ]
- };
- const upcomingTopics = {
-   a2: [
-     ['Транспорт и объявления на вокзале', 'listening'],
-     ['Бронирование номера', 'speaking'],
-     ['Планы на выходные', 'writing'],
-     ['Покупки и возврат товара', 'speaking'],
-     ['У врача и в аптеке', 'speaking'],
-     ['Еда и заказ в кафе', 'speaking'],
-     ['Объявление об аренде квартиры', 'reading'],
-     ['Район и дорога до дома', 'speaking'],
-     ['Звонок и запись на приём', 'listening'],
-     ['Приглашение на праздник', 'writing'],
-     ['Объявление о языковых курсах', 'reading'],
-     ['Расписание занятий', 'listening'],
-     ['Рабочий день и обязанности', 'speaking'],
-     ['Как я провёл лето', 'writing'],
-     ['Семья и знакомство', 'speaking'],
-     ['Хобби и свободное время', 'listening'],
-     ['Письмо о потерянной вещи', 'writing']
-   ],
-   b1: []
- };
  let level=(new URLSearchParams(location.search).get('examLevel')||localStorage.getItem('greekStudyLevel'))==='b1'?'b1':'a2',variant=Math.min(3,Math.max(1,Number(new URLSearchParams(location.search).get('variant'))||1)),ownerKey='',store={},pastTest=null,pastSection='reading',pastPage=0;
  let player=null,playingId=null,recorder=null,stream=null,recordingKey=null,recordingURLs=new Map(),assetsPromise,prepTab=['speaking','years'].includes(new URLSearchParams(location.search).get('prep'))?new URLSearchParams(location.search).get('prep'):'skills',prepSkill=new URLSearchParams(location.search).get('prep')==='years'&&stages.includes(new URLSearchParams(location.search).get('lessonSkill'))?new URLSearchParams(location.search).get('lessonSkill'):null;
  function owner(){return typeof currentUser!=='undefined'&&currentUser?.id?currentUser.id:'guest';}
@@ -67,34 +33,15 @@ window.ExamCenter=(()=>{
        } else if (!evidence[skill]) evidence[skill] = {saved:true, source:'Ответ сохранён · без оценки'};
      }
    }
-   for (const result of ExamPractice.readingEvidence(level)) {
-     recordScore('reading', result.correct, result.total, 'Задание ' + result.year);
-   }
-   const done = Object.entries(store.runs).filter(([id, run]) => id.startsWith(level + '-') && (run.status === 'done'||run.completedStages?.length||run.step>0));
-   if (done.length && !window.EXAM_TRAINING && !assetsPromise) {
-     assets().then(() => { if(examView==='home') renderExam(); }).catch(()=>{});
-   }
-   for (const [id, run] of done) {
-     const mock = window.EXAM_TRAINING?.find(test => test.id === id);
-     if (!mock) continue;
-     for (const [skill, packs] of [['reading', mock.readings], ['listening', mock.listening]]) {
-       if(run.status!=='done'&&!run.completedStages?.includes(skill)&&run.step<=stages.indexOf(skill))continue;
-       const grade = T.score(packs, run.answers || {});
-       recordScore(skill, grade.points, grade.max, 'Пробный экзамен');
-     }
-     if (Object.values(run.drafts || {}).some(text => String(text).trim())) evidence.writing ||= {saved:true,source:'Ответ сохранён · без оценки'};
-     if (Object.values(run.recordings || {}).some(Boolean)) evidence.speaking ||= {saved:true,source:'Ответ сохранён · без оценки'};
-   }
    for (const [skill, attempts] of Object.entries(scores)) {
      if (!attempts.length) continue;
      const independent = attempts.filter(attempt=>!attempt.assisted);
      const used = independent.length ? independent : attempts;
      const correct = used.reduce((sum, attempt)=>sum+attempt.correct,0);
      const total = used.reduce((sum, attempt)=>sum+attempt.total,0);
-     const mock = used.some(attempt=>attempt.source==='Пробный экзамен');
      const count = used.length;
      const countText = count===1?'1 проверка':count<5?`${count} проверки`:`${count} проверок`;
-     evidence[skill] = { score: Math.round(correct/total*100), source: `${mock?'С пробником':'Предварительно'} · ${countText}${independent.length?'':' · с подсказками'}` };
+     evidence[skill] = { score: Math.round(correct/total*100), source: `Предварительно · ${countText}${independent.length?'':' · с подсказками'}` };
    }
    return evidence;
  }
@@ -108,12 +55,12 @@ window.ExamCenter=(()=>{
      const state = checked ? (score >= 75 ? 'strong' : score >= 50 ? 'mid' : 'weak') : 'unknown';
      const result = checked ? `${score}% · ${item.source}` : `0% · ${item?.source || 'нет оценки'}`;
      return `<a class="exam-readiness-skill" href="${brief(id)}" data-status="${state}" aria-label="${labels[id]} · ${result}">
-       <span>${labels[id]}</span><strong>${checked ? score : 0}%</strong>
+       <span>${labels[id]}</span><strong>${checked ? score : 0}% <span class="readiness-chevron" aria-hidden="true">›</span></strong>
        ${checked ? `<progress value="${score}" max="100" aria-label="${labels[id]}"></progress>` : ''}
        ${checked && item.source ? `<small>${item.source}</small>` : item?.saved ? '<small>Ответ сохранён</small>' : ''}</a>`;
    }).join('');
    return `<section class="exam-readiness exam-panel" aria-labelledby="readinessTitle">
-     <h2 id="readinessTitle">Готовность к экзамену</h2>
+     <h2 id="readinessTitle">Готовность к экзамену</h2><p class="readiness-instruction">Выбери навык для короткой проверки</p>
      <div class="exam-readiness-grid">${rows}</div>
    </section>`;
  }
@@ -137,11 +84,10 @@ window.ExamCenter=(()=>{
    <div class="exam-hub-grid">
      <article class="exam-center-card exam-hub-primary">
        <h2>Подготовка к экзамену</h2>
-       <p>Лексика и задания по четырём навыкам.</p>
+       <p>${level==='b1'?'Бесплатные уроки и 9 тематических уроков Plus.':'Бесплатные уроки и тренировочные задания.'}</p>
        <div class="exam-hub-action">
-         <button type="button" class="fill-submit" data-center="past">Начать подготовку</button>
-         <span class="exam-access-label exam-access-plus">Plus</span>
-       </div>
+         <a class="fill-submit" href="${ExamStart.preparation(level)}">Открыть уроки</a>
+         </div>
      </article>
      ${readinessPanel()}
      <article class="exam-center-card">
@@ -165,12 +111,12 @@ window.ExamCenter=(()=>{
  async function open(module,push=true){if(module!=='mock')stopAudio();if(module==='home'){examHome();return;}examView=module;url(module,push);renderExam();try{await assets();if(examView===module)renderExam();}catch{if(examView===module)document.getElementById('examRoot').innerHTML=header('Не удалось загрузить задания')+'<button class="tool-btn" data-center="retry">Попробовать ещё раз</button>';}window.scrollTo(0,0);}
  function loading(){if(!window.EXAM_TRAINING||!window.EXAM_LIBRARY){assets().then(()=>{if(['past','mock'].includes(examView))renderExam();}).catch(()=>{document.getElementById('examRoot').innerHTML=header('Не удалось загрузить задания')+'<button class="tool-btn" data-center="retry">Попробовать ещё раз</button>';});return true;}return false;}
  const themes=window.B1_PREP_THEMES||[];
- const themeURL=(topic,skill='all')=>`exam.html?module=past&examLevel=b1&prep=theme&topic=${topic.id}${stages.includes(skill)?'&focus='+skill:''}${new URLSearchParams(location.search).get('from')==='lessons'?'&from=lessons':''}`;
- const themeResult=(topic,skill)=>{const entry=topic.tasksBySkill[skill],result=readLocal('greekmaster_quick_assessment_v4_b1_brief_prep_'+(entry?.source||topic.id)).results?.[skill];return result&&entry.task.packs&&result.total!==entry.task.packs.reduce((n,p)=>n+p.questions.length,0)?null:result;};
+ const themeURL=(topic,skill='all')=>`exam.html?module=past&examLevel=${topic.level||'b1'}&prep=${topic.demo?'topic':'theme'}&topic=${topic.id}${stages.includes(skill)?'&focus='+skill:''}${new URLSearchParams(location.search).get('from')==='lessons'?'&from=lessons':''}`;
+ const themeResult=(topic,skill)=>{const entry=topic.tasksBySkill[skill],result=readLocal('greekmaster_quick_assessment_v4_'+(topic.level||'b1')+'_brief_prep_'+(entry?.source||topic.id)).results?.[skill];return result&&entry.task.packs&&result.total!==entry.task.packs.reduce((n,p)=>n+p.questions.length,0)?null:result;};
  function themeCatalog(){
    const selected=new URLSearchParams(location.search).get('lessonSkill'),skill=stages.includes(selected)?selected:'all';
    const filters=['all',...stages].map(id=>`<option value="${id}" ${skill===id?'selected':''}>${labels[id]||'Все навыки'}</option>`).join('');
-   const freeLessons=availableTopics.b1.filter(([,id])=>skill==='all'||id===skill).map(([title,id,,year=2015])=>`<a class="exam-panel exam-prep-topic theme-free-card" href="${ExamStart.lesson('b1',id,year)}"><span class="theme-lesson-copy"><strong>${E(title)}</strong><small>${labels[id]} · карточки и задание</small></span><span class="theme-lesson-end"><span class="exam-access-label exam-access-demo">Бесплатно</span><span class="theme-lesson-arrow" aria-hidden="true">›</span></span></a>`).join('');
+   const freeLessons=freeDemoCards(extraB1.filter(t=>B1PrepAccess.demo(t.id)),skill,'b1');
    return `<section class="prep-theme-catalog theme-catalog-b1"><a class="theme-catalog-back" href="exam.html?examLevel=b1">← Экзамен</a><div class="theme-catalog-head"><h1>Подготовка B1</h1><select aria-label="Навык" data-theme-filter>${filters}</select></div>${freeLessons?`<h2 class="theme-list-heading">Бесплатные уроки</h2><div class="theme-free-list">${freeLessons}</div><h2 class="theme-list-heading">Тематические уроки</h2>`:''}<ol class="exam-prep-topic-list theme-lesson-list">${themes.filter(t=>!t.hiddenFromCatalogue).map((t,index)=>{
      const done=stages.filter(id=>themeResult(t,id)).length;
      const number=t.sourceLesson||index+1;
@@ -181,15 +127,16 @@ window.ExamCenter=(()=>{
    }).join('')}</ol></section>`;
  }
  function renderTheme(topic,params){
-   const focus=stages.includes(params.get('focus'))?params.get('focus'):'all',from=params.get('from');
-   const back=from==='lessons'?'/#/lessons':ExamStart.preparation('b1')+(focus==='all'?'':'&lessonSkill='+focus);
-   const options=['all',...stages].map(id=>`<option value="${E(themeURL(topic,id))}" ${id===focus?'selected':''}>${labels[id]||'Все навыки'}</option>`).join('');
-   const head=`<header class="theme-page-head"><div class="theme-page-toolbar"><a class="theme-catalog-back" href="${back}">← К урокам</a><span class="theme-page-number">Урок ${topic.sourceLesson}</span></div><h1>${E(topic.title)}</h1><label class="theme-page-skill"><span>Навык</span><select data-lesson-focus aria-label="Навык">${options}</select></label></header>`;
-   if(B1PrepAccess.status===null){B1PrepAccess.check().then(()=>{if(new URLSearchParams(location.search).get('topic')===topic.id)renderExam();});return head+'<p>Проверяем доступ…</p>';}
-   if(!B1PrepAccess.status)return head+`<section class="exam-panel"><h2>Подготовка с Plus</h2><a class="fill-submit" href="/pricing">Подключить Plus</a></section>`;
-   const skills=focus==='all'?stages:[focus],key='gm_b1_prep_grammar:'+owner()+':'+topic.id;
-   const cards=`home.html?level=b1${focus==='all'?'':'&focus='+focus}${from==='lessons'?'&from=lessons':''}#/cards/exam/${topic.id}`;
-   const taskURL=id=>`assessment.html?level=b1&brief=1&skill=${id}&prepTopic=${topic.id}${focus==='all'?'':'&focus='+focus}${from==='lessons'?'&from=lessons':''}`;
+   const topicLevel=topic.level||'b1',availableSkills=Object.keys(topic.tasksBySkill),requested=params.get('focus');
+   const focus=availableSkills.includes(requested)?requested:availableSkills.length===1?availableSkills[0]:'all',from=params.get('from');
+   const back=ExamStart.preparation(topicLevel)+(focus==='all'?'':'&lessonSkill='+focus);
+   const options=(availableSkills.length>1?['all',...availableSkills]:availableSkills).map(id=>`<option value="${E(themeURL(topic,id))}" ${id===focus?'selected':''}>${labels[id]||'Все навыки'}</option>`).join('');
+   const head=`<header class="theme-page-head"><div class="theme-page-toolbar"><a class="theme-catalog-back" href="${back}">← К урокам</a><span class="theme-page-number">${topic.demo?'Бесплатный урок':'Урок '+topic.sourceLesson}</span></div><h1>${E(topic.title)}</h1><label class="theme-page-skill"><span>Навык</span><select data-lesson-focus aria-label="Навык">${options}</select></label></header>`;
+   if(!topic.demo&&B1PrepAccess.status===null){B1PrepAccess.check().then(()=>{if(new URLSearchParams(location.search).get('topic')===topic.id)renderExam();});return head+'<p>Проверяем доступ…</p>';}
+   if(!topic.demo&&!B1PrepAccess.status)return head+`<section class="exam-panel"><h2>Подготовка с Plus</h2><a class="fill-submit" href="/pricing">Подключить Plus</a></section>`;
+   const skills=focus==='all'?availableSkills:[focus],key='gm_b1_prep_grammar:'+owner()+':'+topic.id;
+   const cards=`home.html?level=${topicLevel}${focus==='all'?'':'&focus='+focus}${from==='lessons'?'&from=lessons':''}#/cards/exam/${topic.id}`;
+   const taskURL=id=>`assessment.html?level=${topicLevel}&brief=1&skill=${id}&prepTopic=${topic.id}${focus==='all'?'':'&focus='+focus}${from==='lessons'?'&from=lessons':''}`;
    const blocks=[...(topic.lexicalPractice||[]),...(topic.grammar.length?[{id:'grammar',title:'Формы в контексте',questions:topic.grammar}]:[])];
    const questionCount=blocks.reduce((sum,block)=>sum+block.questions.length,0);
    const cardLabel={one:'карточка',few:'карточки',many:'карточек',other:'карточек'}[new Intl.PluralRules('ru').select(topic.words.length)];
@@ -202,9 +149,8 @@ window.ExamCenter=(()=>{
      return `<a class="exam-panel exam-prep-topic theme-task theme-step-card" href="${focus==='all'?themeURL(topic,id):taskURL(id)}"><span class="theme-step-number">${focus==='all'?({reading:'📖',listening:'🎧',writing:'✍',speaking:'💬'})[id]:'3'}</span><span class="theme-step-copy"><strong>${labels[id]}</strong><small>${E(detail)}${result?' · выполнено':''}</small></span><span class="theme-step-chevron" aria-hidden="true">›</span></a>`;
    }).join('');
    const extra=(topic.additional||[]).filter(id=>focus==='all'||extraB1.find(t=>t.id===id)?.skill===focus).map(id=>{const t=extraB1.find(x=>x.id===id);return t?`<a class="theme-demo" href="${prepHref(t)}">${E(t.title)}</a>`:'';}).join('')+(topic.additionalThemes||[]).map(id=>{const t=themes.find(x=>x.id===id);return t?`<a class="theme-demo" href="${themeURL(t,focus)}">Учёба и языковые курсы</a>`:'';}).join('');
-   const originals=(topic.originals||[]).filter(o=>focus==='all'||o.skill===focus).map(o=>`<a class="theme-demo" href="${ExamPractice.href('b1',o.skill,o.year)}">КЕГ ${o.year} · ${E(o.title)}</a>`).join('');
-   const catalogue=themes.filter(t=>!t.hiddenFromCatalogue),next=catalogue[catalogue.indexOf(topic)+1];
-   return `<section class="prep-theme-page">${head}<div class="theme-step-list">${focus==='all'?'':`<a class="exam-panel theme-step-card" href="${cards}"><span class="theme-step-number">1</span><span class="theme-step-copy"><strong>Карточки лексики</strong><small>${topic.words.length} ${cardLabel}</small></span><span class="theme-step-chevron" aria-hidden="true">›</span></a>${drill}`}<div class="theme-task-list">${tasks}</div></div>${extra?`<details class="theme-extras"><summary>Ещё задания по теме</summary>${extra}</details>`:''}${originals?`<details class="theme-extras"><summary>Задания КЕГ</summary>${originals}</details>`:''}${focus!=='all'&&themeResult(topic,focus)&&next?`<a class="fill-submit" href="${themeURL(next,focus)}">Следующий урок →</a>`:''}</section>`;
+   const catalogue=themes.filter(t=>!t.hiddenFromCatalogue),next=topic.demo?null:catalogue[catalogue.indexOf(topic)+1];
+   return `<section class="prep-theme-page">${head}<div class="theme-step-list">${focus==='all'?'':`<a class="exam-panel theme-step-card" href="${cards}"><span class="theme-step-number">1</span><span class="theme-step-copy"><strong>Карточки лексики</strong><small>${topic.words.length} ${cardLabel}</small></span><span class="theme-step-chevron" aria-hidden="true">›</span></a>${drill}`}<div class="theme-task-list">${tasks}</div></div>${extra?`<details class="theme-extras"><summary>Ещё задания по теме</summary>${extra}</details>`:''}${focus!=='all'&&themeResult(topic,focus)&&next?`<a class="fill-submit" href="${themeURL(next,focus)}">Следующий урок →</a>`:''}</section>`;
  }
  document.addEventListener('change',event=>{if(event.target.matches('[data-theme-filter]'))location.href=ExamStart.preparation(level)+(event.target.value==='all'?'':'&lessonSkill='+event.target.value);else if(event.target.matches('[data-lesson-focus]'))location.href=event.target.value;});
  const extraB1=window.B1_EXAM_PREP||[];
@@ -212,9 +158,6 @@ window.ExamCenter=(()=>{
  const prepResult=(topic,skill=topic.skill)=>readLocal('greekmaster_quick_assessment_v4_b1_brief_prep_'+topic.id).results?.[skill];
  let lastCheckedPrepBlock='';
  const plusBadge='<span class="exam-access-label exam-access-plus">Plus</span>';
- function extraTopicList(skillFilter='all',vocabulary=false){
-   return level==='b1'?extraB1.filter(t=>skillFilter==='all'||t.skill===skillFilter||(skillFilter==='speaking'&&t.speakingTask)).map(t=>`<li><a class="exam-panel exam-prep-topic" href="${prepHref(t)}"><span><strong>${E(t.title)}</strong><small>${labels[t.skill]}${t.speakingTask?' · Говорение':''} · ${vocabulary?t.words.length+' слов и выражений':(prepResult(t)&&(!t.speakingTask||prepResult(t,'speaking'))?'Задание выполнено':t.minutes||'10–15 мин')}</small></span>${plusBadge}</a></li>`).join(''):'';
- }
  function renderB1Topic(topic,params){
    const from=params.get('from'),step=['words','grammar','practice','result'].includes(params.get('prepStep'))?params.get('prepStep'):'words';
    const steps=[['words','Карточки'],['grammar','Закрепление'],['practice','Задание'],['result','Результат']];
@@ -222,7 +165,7 @@ window.ExamCenter=(()=>{
    const back=from==='lessons'?'/#/lessons':ExamStart.preparation('b1')+'&lessonSkill='+topic.skill;
    const head=`<div class="exam-prep-heading"><a class="tool-btn" href="${back}">← К урокам</a><p class="exam-note">B1 · ${labels[topic.skill]} · ${plusBadge}</p><h1>${E(topic.title)}</h1></div>`;
    if(B1PrepAccess.status===null){B1PrepAccess.check().then(()=>{if(new URLSearchParams(location.search).get('topic')===topic.id)renderExam();});return head+'<p class="exam-note">Проверяем доступ…</p>';}
-   if(!B1PrepAccess.status)return head+`<section class="exam-panel"><h2>Подготовка с Plus</h2><p>Карточки, упражнения и экзаменационная практика по теме.</p><div class="exam-stage-finish"><a class="fill-submit" href="/pricing">Подключить Plus</a><a class="tool-btn" href="${ExamStart.lesson('b1','reading',2015)}">Бесплатное демо</a></div></section>`;
+   if(!B1PrepAccess.status)return head+`<section class="exam-panel"><h2>Подготовка с Plus</h2><p>Карточки, упражнения и экзаменационная практика по теме.</p><div class="exam-stage-finish"><a class="fill-submit" href="/pricing">Подключить Plus</a><a class="tool-btn" href="${ExamStart.preparation('b1')}">К бесплатным урокам</a></div></section>`;
    const nav=steps.map(([id,label])=>`<a class="tool-btn" href="${prepHref(topic,id,from)}" ${id===step?'aria-current="true"':''}>${label}</a>`).join('');
    const next=(id,label)=>`<a class="fill-submit" href="${prepHref(topic,id,from)}">${label}</a>`;
    const taskURL=skill=>`assessment.html?level=b1&brief=1&skill=${skill}&prepTopic=${topic.id}${from==='lessons'?'&from=lessons':''}`;
@@ -251,7 +194,7 @@ window.ExamCenter=(()=>{
  }
  document.addEventListener('submit',event=>{
    const form=event.target.closest('form[data-b1-prep-grammar]');if(!form)return;event.preventDefault();
-   const topic=[...extraB1,...themes].find(t=>t.id===form.dataset.b1PrepGrammar);if(!topic)return;
+   const topic=[...extraB1,...themes,...(window.A2_EXAM_PREP||[])].find(t=>t.id===form.dataset.b1PrepGrammar);if(!topic)return;
    const block=form.dataset.block==='grammar'?{id:'grammar',questions:topic.grammar}:topic.lexicalPractice?.find(b=>b.id===form.dataset.block);
    if(!block)return;
    const answers=Object.fromEntries(new FormData(form));
@@ -262,14 +205,23 @@ window.ExamCenter=(()=>{
    lastCheckedPrepBlock=topic.id+':'+block.id;
    renderExam();
  });
+ function demoTheme(topic,topicLevel){
+   const tasksBySkill={[topic.skill]:{task:topic.task}};
+   if(topic.speakingTask)tasksBySkill.speaking={task:topic.speakingTask};
+   return {...topic,level:topicLevel,demo:true,tasksBySkill};
+ }
+ function freeDemoCards(topics,skill,topicLevel){
+   return topics.filter(t=>skill==='all'||t.skill===skill||skill==='speaking'&&t.speakingTask).map(t=>{
+     const demo=demoTheme(t,topicLevel),selected=skill==='all'&&t.speakingTask?'all':skill==='all'?t.skill:skill;
+     return `<a class="exam-panel exam-prep-topic theme-free-card" href="${themeURL(demo,selected)}"><span class="theme-lesson-copy"><strong>${E(t.title)}</strong><small>${labels[t.skill]}${t.speakingTask?' · Говорение':''} · карточки и задания</small></span><span class="theme-lesson-end"><span class="exam-access-label exam-access-demo">Бесплатно</span><span class="theme-lesson-arrow" aria-hidden="true">›</span></span></a>`;
+   }).join('');
+ }
  function prepLessons(){
    if(level==='b1')return themeCatalog();
    const selected=new URLSearchParams(location.search).get('lessonSkill'),skill=stages.includes(selected)?selected:'all';
    const filters=['all',...stages].map(id=>`<option value="${id}" ${skill===id?'selected':''}>${labels[id]||'Все навыки'}</option>`).join('');
-   const show=t=>skill==='all'||t[1]===skill;
-   const ready=availableTopics.a2.filter(show).map(([title,id,detail,year=2015])=>`<li><a class="exam-panel exam-prep-topic" href="${ExamStart.lesson('a2',id,year)}"><span><strong>${E(title)}</strong><small>${labels[id]} · задания</small></span><span aria-hidden="true">→</span></a></li>`).join('');
-   const upcoming=upcomingTopics.a2.filter(show).map(([title,id])=>`<li class="exam-panel exam-prep-topic"><span><strong>${E(title)}</strong><small>${labels[id]}</small></span><span class="exam-note">Скоро</span></li>`).join('');
-   return `<section class="prep-theme-catalog"><a class="tool-btn" href="exam.html?examLevel=a2">← Экзамен</a><div class="theme-catalog-head"><h1>Подготовка A2</h1><select aria-label="Навык" data-theme-filter>${filters}</select></div><ul class="exam-prep-topic-list">${ready}</ul>${upcoming?`<details class="theme-extras"><summary>Темы в разработке</summary><ul class="exam-prep-topic-list">${upcoming}</ul></details>`:''}</section>`;
+   const ready=freeDemoCards(window.A2_EXAM_PREP||[],skill,'a2');
+   return `<section class="prep-theme-catalog theme-catalog-b1"><a class="theme-catalog-back" href="exam.html?examLevel=a2">← Экзамен</a><div class="theme-catalog-head"><h1>Подготовка A2</h1><select aria-label="Навык" data-theme-filter>${filters}</select></div><h2 class="theme-list-heading">Бесплатные уроки</h2><div class="theme-free-list">${ready||'<p class="exam-note">Уроки по этому навыку готовятся.</p>'}</div></section>`;
  }
 
  const paperSectionNames={reading:'Κατανόηση γραπτού λόγου',listening:'Κατανόηση προφορικού λόγου',writing:'Παραγωγή γραπτού λόγου',speaking:'Παραγωγή προφορικού λόγου'};
@@ -320,7 +272,7 @@ window.ExamCenter=(()=>{
  function past(){load();if(loading())return header('Подготовка к экзамену')+'<div class="exam-center-loading" role="status">Загружаем каталог…</div>';
    const params=new URLSearchParams(location.search);
    if(level==='b1'&&params.get('prep')==='theme'){const theme=themes.find(t=>t.id===params.get('topic'));if(theme)return renderTheme(theme,params);}
-   if(level==='b1'&&params.get('prep')==='topic'){const topic=extraB1.find(t=>t.id===params.get('topic'));if(topic)return renderB1Topic(topic,params);}
+   if(params.get('prep')==='topic'){const topics=level==='b1'?extraB1:window.A2_EXAM_PREP||[],topic=topics.find(t=>t.id===params.get('topic'));if(topic)return B1PrepAccess.demo(topic.id)?renderTheme(demoTheme(topic,level),params):renderB1Topic(topic,params);}
    if(params.get('prep')==='years'&&params.get('paper')){
      const test=EXAM_LIBRARY.tests.find(t=>t.id===params.get('paper')&&t.level===level);
      if(test)return paperWorkspace(test,stages.includes(params.get('paperSkill'))?params.get('paperSkill'):'reading',params.get('paperView')==='tasks');
@@ -335,14 +287,7 @@ window.ExamCenter=(()=>{
      return `<div class="exam-toolbar"><a class="tool-btn" href="${params.get('from')==='check'?`assessment.html?level=${level}&brief=1&topics=1&skill=reading`:ExamStart.preparation(level)}">${params.get('from')==='check'?'← К темам чтения':`← К урокам ${level.toUpperCase()}`}</a></div>
        <div class="exam-guided-practice">${ExamPractice.render(practice)}</div>`;
    }
-   if(params.get('prep')==='vocabulary-topics'&&level==='b1')return themeCatalog();
-   if(params.get('prep')==='vocabulary-topics'){
-     const lessons = availableTopics[level].map(([title,skill,detail,year=2015]) => `<li><a class="exam-panel exam-prep-topic" href="${ExamVocabulary.href(level,skill,year)}">
-       <span><strong>${E(title)}</strong><small>Слова, выражения и глаголы</small></span>${level==='b1'?'<span class="exam-access-label exam-access-demo">Бесплатно</span>':'<span aria-hidden="true">→</span>'}</a></li>`).join('');
-     return header('Экзаменационная лексика')+levels()+toPreparation+`<ul class="exam-prep-topic-list">
-       ${lessons}${extraTopicList('all',true)}`
-       +upcomingTopics[level].map(([title])=>`<li class="exam-panel exam-prep-topic exam-prep-topic-upcoming"><strong>${E(title)}</strong><span class="exam-prep-topic-status">Скоро</span></li>`).join('')+'</ul>';
-   }
+   if(params.get('prep')==='vocabulary-topics')return prepLessons();
    if(params.get('prep')==='vocabulary'){
      const shortLesson=params.get('shortLesson')==='1';
      const skill=['reading','writing'].includes(params.get('skill'))?params.get('skill'):null;
@@ -351,7 +296,7 @@ window.ExamCenter=(()=>{
      const vocabulary=ExamPractice.canRead({year})?ExamVocabulary.render(level,focus,shortLesson)
        :`<p>Лексика задания 2016 года доступна в Plus. <a href="${ExamVocabulary.href(level)}">Открыть демо 2015</a></p>`;
      return shortLesson && vocabulary.includes('exam-lesson-screen') ? vocabulary :
-       `<div class="exam-toolbar"><a class="tool-btn" href="exam.html?module=past&examLevel=${level}&prep=vocabulary-topics">← К темам ${level.toUpperCase()}</a></div>`+vocabulary;
+       `<div class="exam-toolbar"><a class="tool-btn" href="exam.html?module=past&examLevel=${level}&prep=years">← К тестам прошлых лет</a></div>`+vocabulary;
    }
    if(pastTest){const test=EXAM_LIBRARY.tests.find(t=>t.id===pastTest);if(!test){pastTest=null;return past();}const section=test.sections.find(s=>s.id===pastSection),page=section.pages[pastPage],key=`${test.id}:${pastSection}:${pastPage}`;return header(`${test.level.toUpperCase()} · ${test.year} · ${labels[pastSection]}`)+`<div class="exam-center-toolbar"><button class="tool-btn" data-center="past-list">← Тесты по годам</button><span class="exam-center-status">Оригинал · Κέντρο Ελληνικής Γλώσσας</span>${ExamVocabulary.taskLink(test,pastSection,page.pdfPage)}</div><div class="exam-stage-tabs">${test.sections.map(s=>`<button class="tool-btn ${s.id===pastSection?'active':''}" data-center="past-section" data-section="${s.id}">${labels[s.id]}</button>`).join('')}</div>${pastSection==='listening'?section.audio.map(src=>`<div class="exam-panel"><strong>Аудирование · ${test.level.toUpperCase()} · ${test.year}</strong><audio controls preload="none" src="${src}"></audio><p class="exam-note">Оригинальная запись из экзаменационного сборника.</p></div>`).join(''):''}<div class="past-page-controls"><button class="tool-btn" data-center="past-page" data-delta="-1" ${pastPage===0?'disabled':''}>← Назад</button><span>Страница ${pastPage+1} / ${section.pages.length}</span><button class="tool-btn" data-center="past-page" data-delta="1" ${pastPage===section.pages.length-1?'disabled':''}>Далее →</button></div><div class="past-page-layout"><a href="${page.image}" target="_blank" rel="noopener" aria-label="Открыть страницу крупнее"><img class="past-page-image" src="${page.image}" alt="${labels[pastSection]}, ${test.level.toUpperCase()}, ${test.year}, страница PDF ${page.pdfPage}"></a><aside class="exam-panel past-page-notes"><label for="pastNotes"><strong>Мои ответы и заметки</strong></label><p class="exam-note">Сохрани нумерацию из задания. Записи сохраняются на этом устройстве.</p><textarea id="pastNotes" data-past-note="${key}" lang="el" placeholder="1 — …&#10;2 — …">${E(store.notes[key]||'')}</textarea><p class="exam-center-status" role="status" id="pastSaved">${store.notes[key]?'Сохранено':''}</p><p class="exam-note">Автоматическая проверка оригинальных страниц пока не подключена.</p></aside></div>`;}
    const tabs=`<div class="exam-prep-tabs" role="group" aria-label="Способ подготовки"><button class="tool-btn" data-center="prep-tab" data-tab="skills">К урокам</button><button class="tool-btn" data-center="prep-tab" data-tab="catalog" aria-pressed="${prepTab==='catalog'||prepTab==='speaking'}">По навыкам</button><button class="tool-btn" data-center="prep-tab" data-tab="years" aria-pressed="${prepTab==='years'}">Тесты по годам</button>${prepTab!=='skills'?`<a class="tool-btn" href="${ExamVocabulary.href(level)}">Лексика и глаголы</a>`: ''}</div>`;
